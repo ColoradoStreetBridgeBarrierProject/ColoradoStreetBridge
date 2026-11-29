@@ -48,6 +48,7 @@ p { margin:0 0 24px; }
 .survey-table td { white-space:nowrap; }
 .continuous-section { padding-top:32px; margin-top:32px; border-top:1px solid var(--line); scroll-margin-top:20px; }
 .continuous-section:first-of-type { margin-top:0; }
+.paper-sources { margin-top:48px; padding-top:32px; border-top:1px solid var(--line); scroll-margin-top:20px; }
 .section-marker { font:.875rem/1.6 var(--ui); color:var(--quiet); }
 .section-marker a { display:inline-flex; min-height:44px; align-items:center; }
 .continuous-paper .csb-comparison-head { display:none; }
@@ -80,7 +81,7 @@ p { margin:0 0 24px; }
 .source-passages summary { cursor:pointer; padding:8px 0; }
 .source-passages ul { padding-left:22px; }
 .source-passages li { padding:6px 0; }
-.return-to-passage { display:inline-block; padding:8px 0; font: .9375rem/1.6 var(--ui); }
+.return-to-passage { display:inline-block; min-height:44px; padding:8px 0; font: .9375rem/1.6 var(--ui); }
 .pagination { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:24px; border-top:1px solid var(--line); margin-top:40px; padding-top:24px; font:1rem/1.6 var(--ui); }
 .pagination a { display:block; min-width:0; padding:12px 0; text-decoration:none; }
 .pagination a:last-child { text-align:right; }
@@ -112,6 +113,7 @@ p { margin:0 0 24px; }
   .csb-book-image { max-height:6in; width:auto; }
   h1,h2,h3 { break-after:avoid; }
   .csb-comparison-row { break-inside:avoid; }
+  .paper-sources { break-before:page; }
   .paper-footer { font-size:9pt; }
 }
 
