@@ -31,7 +31,7 @@ function renderSection(section, continuous=false) {
       do { id = 'citation-' + (++occurrence); } while (reservedIds.has(id));
       reservedIds.add(id);
     }
-    const href = prefix + 'paper/sources/#csb-source-' + source;
+    const href = (continuous ? '' : prefix + 'paper/sources/') + '#csb-source-' + source;
     if (!references.has(source)) references.set(source, []);
     references.get(source).push({path: continuous?'paper/all/':sectionPath(section), id, title: section.title, number: section.number, continuous});
     return '<a class="csb-cite" id="' + id + '" href="' + href + '" aria-label="Source ' + source + '">' + label + '</a>';
@@ -47,7 +47,7 @@ function renderSection(section, continuous=false) {
 }
 
 function contents(current, prefix, continuous=false) {
-  return `<details class="paper-contents"><summary>Contents <span>${continuous?'All 13 sections':current ? 'Section ' + current + ' of ' + paper.sections.length : 'Sources'}</span></summary><nav aria-label="Paper contents"><ol>${paper.sections.map(s => `<li><a href="${continuous?'#section-'+sectionKey(s):prefix+sectionPath(s)+'#paper-top'}"${!continuous && s.number === current ? ' aria-current="page"' : ''}>${esc(s.title)}</a></li>`).join('')}</ol><a class="contents-sources" href="${prefix}paper/sources/#paper-top"${!current && !continuous ? ' aria-current="page"' : ''}>Sources</a></nav></details>`;
+  return `<details class="paper-contents"><summary>Contents <span>${continuous?'All 13 sections':current ? 'Section ' + current + ' of ' + paper.sections.length : 'Sources'}</span></summary><nav aria-label="Paper contents"><ol>${paper.sections.map(s => `<li><a href="${continuous?'#section-'+sectionKey(s):prefix+sectionPath(s)+'#paper-top'}"${!continuous && s.number === current ? ' aria-current="page"' : ''}>${esc(s.title)}</a></li>`).join('')}</ol><a class="contents-sources" href="${continuous?'#sources':prefix+'paper/sources/#paper-top'}"${!current && !continuous ? ' aria-current="page"' : ''}>Sources</a></nav></details>`;
 }
 
 function pageHtml({route, current, title, content, table = false, continuous=false}) {
@@ -99,13 +99,29 @@ function pageHtml({route, current, title, content, table = false, continuous=fal
     </main>
     <nav class="pagination" aria-label="Paper pages">
       ${previous ? `<a rel="prev" href="${prefix}${sectionPath(previous)}#paper-top"><span>← Previous</span><small>${esc(previous.title)}</small></a>` : `<a href="${continuous?'#paper-top':prefix+'paper/#paper-top'}"><span>↑ Beginning</span><small>${esc(paper.title)}</small></a>`}
-      ${next ? `<a rel="next" href="${prefix}${sectionPath(next)}#paper-top"><span>Next →</span><small>${esc(next.title)}</small></a>` : current || continuous ? `<a rel="next" href="${prefix}paper/sources/#paper-top"><span>Next →</span><small>Sources</small></a>` : `<a rel="prev" href="${prefix}paper/in-memory/#paper-top"><span>← Previous</span><small>In memory</small></a>`}
+      ${next ? `<a rel="next" href="${prefix}${sectionPath(next)}#paper-top"><span>Next →</span><small>${esc(next.title)}</small></a>` : continuous ? `<a href="#sources"><span>Sources</span><small>Notes on this page</small></a>` : current ? `<a rel="next" href="${prefix}paper/sources/#paper-top"><span>Next →</span><small>Sources</small></a>` : `<a rel="prev" href="${prefix}paper/in-memory/#paper-top"><span>← Previous</span><small>In memory</small></a>`}
     </nav>
-    <footer class="paper-footer"><p>${current ? 'Section ' + current + ' of ' + paper.sections.length + ' · ' : ''}<a href="${prefix}paper/sources/">Sources</a> · <a href="#paper-top">Back to top</a></p><p>Reading edition · ${paper.edition}. Main research cutoff: ${paper.evidenceCutoff}. Later checks and additions are dated where they appear.</p><p>This is an independent research project, not an official City website.</p><p><a href="${prefix}about/">About the guide</a> · <a href="mailto:contact@coloradostreetbridgeproject.com">Questions or corrections</a></p><p>If you or someone you know is struggling or in crisis, contact the 988 Suicide &amp; Crisis Lifeline: <a href="tel:988">call 988</a> or <a href="sms:988">text 988</a>.</p></footer>
+    <footer class="paper-footer"><p>${current ? 'Section ' + current + ' of ' + paper.sections.length + ' · ' : ''}<a href="${continuous?'#sources':prefix+'paper/sources/'}">Sources</a> · <a href="#paper-top">Back to top</a></p><p>Reading edition · ${paper.edition}. Main research cutoff: ${paper.evidenceCutoff}. Later checks and additions are dated where they appear.</p><p>This is an independent research project, not an official City website.</p><p><a href="${prefix}about/">About the guide</a> · <a href="mailto:contact@coloradostreetbridgeproject.com">Questions or corrections</a></p><p>If you or someone you know is struggling or in crisis, contact the 988 Suicide &amp; Crisis Lifeline: <a href="tel:988">call 988</a> or <a href="sms:988">text 988</a>.</p></footer>
   </div>
 </body>
 </html>
 `.replace(/[ \t]+$/gm, ''));
+}
+
+function renderSources(continuous=false) {
+  return paper.sources.replace(/(<div id="csb-source-(\d+)" class="csb-source">)([\s\S]*?)(?=<div id="csb-source-|$)/g, (match, open, number, rest) => {
+    // Insert return links before this source's own closing div, never into its note.
+    const refs = (references.get(number) || []).filter(r => !continuous || r.continuous);
+    const counts = new Map();
+    const links = refs.map(r => {
+      const group=r.path+r.number;
+      counts.set(group, (counts.get(group) || 0) + 1);
+      return `<li><a href="${continuous?'':'../../'+r.path}#${r.id}" data-citation-return>${!continuous && r.continuous?'One page · ':''}Section ${r.number} · ${esc(r.title)}${refs.filter(x => x.path === r.path && x.number === r.number).length > 1 ? ' · reference ' + counts.get(group) : ''}</a></li>`;
+    }).join('');
+    const back = '<a class="return-to-passage" data-return-to-passage hidden>Return to passage</a>';
+    const passages = `<details class="source-passages"><summary>Passages citing this source</summary><ul>${links}</ul></details>`;
+    return open + back + rest.replace('</div>', passages + '</div>');
+  });
 }
 
 function buildPaper() {
@@ -115,20 +131,9 @@ function buildPaper() {
     output.push({path: sectionPath(section), html: pageHtml({route: sectionPath(section), current: section.number, title: section.number === 1 ? paper.title : section.title, content: renderSection(section), table: section.table})});
   }
   const continuous=paper.sections.map(section=>`<section class="continuous-section" id="section-${sectionKey(section)}" aria-label="${esc(section.title)}"><p class="section-marker">Section ${section.number} of 13 · <a href="../../${sectionPath(section)}#paper-top">Open chapter</a></p>${section.number===1?'<h2>'+esc(section.title)+'</h2>':''}${renderSection(section,true)}</section>`).join('\n');
-  output.push({path:'paper/all/',html:pageHtml({route:'paper/all/',title:paper.title+' · Read on one page',content:continuous,continuous:true})});
-  let sources = paper.sources.replace(/(<div id="csb-source-(\d+)" class="csb-source">)([\s\S]*?)(?=<div id="csb-source-|$)/g, (match, open, number, rest) => {
-    // Insert return links before this source's own closing div, never into its note.
-    const refs = references.get(number) || [];
-    const counts = new Map();
-    const links = refs.map(r => {
-      const group=r.path+r.number;
-      counts.set(group, (counts.get(group) || 0) + 1);
-      return `<li><a href="../../${r.path}#${r.id}" data-citation-return>${r.continuous?'One page · ':''}Section ${r.number} · ${esc(r.title)}${refs.filter(x => x.path === r.path && x.number === r.number).length > 1 ? ' · reference ' + counts.get(group) : ''}</a></li>`;
-    }).join('');
-    const returns = `<a class="return-to-passage" data-return-to-passage hidden>Return to passage ↑</a><details class="source-passages"><summary>Passages citing this source</summary><ul>${links}</ul></details>`;
-    return open + rest.replace('</div>', returns + '</div>');
-  });
-  sources = '<h1>Sources</h1>' + sources;
+  const notes = '<div class="paper-sources" id="sources"><h2>Sources</h2>' + renderSources(true) + '</div>';
+  output.push({path:'paper/all/',html:pageHtml({route:'paper/all/',title:paper.title+' · Read on one page',content:continuous+notes,continuous:true})});
+  const sources = '<h1>Sources</h1>' + renderSources();
   output.push({path: 'paper/sources/', html: pageHtml({route: 'paper/sources/', title: 'Sources', content: sources})});
   for (const page of output) {
     const target = path.join(root, page.path, 'index.html');

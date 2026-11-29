@@ -41,10 +41,15 @@ for (const [file, html] of rendered) {
   assert(html.includes('property="og:site_name"'));
   assert(html.includes('name="twitter:card"'));
   for (const [,id,href] of html.matchAll(/<a class="csb-cite" id="([^"]+)" href="([^"]+)"/g)) {
-    assert(!href.includes('?'), 'Citations use one canonical Sources URL');
+    assert(!href.includes('?'), 'Citations use stable source fragments without query state');
     const source = href.match(/#csb-source-(\d+)$/)[1];
     const entry = rendered.get('paper/sources/index.html').split('<div id="csb-source-'+source+'"')[1].split('</div>')[0];
     assert(entry.includes('../../' + file.replace('index.html', '') + '#' + id), 'Each source retains the exact citing passage');
+    if (file === 'paper/all/index.html') {
+      assert.equal(href, '#csb-source-' + source, 'Continuous citations stay on the same page');
+      const localEntry = html.split('<div id="csb-source-'+source+'"')[1].split('</div>')[0];
+      assert(localEntry.includes('href="#' + id + '" data-citation-return'), 'Every continuous citation has an ordinary same-page return');
+    }
   }
   const contents = html.match(/<nav aria-label="Paper contents">([\s\S]*?)<\/nav>/)[1];
   assert.equal((contents.match(/<li>/g)||[]).length,13,'Sources is separate from the 13 numbered sections');
@@ -86,7 +91,16 @@ for (const number of [14,16,18]) {
 const continuous=rendered.get('paper/all/index.html');
 assert.equal((continuous.match(/class="csb-cite"/g)||[]).length,citations/2,'Every chapter citation appears in the continuous edition');
 assert.equal((continuous.match(/class="continuous-section"/g)||[]).length,13);
-assert(!continuous.includes('class="csb-source"'),'Sources stay on their own page');
+assert.equal((continuous.match(/class="csb-source"/g)||[]).length,51,'All notes are included in the continuous edition');
+assert(continuous.indexOf('id="sources"') > continuous.indexOf('id="section-in-memory"'),'Notes follow the complete paper');
+assert(continuous.includes('class="contents-sources" href="#sources"'),'Contents goes to the notes on this page');
+const stripReturns = html => html.replace(/<a class="return-to-passage"[^>]*>[\s\S]*?<\/a>/g,'').replace(/<details class="source-passages">[\s\S]*?<\/details>/g,'');
+const localSources = continuous.split('<div class="paper-sources" id="sources"><h2>Sources</h2>')[1].split('</main>')[0];
+assert.equal(stripReturns(localSources).trim(),paper.sources+'</div>','Every source note and illustration credit is reproduced without a prose change');
+for (const [,href] of localSources.matchAll(/href="([^"]+)" data-citation-return/g)) assert(href.startsWith('#all-'),'Continuous note returns stay in the continuous edition');
+for (const [,entry] of continuous.matchAll(/<div id="csb-source-\d+" class="csb-source">([\s\S]*?)<\/div>/g)) {
+  assert(entry.indexOf('data-return-to-passage') < entry.indexOf('<p'),'The exact return appears above the note');
+}
 assert(continuous.includes('By Christopher Clark'));
 assert(continuous.includes('About '+require('../scripts/paper-data.cjs').readingMinutes+' minutes, excluding Sources'));
 assert(rendered.get('paper/index.html').includes('href="../paper/all/#paper-top">Read on one page'),'Opening the continuous edition starts at its title');
@@ -141,12 +155,12 @@ for (const [slug, oldText, newText] of [
 // Exercise citation return behavior with real generated links, including storage
 // failures, prior shared URLs, hash navigation, and back/forward restoration.
 const sampleHref = 'https://example.org/ColoradoStreetBridge/paper/2024/#citation-2';
-function returnContext({url='https://example.org/ColoradoStreetBridge/paper/sources/#csb-source-21', stored, blocked=false, target=sampleHref, citeId='citation-2'}={}) {
+function returnContext({url='https://example.org/ColoradoStreetBridge/paper/sources/#csb-source-21', stored, blocked=false, target=sampleHref, otherTargets=[], samePage=false, citeId='citation-2'}={}) {
   const events={}, storage=new Map(stored ? [['csb-paper-return:csb-source-21',stored]] : []);
   const back={hidden:true,setAttribute(k,v){this[k]=v;}};
-  const fallback={href:target,getAttribute(){return target;}};
-  const source={id:'csb-source-21',classList:{contains:()=>true},querySelectorAll:()=>[fallback],querySelector:()=>back};
-  const citation={href:'https://example.org/ColoradoStreetBridge/paper/sources/#csb-source-21',id:citeId,addEventListener(k,fn){this[k]=fn;}};
+  const fallbacks=[target,...otherTargets].map(href=>({href,getAttribute(){return samePage?new URL(href).hash:href;}}));
+  const source={id:'csb-source-21',classList:{contains:()=>true},querySelectorAll:()=>fallbacks,querySelector:()=>back};
+  const citation={href:samePage?new URL('#csb-source-21',url).href:'https://example.org/ColoradoStreetBridge/paper/sources/#csb-source-21',id:citeId,addEventListener(k,fn){this[k]=fn;}};
   const context={URL,URLSearchParams,location:new URL(url),sessionStorage:{getItem(k){if(blocked)throw Error('Denied');return storage.get(k);},setItem(k,v){if(blocked)throw Error('Denied');storage.set(k,v);}},addEventListener(k,fn){events[k]=fn;},document:{querySelectorAll(s){return s==='.csb-cite'?[citation]:[back];},getElementById(id){return id===source.id?source:null;}}};
   vm.runInNewContext(read('paper/sources.js'),context);
   return {context,back,citation,events,storage};
@@ -159,8 +173,30 @@ const reader=returnContext({url:sampleHref});reader.citation.click();assert.equa
 for(const options of [{blocked:true},{stored:'/other-site/#citation-2'},{url:'https://example.org/ColoradoStreetBridge/paper/sources/?from=../../other&cite=citation-2#csb-source-21'}])assert(returnContext(options).back.hidden);
 const denied=returnContext({url:sampleHref,blocked:true});assert.doesNotThrow(()=>denied.citation.click());
 const legacy=returnContext({url:'https://example.org/ColoradoStreetBridge/paper/sources/?from=2024&cite=citation-2#csb-source-21'});assert(!legacy.back.hidden);assert.equal(legacy.back.href,sampleHref);
-const continuousId=continuous.match(/id="([^"]+)" href="\.\.\/\.\.\/paper\/sources\/#csb-source-21"/)[1];
+const continuousIds=[...continuous.matchAll(/id="([^"]+)" href="#csb-source-21"/g)].map(m=>m[1]);
+const continuousId=continuousIds[0];
 const fullTarget='https://example.org/ColoradoStreetBridge/paper/all/#'+continuousId;
 const full=returnContext({url:fullTarget,target:fullTarget,citeId:continuousId});full.citation.click();
 const fullReturn=returnContext({stored:full.storage.get('csb-paper-return:csb-source-21'),target:fullTarget});assert(!fullReturn.back.hidden);assert.equal(fullReturn.back.href,fullTarget,'Return stays in the continuous edition at the exact citation');
+// Same-document fragment navigation must return to the clicked occurrence even
+// when session storage is denied or a source is cited more than once.
+assert(continuousIds.length > 1);
+const otherTarget='https://example.org/ColoradoStreetBridge/paper/all/#'+continuousIds[1];
+for (const blocked of [false,true]) {
+  const local=returnContext({url:fullTarget,target:fullTarget,otherTargets:[otherTarget],citeId:continuousId,samePage:true,blocked});
+  for (const id of continuousIds.slice(0,2)) {
+    local.citation.id=id;
+    local.citation.click();
+    local.context.location.hash='#csb-source-21';
+    local.events.hashchange();
+    assert(!local.back.hidden);
+    assert.equal(local.back.href,'#'+id,'The note returns to the exact clicked citation');
+    local.context.location.hash='#'+id;
+    local.events.hashchange();
+    assert(local.back.hidden,'Return controls reset on leaving the source');
+    local.context.location.hash='#csb-source-21';
+    local.events.pageshow();
+    assert.equal(local.back.href,'#'+id,'Back/forward restores the current return');
+  }
+}
 console.log(JSON.stringify({readingSections: 13, sourceEntries: 51, images, citations, checkedLocalLinks: checked, result: 'Reader navigation, citations, source returns, deployment roots, and retained qualifications passed'}));
