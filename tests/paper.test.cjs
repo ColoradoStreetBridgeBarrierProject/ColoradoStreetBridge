@@ -116,7 +116,7 @@ assert(citations > 380);
 const approvedText = new Map([
  ['questions', 'A suicide-prevention specialist explained how restricting access can give an immediate crisis time to ease or give someone a chance to intervene.'],
  ['2024', 'Gordo asked about cameras and real-time remote communication with a person on the bridge during a crisis. Staff considered these tools possible additions to a physical barrier.'],
- ['2017-2018', 'The full-length fence changed the bridge’s appearance and restricted access. Lower death counts followed its installation. The temporary fence remained in place as Pasadena continued reviewing permanent designs.'],
+ ['2017-2018', 'The temporary fence remained in place as Pasadena continued reviewing permanent designs.'],
  ['delays', 'After the Council chose a physical barrier, staff returned with more detailed engineering, cost, and rescue analysis. Some discussions continued to revisit alternatives the City had already studied.'],
  ['where-that-leaves-pasadena', 'Its effect on the bridge is visible every day. The deaths it may prevent are not.']
 ]);
@@ -128,7 +128,7 @@ const conceptAlt = 'Three Apexx Architecture concept renderings from November 20
 assert(rendered.get('paper/2023/index.html').includes('alt="'+conceptAlt+'"'));
 assert(continuous.includes('alt="'+conceptAlt+'"'));
 assert(!continuous.includes('This is a proposal, not a photograph of an installed barrier.'));
-assert(continuous.includes('The years that followed were not a rush.'));
+assert(!continuous.includes('The years that followed were not a rush.'));
 assert(rendered.get('paper/where-that-leaves-pasadena/index.html').includes('id="passage-143"><span id="passage-144"></span>'));
 const budgetQualification = 'In May 2023, Council assigned the General Fund to cover unpaid ARPA commitments. The federal reports give no spending figure for this bridge. The City’s records do not establish how much is currently available after outstanding commitments.';
 for (const file of ['app.js','evidence-and-limits/index.html','preserved-records/tables.html']) assert(read(file).includes(budgetQualification), 'Shared approved funding qualification: '+file);

@@ -271,7 +271,7 @@ for(const query of ['The fence everyone can see','  THE fence  everyone can SEE 
 const graftonSearch=run('searchView("Grafton")');
 assert(/href="\/paper\/where-that-leaves-pasadena\/#passage-\d+"/.test(graftonSearch),'A prose search still links to its matching passage');
 assert(graftonSearch.includes('<mark>Grafton</mark>'));
-for(const [query,target] of [['Christopher Clark','paper/'],['The fence everyone can see','paper/'],['La La Land','paper/'],['higher-capacity cushion','paper/2024/'],['not a rush','paper/2018-2019/']]){
+for(const [query,target] of [['Christopher Clark','paper/'],['The fence everyone can see','paper/'],['La La Land','paper/'],['higher-capacity cushion','paper/2024/'],['warned against rushing','paper/2018-2019/']]){
  const matches=index.filter(x=>x.type==='Paper'&&run(`SearchText.score(${JSON.stringify(x)},SearchText.terms(${JSON.stringify(query)}))`)>0);
  assert(matches.some(x=>x.path===target),query+': paper search match');
  assert.equal(new Set(matches.map(x=>x.path)).size,matches.length,'Group paper results by chapter');
@@ -325,10 +325,9 @@ assert(run('evidence()').includes('73324'));
 assert(!run('evidence()').includes('Of 678 respondents'));
 assert(run('evidence()').includes('PDF p. 184 excerpt'));
 assert(run('overview()').includes('What alternatives were studied?'));
-assert(run('forecastComparison()').includes('August 2020, if the City approved the funding'));
+assert(run('forecastComparison()').includes('Construction could begin in August 2020 if the City approved additional funding.'));
 assert(run('forecastComparison()').includes('Construction funding remained unidentified.'));
 assert.equal((run('forecastComparison()').match(/scope="row"/g)||[]).length,3);
-assert(run('speakerView()').includes('including those that support or challenge my conclusions'));
 assert(!run('timeline.find(t=>t.date==="Nov 2023").result').includes('meeting that timing milestone'));
 assert.notEqual(run('reviewDates.baseline'),run('reviewDates.siteUpdated'));
 assert.equal(run('reviewDates.baseline'),'2026-09-01','A scoped agenda review must not advance the main research cutoff');
@@ -570,7 +569,7 @@ assert(run('speakerView()').includes('All 23 speakers'));
 assert(run('speakerView("other")').includes('35 entries from 15 people'));
 assert(!run('speakerView("madison")').includes('class="chronology-note"'));
 assert(!run('speakerView("other")').includes('I chose passages about decisions'));
-assert(run('speakerView()').includes('I chose passages about decisions, alternatives, and timing, including those that support or challenge my conclusions.'));
+assert(!run('speakerView()').includes('I chose passages about decisions, alternatives, and timing, including those that support or challenge my conclusions.'));
 assert(!run('speakerView()').includes('A recurring question does not establish'));
 assert(!run('overview()').includes('The record contains both practical delays'));
 assert(run('overview()').includes('I found no final design approval, confirmed funding to build the barrier, or construction date.'));
@@ -629,7 +628,7 @@ for(const y of ['2018','2021','2024','2026']){
  assert.equal((run('speakerView("all","all",'+JSON.stringify(y)+')').match(/class="remark-card"/g)||[]).length,selected.length);
 }
 assert(run('meetingsView("all","newest")').indexOf('id="meeting-2026-09-16"')<run('meetingsView("all","newest")').indexOf('id="meeting-2024-01-09"'));
-assert(run('viewMarkup({view:"timeline"})').includes('construction in August 2020, if the City approved the funding'));
+assert(run('viewMarkup({view:"timeline"})').includes('Public Works expected to ask the City Council to approve the barrier concept in December 2019.'));
 assert(run('evidence()').indexOf('2021 survey')<run('evidence()').indexOf('2024 survey'));
 assert(run('evidence()').indexOf('id="research"')<run('evidence()').indexOf('id="design-criteria"'));
 assert.equal(json('searchIndex().filter(x=>x.title==="Height depends on the measurement point")')[0].route,'evidence/0');
@@ -652,7 +651,8 @@ console.log('September 17 audit regression checks passed');
 
 // The approved plain-language pass changes explanations, not evidence or quotations.
 const plainTimeline=run('viewMarkup({view:"timeline"})');
-for(const phrase of ['Agreeing to a barrier was only the first step','Planned dates and what happened next','Finishing the design is one step. Building the barrier is another.','if the City approved the funding'])assert(plainTimeline.includes(phrase),phrase);
+for(const phrase of ['Agreeing to a barrier was only the first step','Planned dates and what happened next','if the City approved additional funding'])assert(plainTimeline.includes(phrase),phrase);
+assert(!plainTimeline.includes('These dates were estimates.'));
 for(const phrase of ['What does the evidence tell us?','Would deaths move elsewhere?','Research does not identify one best design for every bridge','People chose whether to take part.','using different totals','available after outstanding commitments','federal American Rescue Plan Act','approximately where each discussion begins'])assert(run('evidence()').includes(phrase),phrase);
 assert(run('overview()').includes('What the new target means'));
 assert(run('alternatives("netting")').includes('Engineers had not designed the connections'));
