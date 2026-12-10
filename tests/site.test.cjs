@@ -41,7 +41,7 @@ assert.equal(run('Object.keys(speakers).length'),8);
 const preserved={
  'speakers.js':'02b6bc0b5c5a2195a95d4f101ef3bc6014d57c999ef07e25e82e3f3bdc75be3e',
  'other-speakers.js':'c00f1550537f05aebaebadbcfbc9f9cfb8447a7c880cc357687bd88fcd664ce9',
- 'resources.js':'573177a9052b8a5dbbf85460769e1137cffd80507c3a5829ffad50bbde4476d3'
+ 'resources.js':'118abbfcd4548c65ba708a4a0609c0bf6528dd2512f5a69e0abdbe6db53ca07a'
 };
 for(const [name,sha] of Object.entries(preserved))assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(dir,name))).digest('hex'),sha,name+': reviewed data changed');
 const folderCases=[
@@ -158,9 +158,9 @@ assert.equal(snippetText('<p>2017<strong>–2021</strong>, $<em>1.48</em> millio
 assert.equal(snippetText('<p>First<br>Second<br />Third</p>'),'First Second Third');
 assert.equal(snippetText('<P>One.</P><P>Two.</P>'),'One. Two.');
 const sourceSnippet=index.find(x=>x.route==='evidence/7').text;
-assert(sourceSnippet.includes('shown. Selected remarks'),'Adjacent paragraphs must stay separated in the actual index');
-assert(!sourceSnippet.includes('shown.Selected'));
-assert(run('searchView("How to use the sources")').replace(/<[^>]*>/g,'').includes('shown. Selected'),'Rendered search excerpt must preserve the paragraph boundary, including around search highlights');
+assert(sourceSnippet.includes('begins. Selected remarks'),'Adjacent paragraphs must stay separated in the actual index');
+assert(!sourceSnippet.includes('begins.Selected'));
+assert(run('searchView("How to use the sources")').replace(/<[^>]*>/g,'').includes('begins. Selected'),'Rendered search excerpt must preserve the paragraph boundary, including around search highlights');
 assert.equal(index.length,184,'Retain earlier search entries and add the gallery, directory, About, and corrections destinations');
 assert.equal(index.filter(x=>x.type==='Paper').length,13);
 const historyResult=index.find(item=>item.route==='timeline/history');
@@ -349,6 +349,8 @@ for(const id of ['meeting-2017-07-19','meeting-2018-04-18','meeting-2019-04-17',
 assert(run('meetingRecords.find(m=>m.id==="meeting-2020-02-03").note').includes('The Clerk reported having no recording.'),'Retain the Clerk’s specific recording response');
 const projectGatewayLinks=json('meetingRecords.flatMap(m=>m.links).filter(l=>l.url===urls.project&&l.note)');
 assert.equal(projectGatewayLinks.length,0,'Verified documents now open directly');
+const preservationMeeting = json('meetingRecords.find(m=>m.id==="meeting-2023-12-05")');
+assert(preservationMeeting.links.some(l=>l.label==='Recording' && l.url==='https://pasadena.granicus.com/player/clip/7050?view_id=20&redirect=true'));
 const verifiedMeetingPdfs={
  '2019-10-29':['2019-10-29-%E2%80%93-Colorado-Street-Bridge-%E2%80%93-Community-Meeting-Presentation.pdf'],
  '2019-11-26':['2019-11-26-Design-Commission-Memo.pdf','2019-11-26-Design-Commission-Presentation.pdf'],
