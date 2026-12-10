@@ -518,6 +518,10 @@ const meetingRecords = [
     "title": "Review of the three new designs",
     "links": [
       {
+        "label": "Recording",
+        "url": "https://pasadena.granicus.com/player/clip/7050?view_id=20&redirect=true"
+      },
+      {
         "label": "Presentation",
         "url": "https://www.cityofpasadena.net/public-works/wp-content/uploads/sites/29/2023-12-05-Historic-Preservation-Commission-Presentation.pdf"
       },
