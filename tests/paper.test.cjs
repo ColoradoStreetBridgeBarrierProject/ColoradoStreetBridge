@@ -36,7 +36,7 @@ for (const [file, html] of rendered) {
   assert(!/sandbox:|\/workspace\/|libfile_|file_000000|data:image|private preview/.test(html), file + ': no internal references');
   assert(html.includes('href="tel:988"'));
   assert(html.includes('href="sms:988"'));
-  assert(html.includes('Main research cutoff: September 1, 2026. Later checks and additions are dated where they appear.'));
+  assert(!/Reading edition ·|Main research cutoff|Later checks and additions are dated where they appear/i.test(html));
   assert(html.includes('not an official City website'));
   assert(html.includes('property="og:site_name"'));
   assert(html.includes('name="twitter:card"'));
