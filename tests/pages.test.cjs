@@ -58,7 +58,7 @@ for(const base of ['https://coloradostreetbridgeproject.com/','https://example.o
   const previous=base+'who-said-what/';
   app.context.location=new URL(previous);app.events.popstate();
   assert.equal(app.run('readRoute().view'),'speakers','Back/forward must read the pathname');
-  assert.equal((app.nodes.content.innerHTML.match(/class="remark-card"/g)||[]).length,75);
+  assert.equal((app.nodes.content.innerHTML.match(/class="remark-card"/g)||[]).length,76);
   const beforeClick=app.context.location.href;
   app.events.click({ctrlKey:true,target:{closest(){throw new Error('Modified click was intercepted');}}});
   assert.equal(app.context.location.href,beforeClick);
@@ -146,7 +146,7 @@ const removedRoute=load('https://coloradostreetbridgeproject.com/#changes',overv
 assert.equal(removedRoute.run('readRoute().view'),'overview','Old hash links must not render the removed page');
 assert.equal(removedRoute.run('Object.hasOwn(sectionPaths,"changes")'),false);
 assert.equal(removedRoute.run('typeof changesView'),'undefined');
-assert.equal((who.match(/class="remark-card"/g)||[]).length,75);
+assert.equal((who.match(/class="remark-card"/g)||[]).length,76);
 assert.equal((read('meetings-and-documents/index.html').match(/class="directory-card"/g)||[]).length,34);
 assert.equal((read('news-and-commentary/index.html').match(/class="directory-card news-card"/g)||[]).length,28);
 for(const page of pages)assert(!/psn-2018-barriers|psn-2018-fence|psn-2020/i.test(read(page+'index.html')),page+': unreviewed news entry returned');
@@ -270,7 +270,7 @@ for(const attribute of ['name="description"','property="og:description"','name="
 }
 assert.equal((alternatives.match(/class="approach-card"/g)||[]).length,4);
 assert(!alternatives.includes('aria-current="page">Horizontal netting'),'Overview must not silently select one alternative');
-assert.equal((who.match(/class="earlier-work"/g)||[]).length,59,'Keep the selected background passages in accessible disclosures');
+assert.equal((who.match(/class="earlier-work"/g)||[]).length,60,'Keep the selected background passages in accessible disclosures');
 assert(who.includes('Earlier landscaping findings did not evaluate this exact layered configuration.'),'Retain the scope of the earlier netting review');
 assert(who.includes('Hampton had proposed continuous staffing, and Gordo had suggested a host or guide model.'),'Use staffing background for Kennedy’s staffing entry');
 assert(about.includes('id="sources"'),'Shared source method has a stable destination');
@@ -313,9 +313,9 @@ for(const base of ['https://coloradostreetbridgeproject.com/','https://example.o
 assert(!/\.route-anchor\s*\{[^}]*(?:display:\s*none|visibility:\s*hidden)/.test(read('styles.css')));
 // The metadata describes the whole collection, independently of active filters.
 metadataApp.run('speakerDirectory.wilson.remarks.push({...speakerDirectory.wilson.remarks[0],id:"count-only-test"})');
-assert(metadataApp.run('pageMetadata({view:"speakers",arg:"jones"}).description').startsWith('Read 76 selected entries'));
+assert(metadataApp.run('pageMetadata({view:"speakers",arg:"jones"}).description').startsWith('Read 77 selected entries'));
 metadataApp.run('speakerDirectory.wilson.remarks.pop()');
-assert(metadataApp.run('pageMetadata({view:"speakers",arg:"jones"}).description').startsWith('Read 75 selected entries'));
+assert(metadataApp.run('pageMetadata({view:"speakers",arg:"jones"}).description').startsWith('Read 76 selected entries'));
 const chronology=read('timeline/index.html');
 for(const entry of chronology.matchAll(/<article class="timeline-item"[^>]*>([\s\S]*?)<\/article>/g)){
  assert(entry[1].includes('<h3>'),'Chronology entries belong beneath the chronology H2');
@@ -337,7 +337,7 @@ for(const route of pages){
   assert(!html.includes('Page revised:'));
 }
 const collectionHtml=read('who-said-what/index.html');
-const collectionDescription='Read 75 selected entries about the Colorado Street Bridge project, with earlier work, responses, source notes, and recording timestamps.';
+const collectionDescription='Read 76 selected entries about the Colorado Street Bridge project, with earlier work, responses, source notes, and recording timestamps.';
 for(const attribute of ['name="description"','property="og:description"','name="twitter:description"'])assert(collectionHtml.includes('<meta '+attribute+' content="'+collectionDescription+'">'),'Keep all three collection descriptions synchronized');
 assert.equal(sitemapDates['who-said-what/'],'2026-12-10');
 assert.equal(sitemapDates['news-and-commentary/'],'2026-12-10');
