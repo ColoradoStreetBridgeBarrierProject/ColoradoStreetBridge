@@ -1,6 +1,7 @@
 'use strict';
 // Directory additions checked September 12, 2026; later reviews are dated in their entries.
 const resourceUrls = {
+  "dec2023Forecast": "https://pasadena.granicus.com/MediaPlayer.php?view_id=20&clip_id=7050&entrytime=1458",
   "dropbox": "https://coloradostreetbridgeproject.com/preserved-records/",
   "minutes20170719": "https://coloradostreetbridgeproject.com/preserved-records/2017-07-19_Public_Safety_Committee_Minutes.pdf",
   "minutes20180418": "https://coloradostreetbridgeproject.com/preserved-records/2018-04-18_Public_Safety_Committee_Minutes.pdf",
@@ -522,6 +523,10 @@ const meetingRecords = [
         "url": "https://pasadena.granicus.com/player/clip/7050?view_id=20&redirect=true"
       },
       {
+        "label": "Recording · Forecast starts at 24:21",
+        "source": "dec2023Forecast"
+      },
+      {
         "label": "Presentation",
         "url": "https://www.cityofpasadena.net/public-works/wp-content/uploads/sites/29/2023-12-05-Historic-Preservation-Commission-Presentation.pdf"
       },
@@ -530,7 +535,7 @@ const meetingRecords = [
         "url": "https://www.cityofpasadena.net/commissions/wp-content/uploads/sites/31/2023-12-05-Historic-Preservation-Commission-Minutes.pdf"
       }
     ],
-    "note": "",
+    "note": "Hayden Melbourn, a principal engineer with Public Works, said staff would probably return to the Public Safety Committee in May or June 2024 with public comments. He gave no date for Council approval. He did not say who changed the schedule or why.",
     "kind": "Project meeting"
   },
   {

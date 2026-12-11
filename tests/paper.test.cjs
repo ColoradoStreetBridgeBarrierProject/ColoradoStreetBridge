@@ -132,7 +132,9 @@ assert(!continuous.includes('The years that followed were not a rush.'));
 assert(rendered.get('paper/where-that-leaves-pasadena/index.html').includes('id="passage-143"><span id="passage-144"></span>'));
 const budgetQualification = 'In May 2023, Council assigned the General Fund to cover unpaid ARPA commitments. The federal reports give no spending figure for this bridge. The City’s records do not establish how much is currently available after outstanding commitments.';
 for (const file of ['app.js','evidence-and-limits/index.html','preserved-records/tables.html']) assert(read(file).includes(budgetQualification), 'Shared approved funding qualification: '+file);
-assert(rendered.get('paper/2018-2019/index.html').includes('provided the City approved additional construction funding'));
+for (const page of ['paper/2018-2019/index.html', 'paper/forecasts/index.html']) {
+  assert(rendered.get(page).includes('Public Works expected to ask the City Council to approve the barrier concept in December 2019. Construction could begin in August 2020 if the City approved additional funding.'));
+}
 assert(rendered.get('paper/forecasts/index.html').includes('The fiscal year 2026 reports repeatedly moved the expected committee return, then omitted a return date in the year-end report.'));
 assert(routes.indexOf('paper/questions/') === routes.indexOf('paper/2024/') + 1);
 assert(routes.indexOf('paper/forecasts/') === routes.indexOf('paper/2025-2026/') + 1);

@@ -11,6 +11,33 @@ const speakerTopics = {
   "funding": "Funding and project costs"
 };
 const speakers = {
+  "melbourn": {
+    "name": "Hayden Melbourn",
+    "role": "Principal engineer, Public Works",
+    "remarks": [{
+      "id": "melbourn-committee-forecast",
+      "title": "When staff expected to return to the Public Safety Committee",
+      "meeting": "dec2023Forecast",
+      "time": "00:24:21",
+      "recordingLabel": "Open recording · Forecast starts at 24:21",
+      "topic": "design",
+      "quote": null,
+      "context": "Melbourn said staff would probably return to the Public Safety Committee in May or June 2024 with public comments.",
+      "earlier": "In August 2023, Public Works expected the committee to make a recommendation in January 2024. It expected the Council to approve a design in February 2024.",
+      "response": "Melbourn gave no new date for Council approval. He did not say who changed the schedule or why.",
+      "outcome": "The Public Safety Committee reviewed the designs in July 2024.",
+      "links": [
+        {"label": "August 29 presentation · Schedule on slide 42", "url": "https://www.cityofpasadena.net/public-works/wp-content/uploads/sites/29/2023-08-29-Community-Engagement-Presentation.pdf#page=42"},
+        {"label": "July 17, 2024 committee minutes", "source": "m2024"}
+      ],
+      "refs": "16",
+      "kind": "Discussion summary",
+      "basis": "The recording opens at 24:18. Melbourn begins the forecast at 24:21.",
+      "sortDate": "2023-12-05",
+      "date": "December 5, 2023",
+      "body": "Historic Preservation Commission"
+    }]
+  },
   "hawkesworth": {
     "name": "Matt Hawkesworth",
     "role": "Acting city manager",

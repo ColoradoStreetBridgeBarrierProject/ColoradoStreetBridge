@@ -29,7 +29,7 @@ for(const name of bundled?['assets/guide.js']:['search.js','paper/search-data.js
 const run=code=>vm.runInContext(code,context), json=code=>JSON.parse(run('JSON.stringify('+code+')'));
 assert.equal(cssProperties['--mobile-header-height'],'68px','Initial render measures the mobile header');
 if(context.ResizeObserver)assert.equal(resizeTarget,elements['.topbar']);
-assert.equal(run('Object.keys(speakers).length'),8);
+assert.equal(run('Object.keys(speakers).length'),9);
 // October 2 bounded update: two cushion summaries identify Fire consistently,
 // and the September 2022 directory now includes its existing official recording.
 // Quotations and the September 22 author-audio-checked exchange remain unchanged.
@@ -39,9 +39,9 @@ assert.equal(run('Object.keys(speakers).length'),8);
 // October 5 editorial cleanup: label the May finance packet's Bridge row accurately.
 // October 10: remove Hand-checked from three directory labels, preserving the linked records.
 const preserved={
- 'speakers.js':'02b6bc0b5c5a2195a95d4f101ef3bc6014d57c999ef07e25e82e3f3bdc75be3e',
+ 'speakers.js':'3548b3621fd7a91d8ed3ed913499c90db380d8fe6f8bff12ecf347947ee1b5fe',
  'other-speakers.js':'c00f1550537f05aebaebadbcfbc9f9cfb8447a7c880cc357687bd88fcd664ce9',
- 'resources.js':'118abbfcd4548c65ba708a4a0609c0bf6528dd2512f5a69e0abdbe6db53ca07a'
+ 'resources.js':'20dd57a155e66cb8edce0e60b150b8d787cbf1d0634889257ba74782ebb4d4de'
 };
 for(const [name,sha] of Object.entries(preserved))assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(dir,name))).digest('hex'),sha,name+': reviewed data changed');
 const folderCases=[
@@ -76,6 +76,21 @@ for(const [date,source,folderId,kind] of folderCases){
  assert(!record.links.some(l=>l.source==='dropbox'),'Document entry must not fall back to the general archive');
 }
 assert.equal(folderTargets.size,6,'Minutes and agenda packet must have distinct destinations');
+
+const forecastRecording = new URL(run('urls.dec2023Forecast'));
+assert.equal(forecastRecording.searchParams.get('clip_id'), '7050');
+assert.equal(forecastRecording.searchParams.get('entrytime'), '1458');
+const forecastRemark = json('speakerEntries("melbourn")[0].remark');
+assert.equal(forecastRemark.meeting, 'dec2023Forecast');
+assert.equal(forecastRemark.time, '00:24:21');
+const forecastMeeting = json('meetingRecords.find(m=>m.id==="meeting-2023-12-05")');
+assert(forecastMeeting.links.some(l=>l.label==='Recording' && l.url.includes('/clip/7050')));
+assert(forecastMeeting.links.some(l=>l.source==='dec2023Forecast' && l.label.includes('24:21')));
+const fenceEntry = json('timeline.find(t=>t.id==="2")');
+assert(fenceEntry.text.includes('On August 27, Public Works asked for a bid'));
+assert(fenceEntry.text.includes('began fabricating the fence on September 4'));
+assert(fenceEntry.links.some(([,url])=>url.endsWith('Sep_17_18/AR%207.pdf#page=1')));
+
 for(const [id,expected] of Object.entries({'kennedy-enclosure':['minutes20200203'],'tornek-urgency':['minutes20190417','minutes20190515'],'line-comparison':['minutes20200203']})){
  const remark=json('speakerEntries().find(x=>x.remark.id==='+JSON.stringify(id)+').remark');
  const links=json('remarkSourceLinks('+JSON.stringify(remark)+')');
@@ -95,10 +110,10 @@ for(const source of ['minutes20200203','agenda20200203'])assert(februaryLinks.so
 assert(!februaryLinks.some(l=>l[1]===run('urls.dropbox')));
 
 assert.equal(run('Object.keys(otherSpeakers).length'),15);
-assert.equal(run('speakerEntries().length'),75);
+assert.equal(run('speakerEntries().length'),76);
 assert.equal(run('speakerEntries("other").length'),35);
 const metadata=json('speakerEntries().map(x=>x.remark)'), ids=metadata.map(x=>x.id);
-assert.equal(new Set(ids).size,75);
+assert.equal(new Set(ids).size,76);
 const written=metadata.filter(r=>!r.meeting);assert.equal(written.length,3);
 for(const r of metadata){
  if(r.meeting)assert(r.time.match(/^\d{2}:\d{2}:\d{2}$/),r.id);else assert.equal(r.time,null);
@@ -149,7 +164,7 @@ assert(run('newsView()').includes('data-scroll-target="news-history"'));
 assert(!run('newsView("2024")').includes('data-scroll-target="news-history"'));
 assert(run('newsView()').includes('paper/sources/#csb-source-47'));
 context.location.hash='';
-const index=json('searchIndex()');assert.equal(index.filter(x=>x.type==='Selected remark').length,75);
+const index=json('searchIndex()');assert.equal(index.filter(x=>x.type==='Selected remark').length,76);
 // Match actual DOM textContent: tags alone do not insert spaces.
 const snippetText=html=>run(`SearchText.separateBlocks(${JSON.stringify(html)})`).replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();
 assert.equal(snippetText('<p>One.</p><p>Two.</p>'),'One. Two.');
@@ -161,7 +176,7 @@ const sourceSnippet=index.find(x=>x.route==='evidence/7').text;
 assert(sourceSnippet.includes('begins. Selected remarks'),'Adjacent paragraphs must stay separated in the actual index');
 assert(!sourceSnippet.includes('begins.Selected'));
 assert(run('searchView("How to use the sources")').replace(/<[^>]*>/g,'').includes('begins. Selected'),'Rendered search excerpt must preserve the paragraph boundary, including around search highlights');
-assert.equal(index.length,185,'Retain earlier search entries and add the gallery, directory, About, and corrections destinations');
+assert.equal(index.length,186,'Retain earlier search entries and add the gallery, directory, About, and corrections destinations');
 assert.equal(index.filter(x=>x.type==='Paper').length,13);
 const historyResult=index.find(item=>item.route==='timeline/history');
 assert(historyResult&&historyResult.text.includes('Scoville'));
@@ -405,7 +420,7 @@ assert.equal(index.find(i=>i.route==='evidence/5').title,'What remains unresolve
 assert.equal(index.find(i=>i.route==='evidence/7').title,'How to use the sources');
 assert(!run('evidence()').includes('<h3>What the record leaves open</h3>'));
 assert(!run('evidence()').includes('<h3>How to use the source links</h3>'));
-assert(run('evidence()').includes('The records also show an unexplained disagreement between two 2017 counts.'));
+assert(!run('evidence()').includes('The records also show an unexplained disagreement between two 2017 counts.'));
 assert(!run('evidence()').includes('These statements use different wording and dates. These statements'));
 assert(run('meetingsView()').includes('34 meeting and related records'));
 assert(run('meetingsView("2022")').includes('1 meeting or related record'));
@@ -551,7 +566,7 @@ assert(!/data-copy-entry|class="entry-actions"|class="entry-link"|id="copy-statu
 assert(!/data-copy-entry|class="entry-actions"|class="entry-link"|id="copy-status"|>Entry link<|>Copy entry link</.test(fs.readFileSync(path.join(dir,'who-said-what/index.html'),'utf8')),'Static entries must omit sharing controls too');
 assert.equal(run('typeof copyEntryLink'),'undefined');
 assert.equal(run('typeof entryShare'),'undefined');
-assert.equal((html.match(/class="remark-card"/g)||[]).length,75);
+assert.equal((html.match(/class="remark-card"/g)||[]).length,76);
 assert.equal((html.match(/class="directory-card(?: news-card)?"/g)||[]).length,62);
 assert(!excludedPublisher.test(html),'Removed unreviewed entries must not appear in rendered views');
 for(const [route,id] of [['news/lat-1989','lat-1989'],['meetings/meeting-2024-01-09','meeting-2024-01-09'],['speakers/delgado/delgado-cacti','delgado-cacti']]){
@@ -565,7 +580,7 @@ for(const view of ['overview','timeline','alternatives','evidence','speakers','m
  assert(elements.content.innerHTML.includes(view==='overview'?'<h2>':'<h1>'),view+': section heading');
 }
 assert(styleBlock('[hidden]').includes('display: none !important'),'Responsive display rules must not unhide the hero');
-assert(run('speakerView()').includes('All 23 speakers'));
+assert(run('speakerView()').includes('All 24 speakers'));
 assert(run('speakerView("other")').includes('35 entries from 15 people'));
 assert(!run('speakerView("madison")').includes('class="chronology-note"'));
 assert(!run('speakerView("other")').includes('I chose passages about decisions'));
@@ -616,10 +631,10 @@ assert(run('overview()').includes('In 2018, Pasadena decided to pursue'));
 assert(!run('overview()').includes('records reviewed for this guide'));
 for(const view of ['timelineView()','meetingsView()'])assert(run(view).includes(run('urls.m2018')),'Retain Council minutes with the chronology and meeting records');
 for(const key of ['q426','q127','financeExcerpt'])assert(run('meetingsView()').includes(run('urls.'+key)),'Retain the finance records in the meeting directory');
-console.log(JSON.stringify({mode:bundled?'production bundle':'source files',resizeObserver:!!context.ResizeObserver,speakers:23,entries:75,newEntries:35,quotes:metadata.filter(x=>x.quote).length,writtenEntries:written.length,meetings:34,articles:news.length,filters,indexRecords:index.length,shareControls:(html.match(/data-copy-entry=/g)||[]).length,checks:'preserved data, publisher exclusion, chronology, filters, source-note search, routes, static overview, hero visibility, count units, excerpt verification labels, dated follow-ups, link locators, cache versions, and enlarged-header offsets passed'}));
+console.log(JSON.stringify({mode:bundled?'production bundle':'source files',resizeObserver:!!context.ResizeObserver,speakers:24,entries:76,newEntries:35,quotes:metadata.filter(x=>x.quote).length,writtenEntries:written.length,meetings:34,articles:news.length,filters,indexRecords:index.length,shareControls:(html.match(/data-copy-entry=/g)||[]).length,checks:'preserved data, publisher exclusion, chronology, filters, source-note search, routes, static overview, hero visibility, count units, excerpt verification labels, dated follow-ups, link locators, cache versions, and enlarged-header offsets passed'}));
 
 const personOptions=run('speakerView()').match(/<select id="speaker-person">([\s\S]*?)<\/select>/)[1];
-assert.equal((personOptions.match(/<option /g)||[]).length,24);
+assert.equal((personOptions.match(/<option /g)||[]).length,25);
 assert(run('speakerView("kramer")').includes('1 entry'));
 assert(!run('speakerView("kramer")').includes('1 entries'));
 for(const y of ['2018','2021','2024','2026']){
@@ -733,7 +748,7 @@ listeners['document:submit']({target:{id:'results-search-form'},preventDefault()
 assert(submitPrevented);assert.equal(run('readRoute().query'),'netting & design');
 const visibleMeetings=run('speakerView()');
 assert(visibleMeetings.includes('<details class="meeting-jumps scroll-focus"'));
-assert(visibleMeetings.includes('<summary>Jump to a date (10)</summary>'));
+assert(visibleMeetings.includes('<summary>Jump to a date (11)</summary>'));
 assert.equal((visibleMeetings.match(/data-scroll-target="speaker-controls"/g)||[]).length,(visibleMeetings.match(/class="meeting-group"/g)||[]).length);
 run('navigate("speakers/all?topic=netting&year=2024")');
 const beforeScroll=context.location.href;
@@ -752,7 +767,7 @@ console.log('Search refinement, visible meeting navigation, PDF labels, and narr
 
 // Search keeps metadata and readable source-labeled prose separate.
 const remarkItems=index.filter(item=>item.type==='Selected remark');
-assert.equal(remarkItems.length,75);
+assert.equal(remarkItems.length,76);
 for(const item of remarkItems){
  assert.equal(item.metadata.length,3);
  const preview=json('SearchText.preview('+JSON.stringify(item)+',SearchText.terms('+JSON.stringify(item.title)+'))');
@@ -815,7 +830,7 @@ for(const {remark} of aprilEntries){
 }
 const publicSpeakerPage=run('speakerView()');
 assert.equal((publicSpeakerPage.match(/class="source-legend"/g)||[]).length,1);
-assert.equal((publicSpeakerPage.match(/<details class="exchange-records">/g)||[]).length,75);
+assert.equal((publicSpeakerPage.match(/<details class="exchange-records">/g)||[]).length,76);
 assert(!publicSpeakerPage.includes('<details class="source-detail">'),'Source links and unique notes share one disclosure');
 assert(!publicSpeakerPage.includes('The author'),'Reader copy uses direct attribution');
 assert(!publicSpeakerPage.includes('does not establish that the requested consideration was redundant'));
@@ -826,9 +841,10 @@ for(const phrase of ['retained in','sent account','reviewed source note']){
  assert(!index.filter(x=>x.type==='Selected remark').some(x=>x.text.includes(phrase)),phrase+': internal search text exposed');
 }
 const localCountMarkup=run('localCounts()');
+assert(!localCountMarkup.includes('That difference remains unexplained'));
 assert.equal((localCountMarkup.match(/<table /g)||[]).length,2);
 for(const [period,value] of [['2015',4],['2016',2],['2017',10],['2018',4],['2019',1],['2020',0],['2021 through June 13 only',1],['2022',4],['2023 as of the November 15 meeting',2]])assert(localCountMarkup.includes('<th scope="row">'+period+'</th><td>'+value+'</td>'));
-for(const phrase of ['Pasadena Now quoted then-City Manager Steve Mermell in September 2018','nine people had died at the bridge in 2017','That difference remains unexplained','not a full-year 2021 count','missing years as zero','separate incident categories','00:25:22','00:56:12'])assert(localCountMarkup.includes(phrase));
+for(const phrase of ['Pasadena Now quoted then-City Manager Steve Mermell in September 2018','nine people had died at the bridge in 2017','not a full-year 2021 count','missing years as zero','separate incident categories','00:25:22','00:56:12'])assert(localCountMarkup.includes(phrase));
 assert(run('evidence()').indexOf('id="local-counts"')<run('evidence()').indexOf('id="research"'));
 assert(index.some(x=>x.route==='evidence/9'));
 assert(!run('meetingsView()').includes('exact row association still needs visual verification'));
