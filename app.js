@@ -154,7 +154,7 @@ const timeline = [
     text:'On December 5, Hayden Melbourn, a principal engineer with Public Works, spoke to the Historic Preservation Commission. He said staff would probably return to the Public Safety Committee in May or June 2024 with public comments. He gave no new date for Council approval.',
     note:'In August, Public Works expected a committee recommendation in January 2024 and Council approval in February. Melbourn did not say who changed the schedule or why.',
     links:[
-      ['December 5 transcript excerpt · Committee schedule','https://coloradostreetbridgeproject.com/preserved-records/2023-12-05-bridge-schedule-transcript.txt'],
+      ['December 5 recording · Forecast starts at 24:21','https://pasadena.granicus.com/MediaPlayer.php?view_id=20&clip_id=7050&entrytime=1458'],
       ['August 29 presentation · Schedule on slide 42','https://www.cityofpasadena.net/public-works/wp-content/uploads/sites/29/2023-08-29-Community-Engagement-Presentation.pdf#page=42']
     ]
   },
