@@ -321,7 +321,7 @@ for(const entry of chronology.matchAll(/<article class="timeline-item"[^>]*>([\s
  assert(entry[1].includes('<h3>'),'Chronology entries belong beneath the chronology H2');
  assert(!entry[1].includes('<h2>'));
 }
-const stableTimelineIds=['0','1','2','3','2020-02-03','4','5','6','7','8','2026-11-10-finance','9'];
+const stableTimelineIds=['0','1','2','3','2020-02-03','4','5','6','2023-12-05','7','8','2026-11-10-finance','9'];
 assert.deepEqual(JSON.parse(metadataApp.run('JSON.stringify(timeline.map(t=>t.id))')),stableTimelineIds);
 for(const id of stableTimelineIds)assert(chronology.includes('id="timeline/'+id+'"'),'Native timeline destination '+id);
 for(const card of alternatives.matchAll(/<article class="approach-card">([\s\S]*?)<\/article>/g))assert(card[1].includes('<h3>'));
