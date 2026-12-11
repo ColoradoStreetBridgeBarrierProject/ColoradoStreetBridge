@@ -161,7 +161,7 @@ const sourceSnippet=index.find(x=>x.route==='evidence/7').text;
 assert(sourceSnippet.includes('begins. Selected remarks'),'Adjacent paragraphs must stay separated in the actual index');
 assert(!sourceSnippet.includes('begins.Selected'));
 assert(run('searchView("How to use the sources")').replace(/<[^>]*>/g,'').includes('begins. Selected'),'Rendered search excerpt must preserve the paragraph boundary, including around search highlights');
-assert.equal(index.length,184,'Retain earlier search entries and add the gallery, directory, About, and corrections destinations');
+assert.equal(index.length,185,'Retain earlier search entries and add the gallery, directory, About, and corrections destinations');
 assert.equal(index.filter(x=>x.type==='Paper').length,13);
 const historyResult=index.find(item=>item.route==='timeline/history');
 assert(historyResult&&historyResult.text.includes('Scoville'));
