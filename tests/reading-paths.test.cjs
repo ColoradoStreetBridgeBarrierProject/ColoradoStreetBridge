@@ -10,6 +10,16 @@ const run=code=>vm.runInContext(code,context),json=code=>JSON.parse(run('JSON.st
 for(const topic of ['netting','landscaping','staffing','technology']){
   const html=run('alternatives('+JSON.stringify(topic)+')');
   assert(html.includes('data-route="speakers/all?topic='+topic+'"'));
+  const timeline=html.match(/<article class="timeline-item"[\s\S]*?<\/article>/g);
+  assert.equal(timeline.length,run('topics.'+topic+'.steps.length'));
+  for(const item of timeline)assert.equal((item.match(/<details\b/g)||[]).length,1,'One disclosure per dated entry in '+topic);
+  for(const group of json('GuideData.groups.filter(g=>g.slot==="'+topic+'")')){
+    assert.equal(timeline.filter(item=>item.includes('id="'+group.anchor+'"')).length,1,'Place '+group.anchor+' with its meeting');
+    assert.equal(html.split('id="'+group.anchor+'"').length,2,'Keep a single copy of each passage');
+  }
+  for(const id of json('topics.'+topic+'.steps.flatMap(step=>step.remarks||[])')){
+    assert(html.includes('/who-said-what/#'+id+'" data-route="speakers/all/'+id+'"'),'Both links must reach '+id);
+  }
   const firstEntry=run('speakerEntries("all",'+JSON.stringify(topic)+')[0].remark.id');
   assert(html.includes('/who-said-what/?topic='+topic+'#'+firstEntry),'Static topic links lead to the first matching exchange');
   assert(html.indexOf('class="related-reading"')>html.indexOf('Findings and limits'),'Keep the qualification before the onward link');
@@ -21,6 +31,11 @@ for(const topic of ['netting','landscaping','staffing','technology']){
   assert.equal(run('readRoute().view'),'speakers');
 }
 assert(!run('speakerView("all","effectiveness")').includes('data-route="alternatives/effectiveness"'),'Do not invent a topic page');
+const planting=run('alternatives("landscaping")'),patrols=run('alternatives("staffing")');
+assert(planting.includes('thick trees and shrubs and bushes')&&planting.includes('suggested planting cacti'));
+assert(patrols.includes('gordo-host-program')&&patrols.includes('gordo-staffing')&&patrols.includes('gordo-presence'));
+assert(patrols.includes('Park Safety specialists in the evening')&&patrols.includes('trained security at night'));
+assert(patrols.includes('jones-patrol')&&patrols.includes('hampton-patrol-again'));
 const entries=json('speakerEntries()'),records=json('meetingRecords');
 const matches=records.filter(record=>entries.some(({remark})=>remark.sortDate===record.date&&remark.body===record.body));
 assert.equal(matches.length,10);

@@ -13,12 +13,13 @@ const entries=JSON.parse(run('JSON.stringify(timeline)'));
 const groups=JSON.parse(run('JSON.stringify(GuideData.groups.filter(group=>group.slot.startsWith("timeline-")).map(({slot,anchor})=>({slot,anchor})))'));
 assert.equal(entries.length,13,'Keep the chronology complete');
 const years=Array.from({length:10},(_,i)=>'year-'+(2017+i));
-const targets=[...years,'forecast-heading','project-delays','bridge-history-heading'];
+const targets=[...years,'forecast-heading','project-delays'];
 for(const html of [read('timeline/index.html'),nodes.content.innerHTML]){
   assert(!/data-milestone=|milestone-explorer|milestone-detail/.test(html),'Keep a single chronology');
   const nav=html.match(/<nav [^>]*class="[^"]*timeline-shortcuts[^"]*"[^>]*>([\s\S]*?)<\/nav>/);
   assert(nav&&nav.index<html.indexOf('id="timeline/0"'),'Shortcuts precede the dated entries');
   const links=[...nav[1].matchAll(/href="([^"]+)"/g)].map(match=>new URL(match[1],context.location));
+  assert.equal(links.length,targets.length,'Only include shortcuts within the chronology');
   let previous=-1;
   for(const id of targets){
     const anchor=links.filter(link=>link.hash==='#'+id);
@@ -30,7 +31,7 @@ for(const html of [read('timeline/index.html'),nodes.content.innerHTML]){
     previous=position;
   }
   assert(html.indexOf('id="forecast-heading"')>html.indexOf('id="timeline/9"'),'Put the schedule comparison after the chronology');
-  assert(html.includes('https://www.nps.gov/places/colorado-street-bridge.htm'));
+  assert(!/Before the barrier project|bridge-history-heading|www\.nps\.gov\/places\/colorado-street-bridge/.test(html),'Bridge history has its own page');
   assert(!html.includes('assets/illustrations/'),'Do not misdate existing images as historical snapshots');
 
   const articles=[...html.matchAll(/<article [^>]*data-timeline-id="([^"]+)"[^>]*>[\s\S]*?<\/article>/g)];
@@ -46,6 +47,15 @@ for(const html of [read('timeline/index.html'),nodes.content.innerHTML]){
       assert(visible[entry.id].includes('id="year-'+year+'"'),'Link '+year+' to its first dated entry');
     }
     assert(visible[entry.id].includes(run('esc('+JSON.stringify(entry.title)+')')));
+    for(const [, ...links] of entry.discussion||[]){
+      for(const [phrase,id] of links){
+        const link=visible[entry.id].match(new RegExp('<a href="([^"]+)" data-route="speakers/all/'+id+'">([^<]+)</a>'));
+        assert(link,'Visible link from the discussion to '+id);
+        assert.equal(link[2],run('esc('+JSON.stringify(phrase)+')'));
+        assert.equal(new URL(link[1],context.location).pathname,'/who-said-what/');
+        assert.equal(new URL(link[1],context.location).hash,'#'+id);
+      }
+    }
     let depth=0,outer=0;
     for(const [tag] of article.matchAll(/<\/?details\b[^>]*>/g)){
       if(tag.startsWith('</'))depth--;
@@ -64,8 +74,27 @@ for(const html of [read('timeline/index.html'),nodes.content.innerHTML]){
     assert(!article.includes('class="guide-detail'),'Avoid a second set of disclosures for '+entry.id);
   }
   assert(visible['4'].includes('March 2021')&&visible['4'].includes('August 18'),'Show both the installation and committee review dates');
+  // Anchor recurring proposals to the right meeting and speaker.
+  for(const [id,remarks] of Object.entries({
+    '1':['gordo-2018-regional'],
+    '2020-02-03':['kennedy-enclosure'],
+    '4':['hampton-24-hours','gordo-host-program','gordo-hybrid'],
+    '6':['madison-trees','gordo-staffing','gordo-presence'],
+    '7':['delgado-cacti','madison-ground-cover','madison-layered-nets','gordo-remote-intervention','jones-patrol','hampton-patrol-again'],
+    '8':['cole-spending-and-completion','maue-design-not-construction']
+  })){
+    for(const remark of remarks)assert(visible[id].includes('data-route="speakers/all/'+remark+'"'),'Timeline '+id+' links to '+remark);
+  }
+  assert(visible['6'].includes('thick trees and shrubs and bushes'));
+  assert(visible['7'].includes('cacti'));
   for(const phrase of ['January 2024','February','May or June 2024'])assert(visible['2023-12-05'].includes(phrase),'Show the forecast and its revision · '+phrase);
   for(const phrase of ['Nov 2026','June 30, 2028','December 31, 2027','no date to start building'])assert(visible['2026-11-10-finance'].includes(phrase),phrase);
+}
+
+for(const html of [read('bridge-history/index.html'),run('viewMarkup({view:"history"})')]){
+  assert(html.includes('https://www.nps.gov/places/colorado-street-bridge.htm'));
+  assert(html.includes('https://www.pbssocal.org/shows/lost-la/colorado-street-bridge-the-birth-of-a-pasadena-landmark'));
+  assert(html.includes('December 13, 1913')&&html.includes('Route 66')&&html.includes('1993'));
 }
 
 // Exercise the same route handler used by direct links and search results.

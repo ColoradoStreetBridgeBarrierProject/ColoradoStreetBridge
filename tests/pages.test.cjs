@@ -2,7 +2,7 @@
 const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('assert');
 const root=path.resolve(__dirname,'..');
 const read=file=>fs.readFileSync(path.join(root,file),'utf8');
-const pages=['','timeline/','alternatives-studied/','evidence-and-limits/','who-said-what/','meetings-and-documents/','news-and-commentary/','search/','sources/',...['netting','landscaping','staffing','technology'].map(key=>'alternatives-studied/'+key+'/')];
+const pages=['','timeline/','alternatives-studied/','evidence-and-limits/','surveys/','budget/','who-said-what/','meetings-and-documents/','news-and-commentary/','bridge-history/','search/','sources/',...['netting','landscaping','staffing','technology'].map(key=>'alternatives-studied/'+key+'/')];
 const noop=()=>{};
 function load(url,html){
   const nodes={},events={};
@@ -43,13 +43,13 @@ for(const base of ['https://coloradostreetbridgeproject.com/','https://example.o
   assert(html.includes('rel="canonical" href="https://coloradostreetbridgeproject.com/'+page+'"'));
   assert(!html.includes('role="tab"'),'Navigation is ordinary links');
   const guideNav=html.match(/<nav class="view-nav" aria-label="Guide sections">([\s\S]*?)<\/nav>/)[1];
-  assert.deepEqual([...guideNav.matchAll(/<a id="([^"]+)"/g)].map(match=>match[1]),['tab-overview','tab-timeline','tab-alternatives','tab-evidence','tab-speakers','tab-meetings','tab-news'],'The guide menu contains only the seven project sections');
+  assert.deepEqual([...guideNav.matchAll(/<a id="([^"]+)"/g)].map(match=>match[1]),['tab-overview','tab-timeline','tab-alternatives','tab-evidence','tab-surveys','tab-budget','tab-speakers','tab-meetings','tab-news','tab-history'],'The guide menu contains the ten project sections in reading order');
   assert(!guideNav.includes('About'),'The retired About link must stay out of navigation');
   const main=html.match(/<main\b[\s\S]*?<\/main>/)[0];
   assert(!/mailto:|id="corrections"|id="about"|href="[^"]*\/sources\/">Sources<|id="in-memory"|href="(?:tel|sms):988"/.test(main),'Footer tools must stay out of the article on '+page);
   assert.equal((html.match(/href="mailto:/g)||[]).length,1);
   assert.equal((html.match(/>Sources<\/a>/g)||[]).length,1);
-  assert.equal((html.match(/data-view="/g)||[]).length,7);
+  assert.equal((html.match(/data-view="/g)||[]).length,10);
   assert.equal((guideNav.match(/aria-current="page"/g)||[]).length,['search/','sources/'].includes(page)?0:1);
   assert.equal(html.match(/<footer\b[\s\S]*?<\/footer>/)[0].includes('aria-current="page"'),page==='sources/','Only the Sources page marks its footer link as current');
   assert.equal(html.includes('<header class="intro">'),page==='');
@@ -109,6 +109,9 @@ const skipCases=[
  ['search/#search?q=netting','search/index.html'],
  ['timeline/#timeline/2020-02-03','timeline/index.html'],
  ['#about','index.html'],
+ ['surveys/#surveys/4','surveys/index.html'],
+ ['budget/#budget/6','budget/index.html'],
+ ['bridge-history/#seating-alcoves','bridge-history/index.html'],
  ['sources/#csb-source-30','sources/index.html']
 ];
 for(const base of ['https://coloradostreetbridgeproject.com/','https://example.org/ColoradoStreetBridge/']){
@@ -146,7 +149,7 @@ for(const base of ['https://coloradostreetbridgeproject.com/','https://example.o
   const oldDecision=load(base+'timeline/'+hash,read('timeline/index.html'));
   assert.deepEqual(oldDecision.replacements,[base+'#who-decides'],'Forward old Timeline bookmark '+hash);
  }
- for(const [id,path] of [['passage-4',''],['passage-72','who-said-what/'],['passage-129','who-said-what/'],['passage-59','evidence-and-limits/'],['passage-122','evidence-and-limits/']]){
+ for(const [id,path] of [['passage-4',''],['passage-72','who-said-what/'],['passage-129','who-said-what/'],['passage-59','evidence-and-limits/'],['passage-122','budget/'],['passage-history-crossing','bridge-history/']]){
   const prior=load(base+'timeline/#'+id,read('timeline/index.html'));
   assert.deepEqual(prior.replacements,[base+path+'#'+id]);
   assert(!read('timeline/index.html').includes('id="'+id+'"')&&read(path+'index.html').includes('id="'+id+'"'));
@@ -168,11 +171,29 @@ for(const base of ['https://coloradostreetbridgeproject.com/','https://example.o
  assert.equal(source.nodes.sources.attributes['aria-current'],'false','The source label must not stay selected after navigation');
  const historical=load(base+'search/#search?q=Scoville',read('search/index.html'));
  historical.run('navigate("timeline/history")');
- assert.equal(historical.context.location.href,base+'timeline/#bridge-history-heading');
- assert(historical.nodes['bridge-history-heading'].focused&&historical.nodes['bridge-history-heading'].scrolled,'The historical search match focuses its heading');
+ assert.equal(historical.context.location.href,base+'bridge-history/');
+ assert(historical.nodes.content.focused&&historical.nodes.content.scrolled,'The history search match brings the reading area into view');
  historical.run('render()');
- assert.equal(historical.run('readRoute().anchor'),'bridge-history-heading','History destination survives route reload');
- assert(read('timeline/index.html').includes('id="bridge-history-heading" class="scroll-focus" tabindex="-1"'),'The same target is available without JavaScript');
+ assert.equal(historical.run('readRoute().view'),'history','History destination survives route reload');
+ assert.equal(historical.nodes['tab-history'].attributes['aria-current'],'page');
+ for(const [from,to] of [
+  ['timeline/#bridge-history-heading','bridge-history/'],['timeline/#timeline/history','bridge-history/'],
+  ['evidence-and-limits/#surveys','surveys/'],['evidence-and-limits/#evidence/surveys','surveys/'],
+  ['evidence-and-limits/#funding','budget/'],['evidence-and-limits/#evidence/funding','budget/'],
+  ['evidence-and-limits/#evidence/8','surveys/#surveys/8'],['evidence-and-limits/#evidence/4','surveys/#surveys/4'],
+  ['evidence-and-limits/#evidence/6','budget/#budget/6'],
+  ['evidence-and-limits/#passage-108','surveys/#passage-108'],['evidence-and-limits/#passage-122','budget/#passage-122']
+ ]){
+  const prior=load(base+from,read(from.split('#')[0]+'index.html'));
+  assert.deepEqual(prior.replacements,[base+to],'Forward old bookmark '+from);
+  const [page,fragment]=to.split('#'),html=read(page+'index.html');
+  if(fragment)assert(html.includes('id="'+fragment+'"'),'Forwarded fragment exists without JavaScript at '+to);
+  const target=load(base+to,html);
+  assert.deepEqual(target.replacements,[],'No second redirect for '+to);
+  assert.equal(target.run('readRoute().view'),page==='bridge-history/'?'history':page.split('/')[0]);
+  if(fragment?.startsWith('passage-'))assert(target.nodes[fragment].scrolled,'Reach the original passage at '+to);
+  if(fragment?.includes('/'))assert.equal(target.run('readRoute().arg'),fragment.split('/')[1],'Restore the original selection at '+to);
+ }
  for(const [route,page,id] of [['alternatives/gallery','alternatives-studied/','design-gallery-title'],['about','','about'],['about/corrections','','corrections']]){
   const destination=load(base+'search/',read('search/index.html'));
   destination.run('navigate('+JSON.stringify(route)+')');
@@ -184,7 +205,7 @@ for(const base of ['https://coloradostreetbridgeproject.com/','https://example.o
  }
 }
 assert(read('preserved-records/tables.html').includes('href="../meetings-and-documents/#source-folder"'));
-for(const [id,destination] of [['survey-2021','evidence-and-limits/#surveys'],['police-2021','evidence-and-limits/#local-counts'],['fiscal-2021','evidence-and-limits/#funding'],['schedule-2022','timeline/#forecast-heading'],['appropriations','evidence-and-limits/#funding'],['finance-2026','evidence-and-limits/#funding']]){
+for(const [id,destination] of [['survey-2021','surveys/'],['police-2021','evidence-and-limits/#local-counts'],['fiscal-2021','budget/'],['schedule-2022','timeline/#forecast-heading'],['appropriations','budget/'],['finance-2026','budget/']]){
  const section=read('preserved-records/tables.html').split('<section id="'+id+'">')[1]?.split('</section>')[0];
  assert(section?.includes('<p class="guide-context"><a href="../'+destination+'">'),id+': direct arrivals can reach the explanation');
  for(const base of ['https://coloradostreetbridgeproject.com/','https://example.org/ColoradoStreetBridge/'])assert.equal(new URL('../'+destination,base+'preserved-records/tables.html').href,base+destination);
@@ -219,21 +240,28 @@ assert.equal((read('meetings-and-documents/index.html').match(/class="directory-
 assert.equal((read('news-and-commentary/index.html').match(/class="directory-card news-card"/g)||[]).length,28);
 for(const page of pages)assert(!/psn-2018-barriers|psn-2018-fence|psn-2020/i.test(read(page+'index.html')),page+': unreviewed news entry returned');
 assert(read('timeline/index.html').includes('committee received and filed'));
-assert(read('evidence-and-limits/index.html').includes('$2,874,000'));
+assert(read('budget/index.html').includes('$2,874,000'));
 const indexable=[...pages.filter(page=>page!=='search/'),'preserved-records/','preserved-records/tables.html'];
-assert.equal(indexable.length,14);
+assert.equal(indexable.length,17);
 assert.deepEqual([...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]).sort(),indexable.map(name=>'https://coloradostreetbridgeproject.com/'+name).sort());
 assert(read('sitemap.xml').includes('/preserved-records/tables.html'));
 assert(read('robots.txt').includes('Sitemap: https://coloradostreetbridgeproject.com/sitemap.xml'));
 // Check the editorial qualifiers and links preserved in the integrated guide.
 const evidenceEditorial=read('evidence-and-limits/index.html');
-const countLimit='The reviewed records include only partial counts for 2021 and 2023 and do not supply counts for 2024–2026.';
-assert.equal(evidenceEditorial.split(countLimit).length-1,1);
-assert(evidenceEditorial.includes('approved project budget of $2,874,000'));
-assert(!evidenceEditorial.includes('The $2,874,000 figure'));
+const budgetEditorial=read('budget/index.html'),surveysEditorial=read('surveys/index.html');
+for(const html of [overview,evidenceEditorial,read('assets/guide.js')]){
+ assert(!/Planning and building it would take time|These figures alone can’t tell us|We can’t count missing years as zero|What remains unresolved|Unresolved questions|What caused each delay, and how long it lasted|Complete year-by-year death counts for recent years/i.test(html));
+}
+assert(evidenceEditorial.includes('The police table ends on June 13, 2021.'));
+assert(evidenceEditorial.includes('I found no counts for 2024 through 2026'));
+assert(!/id="(?:surveys|funding|unresolved)"|id="evidence\/(?:surveys|funding|unresolved)"|survey-table|stat-pair|\$2,874,000/.test(evidenceEditorial));
+assert(budgetEditorial.includes('$1,475,508')&&budgetEditorial.includes('December 31, 2027'));
+assert(!budgetEditorial.includes('The $2,874,000 figure'));
+for(const value of ['2,268','1,038','44.5%','678','57%','43%','survey-table'])assert(surveysEditorial.includes(value),'Survey results include '+value);
+assert(!surveysEditorial.includes('$2,874,000')&&!budgetEditorial.includes('survey-table'));
 assert(evidenceEditorial.includes('7 feet 6 inches above the highest foothold'));
 assert(evidenceEditorial.includes('City FAQ, checked October 5, 2026'));
-assert(evidenceEditorial.includes('Source row checked September 13, 2026'));
+assert(budgetEditorial.includes('Source row checked September 13, 2026'));
 assert(read('sources/index.html').includes('City project FAQ</a>, checked October 5, 2026'));
 assert(read('sources/index.html').includes('Colorado Street Bridge project page</a>, checked October 5, 2026'));
 const comparison=read('timeline/index.html').match(/<table[^>]+aria-labelledby="forecast-heading"[^>]*>([\s\S]*?)<\/table>/)[1];
@@ -339,7 +367,7 @@ function assertMetadata(app,description,title,canonical,robots='index, follow'){
  assert.equal(app.nodes['meta[property="og:url"]'].attributes.content,canonical);
  assert.equal(app.nodes['meta[name="robots"]'].attributes.content,robots);
 }
-for(const [route,page] of [['alternatives/landscaping','alternatives-studied/landscaping/'],['evidence/funding','evidence-and-limits/'],['search','search/'],['sources','sources/'],['overview','']]){
+for(const [route,page] of [['alternatives/landscaping','alternatives-studied/landscaping/'],['evidence','evidence-and-limits/'],['surveys','surveys/'],['budget','budget/'],['history','bridge-history/'],['search','search/'],['sources','sources/'],['overview','']]){
  metadataApp.run('navigate('+JSON.stringify(route)+')');
  const html=read(page+'index.html');
  const decode=s=>s.replaceAll('&amp;','&').replaceAll('&#39;',"'").replaceAll('&quot;','"');
@@ -392,7 +420,7 @@ for(const page of [...pages.map(p=>p+"index.html"),"preserved-records/index.html
 
 // Evidence shortcuts have real static destinations and retain the older routes.
 const evidencePage=read('evidence-and-limits/index.html');
-const evidenceIds=['local-counts','research','design-criteria','surveys','funding','unresolved'];
+const evidenceIds=['local-counts','research','design-criteria'];
 assert(!/Using the sources|How to use the sources|data-evidence-id="7"/.test(evidencePage));
 for(const base of ['https://coloradostreetbridgeproject.com/','https://example.org/ColoradoStreetBridge/']){
  for(const id of evidenceIds){
@@ -418,7 +446,11 @@ assert(!/who-decides|Who decides what\?/.test(chronology),'The decision process 
 assert(!/assets\/paper\/image-01\.webp|Figure 1 credit|The bridge after its 1993 restoration/.test(chronology),'Omit the restored bridge photo and caption from Timeline');
 const chronologyStart=chronology.indexOf('id="chronology"');
 assert(chronologyStart!==-1&&chronologyStart<chronology.indexOf('id="timeline/0"'));
-assert(chronology.indexOf('id="timeline/9"')<chronology.indexOf('id="bridge-history-heading"'),'Bridge history follows the project chronology');
+const bridgeHistoryPage=read('bridge-history/index.html');
+assert(bridgeHistoryPage.includes('<h1 id="view-heading">Before the barrier project</h1>'));
+for(const id of ['bridge-history','earlier-fences','seating-alcoves']){
+ assert(bridgeHistoryPage.includes('id="'+id+'"')&&!chronology.includes('id="'+id+'"'),'History belongs on its own page · '+id);
+}
 for(const entry of chronology.matchAll(/<article class="timeline-item"[^>]*>([\s\S]*?)<\/article>/g)){
  assert(entry[1].includes('<h3>'),'Chronology entries belong beneath the chronology H2');
  assert(!entry[1].includes('<h2>'));
@@ -462,7 +494,7 @@ for(const page of pages){
   }
 }
 const keyboard=load('https://coloradostreetbridgeproject.com/',overview);
-for(const [from,key,to,id] of [['news','ArrowRight','overview','tab-overview'],['overview','ArrowLeft','news','tab-news'],['overview','End','news','tab-news']]){
+for(const [from,key,to,id] of [['history','ArrowRight','overview','tab-overview'],['overview','ArrowLeft','history','tab-history'],['overview','End','history','tab-history'],['evidence','ArrowRight','surveys','tab-surveys'],['surveys','ArrowDown','budget','tab-budget'],['budget','ArrowRight','speakers','tab-speakers']]){
  const selected=keyboard.nodes[id];selected.focused=false;selected.scrolled=false;
  keyboard.events['.view-nav keydown']({key,preventDefault:noop,target:{closest:()=>({dataset:{view:from}})}});
  assert.equal(keyboard.run('readRoute().view'),to);

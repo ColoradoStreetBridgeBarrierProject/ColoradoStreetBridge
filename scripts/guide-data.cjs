@@ -6,6 +6,9 @@ const labels = require('../guide/labels.json');
 const root = path.resolve(__dirname,'..');
 const groups = ['early','middle','late','themes','forecasts'].flatMap(file=>require('../guide/'+file+'.json'));
 const sections = {
+  history:['bridge-history/','Bridge history'],
+  surveys:['surveys/','Surveys'],
+  budget:['budget/','Budget'],
   chronology:['timeline/','Timeline'],
   designs:['alternatives-studied/','Alternatives studied'],
   speakers:['who-said-what/','Who said what'],
@@ -16,8 +19,9 @@ const sections = {
 function destination(slot){
   if (['netting','landscaping','staffing','technology'].includes(slot))
     return ['alternatives-studied/'+slot+'/',slot[0].toUpperCase()+slot.slice(1)];
-  if (['history','delays','forecasts'].includes(slot)||slot.startsWith('timeline-')) return sections.chronology;
-  if (['evidence','local-counts','research','surveys','funding','spending'].includes(slot)) return sections.data;
+  if (['delays','forecasts'].includes(slot)||slot.startsWith('timeline-')) return sections.chronology;
+  if (['funding','spending'].includes(slot)) return sections.budget;
+  if (['evidence','local-counts','research'].includes(slot)) return sections.data;
   if (['questions','exchanges','members'].includes(slot)) return sections.speakers;
   if (!Object.hasOwn(sections,slot)) throw Error('Invalid placement '+slot);
   return sections[slot];
@@ -73,22 +77,30 @@ for(const group of groups)for(const entry of group.entries){
     for(const oldId of Object.keys(links))moved['ref-'+section+'-'+oldId]=legacy[section][oldId];
   }
 }
-// Keep links shared when these passages were part of the chronology.
-const timelineMoves={'who-decides':'#who-decides'};
-for(const group of groups){
-  if(!['district-three-2022','public-safety-members','design-budget-and-spending','research-on-place'].includes(group.anchor)&&group.slot!=='photograph')continue;
-  timelineMoves[group.anchor]=group.path+'#'+group.anchor;
+// Preserve shared links to moved sections, individual passages and citations.
+const timelineMoves={'who-decides':'#who-decides',history:'bridge-history/','bridge-history-heading':'bridge-history/'};
+const evidenceMoves={
+  surveys:'surveys/','surveys-title':'surveys/','survey-limits':'surveys/#survey-limits',
+  funding:'budget/','funding-title':'budget/',
+  '8':'surveys/#surveys/8','4':'surveys/#surveys/4','6':'budget/#budget/6'
+};
+function forwardGroup(map,group){
+  map[group.anchor]=group.path+'#'+group.anchor;
   for(const entry of group.entries){
-    for(const id of [...entry.ids,...entry.cites.map(cite=>cite.id)])timelineMoves[id]=group.path+'#'+id;
+    for(const id of [...entry.ids,...entry.cites.map(cite=>cite.id)])map[id]=group.path+'#'+id;
   }
 }
-const guideData={groups,sources,images,intro,credits,moved,timelineMoves};
+for(const group of groups){
+  if(['district-three-2022','public-safety-members','design-budget-and-spending','research-on-place'].includes(group.anchor)||['photograph','history'].includes(group.slot))forwardGroup(timelineMoves,group);
+  if(['surveys','funding','spending'].includes(group.slot))forwardGroup(evidenceMoves,group);
+}
+const guideData={groups,sources,images,intro,credits,moved,timelineMoves,evidenceMoves};
 const defaults={
-  opening:'timeline/#bridge-history-heading','2017-2018':'timeline/#timeline/0','2018-2019':'timeline/#timeline/1',
+  opening:'bridge-history/','2017-2018':'timeline/#timeline/0','2018-2019':'timeline/#timeline/1',
   '2021':'timeline/#timeline/4','2022':'timeline/#timeline/5','2023':'timeline/#timeline/6',
   '2024':'timeline/#timeline/7','2025-2026':'timeline/#timeline/8',questions:'who-said-what/#questions-across-meetings',
   forecasts:'timeline/#forecast-heading',delays:'timeline/#project-delays','where-that-leaves-pasadena':moved['what-the-fence-means'],
-  'in-memory':'#in-memory',all:'timeline/#bridge-history-heading',sources:'sources/'
+  'in-memory':'#in-memory',all:'bridge-history/',sources:'sources/'
 };
 for(const [slug,link] of Object.entries(defaults))legacy.all['section-'+slug]=link;
 for(const {number} of sources)legacy.all['csb-source-'+number]=legacy.sources['csb-source-'+number]='sources/#csb-source-'+number;
