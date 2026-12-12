@@ -742,6 +742,11 @@ const speakers = {
             "time": "00:47:01"
           },
           {
+            "label": "Gordo on daytime and evening coverage",
+            "source": "v2023",
+            "time": "00:51:10"
+          },
+          {
             "label": "Follow-up about mental-health advice",
             "source": "v2023",
             "time": "00:53:38"

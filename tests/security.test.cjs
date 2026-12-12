@@ -13,7 +13,7 @@ function htmlFiles(dir) {
   });
 }
 const pages = htmlFiles(root);
-assert.equal(pages.length, 32, 'Check every published HTML document, including the old link redirects');
+assert.equal(pages.length, 35, 'Check every published HTML document, including the old link redirects');
 for (const file of pages) {
   const html = fs.readFileSync(file, 'utf8');
   const label = path.relative(root, file);

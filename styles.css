@@ -179,13 +179,8 @@ details[open] > summary { margin-bottom: 7px; }
 .year-timeline .timeline-item { grid-template-columns: 120px minmax(0,1fr); }
 .year-timeline .timeline-entry { padding-bottom: 32px; }
 .bridge-history-note { max-width: 76ch; color: var(--muted); font-size: 1rem; margin: 0 0 24px; }
-.bridge-history-note > h2 { font-size: 1.25rem; margin-bottom: 8px; }
 .evidence-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; }
 .evidence-grid .wide { grid-column: 1/-1; }
-.limit-list { list-style: none; margin: 0; padding: 0; }
-.limit-list li + li { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
-.limit-list strong { display: block; margin-bottom: 7px; }
-.limit-list span { color: var(--muted); font-size: .9375rem; }
 .quote { margin: 20px 0; padding-left: 20px; border-left: 3px solid var(--accent); font: 400 1.35rem/1.5 Georgia, serif; }
 .stat-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 26px 0; }
 .stat-pair b { display: block; font-size: 2rem; font-weight: 650; line-height: 1.2; letter-spacing: -.04em; margin-bottom: 10px; }
@@ -799,7 +794,11 @@ main :is(a,button,summary,input,select) { scroll-margin-block:1rem; }
 .evidence-section > h2 {margin-bottom:16px; text-wrap:pretty;}
 .evidence-section .feature-card {border-bottom-color:var(--quiet-edge,var(--line));}
 .evidence-section h3 {font-size:1.25rem; margin-bottom:10px;}
-.evidence-section p, .evidence-section .limit-list li > span {font-size:1rem; line-height:1.65;}
+.evidence-section .feature-card h2 {font-size:1.3rem; line-height:1.3; margin:1.25rem 0 .75rem; text-wrap:pretty;}
+#surveys .feature-card h2:first-child {margin-top:0;}
+#surveys .guide-detail {margin:1rem 0 0; border-bottom:0;}
+#survey-limits {color:var(--muted);margin-bottom:1.5rem;}
+.evidence-section p {font-size:1rem; line-height:1.65;}
 .evidence-section .evidence-links, .evidence-section .quiet {font-size:.9375rem;}
 .evidence-section .evidence-links {gap:0 18px;}
 .evidence-section .source-link {padding-inline:0;}
