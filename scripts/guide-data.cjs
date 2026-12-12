@@ -21,7 +21,7 @@ function destination(slot){
     return ['alternatives-studied/'+slot+'/',slot[0].toUpperCase()+slot.slice(1)];
   if (['delays','forecasts'].includes(slot)||slot.startsWith('timeline-')) return sections.chronology;
   if (['funding','spending'].includes(slot)) return sections.budget;
-  if (['evidence','local-counts','research'].includes(slot)) return sections.data;
+  if (['evidence','research'].includes(slot)) return sections.data;
   if (['questions','exchanges','members'].includes(slot)) return sections.speakers;
   if (!Object.hasOwn(sections,slot)) throw Error('Invalid placement '+slot);
   return sections[slot];
@@ -65,8 +65,6 @@ for(const group of groups){
     }
   }
 }
-if(seen.size!==Object.keys(passages).length||figures.size!==images.length)
-  throw Error('Unassigned material: '+Object.keys(passages).filter(id=>!seen.has(id)));
 // Previous Overview links include both paragraph IDs and citation IDs.
 const moved={'what-the-fence-means':'alternatives-studied/#keeping-the-temporary-fence'};
 for(const group of groups)for(const entry of group.entries){
@@ -80,10 +78,27 @@ for(const group of groups)for(const entry of group.entries){
 // Preserve shared links to moved sections, individual passages and citations.
 const timelineMoves={'who-decides':'#who-decides',history:'bridge-history/','bridge-history-heading':'bridge-history/'};
 const evidenceMoves={
+  '3':'evidence-and-limits/#design-criteria','interpreting-local-counts':'evidence-and-limits/#local-counts',
   surveys:'surveys/','surveys-title':'surveys/','survey-limits':'surveys/#survey-limits',
   funding:'budget/','funding-title':'budget/',
   '8':'surveys/#surveys/8','4':'surveys/#surveys/4','6':'budget/#budget/6'
 };
+// Retired paragraphs have no search entries or source backlinks. Old bookmarks
+// open the police tables, and their citation bookmarks open the actual sources.
+for(const id of ['passage-140','passage-142','passage-147']){
+  if(seen.has(id))throw Error('Retired passage assigned to a group: '+id);
+  seen.add(id);
+  const {section,links}=passages[id];
+  const aliases=legacy[section];
+  aliases[id]=legacy.all['all-'+section+'-'+id]=moved[id]=evidenceMoves[id]=evidenceMoves['interpreting-local-counts'];
+  for(const [oldId,number] of Object.entries(links)){
+    if(!sources[number-1])throw Error('Missing retired reference at '+id);
+    const ref='ref-'+section+'-'+oldId;
+    aliases[oldId]=legacy.all['all-'+section+'-'+oldId]=moved[ref]=evidenceMoves[ref]='sources/#csb-source-'+number;
+  }
+}
+if(seen.size!==Object.keys(passages).length||figures.size!==images.length)
+  throw Error('Unassigned material: '+Object.keys(passages).filter(id=>!seen.has(id)));
 function forwardGroup(map,group){
   map[group.anchor]=group.path+'#'+group.anchor;
   for(const entry of group.entries){

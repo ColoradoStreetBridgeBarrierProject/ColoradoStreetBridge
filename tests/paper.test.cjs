@@ -63,6 +63,26 @@ for(const group of guideData.groups){
     }
   }
 }
+assert.equal(ids.size,210);
+assert.equal(allCitations,260);
+for(const id of ['passage-140','passage-142','passage-147']){
+  const {section,links}=passages[id];
+  assert(!ids.has(id));
+  const checkRetired=(key,bookmark,link)=>{
+    assert.equal(legacy[section][key],link);
+    assert.equal(legacy.all['all-'+section+'-'+key],link);
+    assert.equal(guideData.moved[bookmark],link);
+    assert.equal(guideData.evidenceMoves[bookmark],link);
+    target(link,bookmark);
+    assert(!notes.includes('evidence-and-limits/#'+bookmark+'"'));
+  };
+  checkRetired(id,id,'evidence-and-limits/#local-counts');
+  ids.add(id);
+  for(const [oldId,number] of Object.entries(links)){
+    checkRetired(oldId,'ref-'+section+'-'+oldId,'sources/#csb-source-'+number);
+    allCitations++;
+  }
+}
 assert.equal(ids.size,213);
 assert.equal(allCitations,265);
 assert.equal(references.size,51);
@@ -88,7 +108,8 @@ assert(new Set(Object.values(redistributed).map(link=>link.split('#')[0])).size>
 assert(!guideData.groups.some(g=>g.slot==='conclusion'));
 assert(page('timeline/').includes('The bridge records reviewed do not tie the fire to a specific delay.'));
 assert(page('evidence-and-limits/').includes('Grafton Bridge'));
-assert(page('evidence-and-limits/').includes('no statistically significant difference between nets and vertical barriers'));
+assert(!page('evidence-and-limits/').includes('no statistically significant difference between nets and vertical barriers'));
+assert(notes.includes('10.1371/journal.pone.0169625'),'Keep the study in the source directory');
 const sourceText=n=>guideData.sources[n-1].text;
 assert(sourceText(31).includes('$1,336,791')&&sourceText(31).includes('consistent with that balance'));
 assert(!sourceText(31).includes('do not reconcile'));

@@ -182,6 +182,10 @@ for(const base of ['https://coloradostreetbridgeproject.com/','https://example.o
   ['evidence-and-limits/#funding','budget/'],['evidence-and-limits/#evidence/funding','budget/'],
   ['evidence-and-limits/#evidence/8','surveys/#surveys/8'],['evidence-and-limits/#evidence/4','surveys/#surveys/4'],
   ['evidence-and-limits/#evidence/6','budget/#budget/6'],
+  ['evidence-and-limits/#evidence/3','evidence-and-limits/#design-criteria'],
+  ['evidence-and-limits/#interpreting-local-counts','evidence-and-limits/#local-counts'],
+  ['evidence-and-limits/#passage-147','evidence-and-limits/#local-counts'],
+  ['evidence-and-limits/#ref-where-that-leaves-pasadena-citation-14','sources/#csb-source-3'],
   ['evidence-and-limits/#passage-108','surveys/#passage-108'],['evidence-and-limits/#passage-122','budget/#passage-122']
  ]){
   const prior=load(base+from,read(from.split('#')[0]+'index.html'));
@@ -190,7 +194,7 @@ for(const base of ['https://coloradostreetbridgeproject.com/','https://example.o
   if(fragment)assert(html.includes('id="'+fragment+'"'),'Forwarded fragment exists without JavaScript at '+to);
   const target=load(base+to,html);
   assert.deepEqual(target.replacements,[],'No second redirect for '+to);
-  assert.equal(target.run('readRoute().view'),page==='bridge-history/'?'history':page.split('/')[0]);
+  assert.equal(target.run('readRoute().view'),page==='bridge-history/'?'history':page==='evidence-and-limits/'?'evidence':page.split('/')[0]);
   if(fragment?.startsWith('passage-'))assert(target.nodes[fragment].scrolled,'Reach the original passage at '+to);
   if(fragment?.includes('/'))assert.equal(target.run('readRoute().arg'),fragment.split('/')[1],'Restore the original selection at '+to);
  }

@@ -97,7 +97,7 @@
       },
       {
         "ids": ["passage-questions-22", "passage-questions-23"],
-        "text": "In July 2024, Councilmember Tyron Hampton proposed cameras and motion detectors. Mayor Victor Gordo asked if someone watching the video could speak to a person on the bridge during a crisis. The discussion left open how that would work and gave no evidence that it could replace a barrier."
+        "text": "In July 2024, Councilmember Tyron Hampton proposed cameras and motion detectors. Mayor Victor Gordo asked if someone watching the video could speak to a person on the bridge during a crisis."
       }
     ]
   },
@@ -154,26 +154,7 @@
     "entries": [
       {
         "ids": ["passage-141"],
-        "text": "In 1996, Auckland, New Zealand, removed barriers that had stood on Grafton Bridge for decades. Concerns included their appearance, the effect on the historic bridge and access for rescue crews. Researchers recorded three deaths by suicide at the bridge in 1992–1995 and 15 in 1997–2000. Auckland installed new curved-glass barriers in 2003. A follow-up study found no deaths by suicide at the bridge in 2003–2006. Researchers called the removal and replacement a natural experiment. Low counts may mean a barrier is working. They don’t show that the risk would stay low if the barrier came down."
-      }
-    ]
-  },
-  {
-    "anchor": "interpreting-local-counts",
-    "slot": "local-counts",
-    "title": "What would happen if Pasadena removed the fence?",
-    "entries": [
-      {
-        "ids": ["passage-140"],
-        "text": "The lower counts in 2019 and 2020 came during the first two full years with the fence in place along the entire bridge. The deaths reported in 2022 and 2023 show that some risk remained."
-      },
-      {
-        "ids": ["passage-147"],
-        "text": "Anyone crossing the bridge can see how the fence changes the view. The records can’t tell us how many deaths the fence may have prevented or what would happen if the City removed it."
-      },
-      {
-        "ids": ["passage-142"],
-        "text": "Pasadena can assess how to keep people safe without waiting for deaths to rise again."
+        "text": "In 1996, Auckland, New Zealand, removed barriers that had stood on Grafton Bridge for decades. Concerns included their appearance, the effect on the historic bridge and access for rescue crews. Researchers recorded three deaths by suicide at the bridge in 1992–1995 and 15 in 1997–2000. Auckland installed new curved-glass barriers in 2003. A follow-up study found no deaths by suicide at the bridge in 2003–2006. Researchers called the removal and replacement a natural experiment."
       }
     ]
   },
