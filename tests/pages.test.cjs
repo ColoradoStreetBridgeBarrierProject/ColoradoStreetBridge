@@ -93,7 +93,7 @@ checkFooter(read('404.html'),'404.html','https://coloradostreetbridgeproject.com
 const overview=read('index.html');
 assert(!overview.includes('Research baseline:'));
 assert(!overview.includes('Later source checks are identified with the material they support.'));
-assert(overview.includes('Site updated: December 11, 2026'));
+assert(overview.includes('Site updated: December 12, 2026'));
 for(const [legacy,view,id] of [['#timeline/2020-02-03','timeline'],['#speakers/delgado/delgado-cacti','speakers','delgado-cacti'],['#meetings/meeting-2024-01-09','meetings','meeting-2024-01-09'],['#news/lat-1989','news','lat-1989'],['#alternatives/landscaping','alternatives']]){
  const app=load('https://coloradostreetbridgeproject.com/'+legacy,overview);
  assert.equal(app.run('readRoute().view'),view,'Legacy route '+legacy);
@@ -140,6 +140,11 @@ for(const base of ['https://coloradostreetbridgeproject.com/','https://example.o
   assert.deepEqual(moved.replacements.splice(0),[base+link],'Forward old Overview bookmark '+anchor);
   const [path,id]=link.split('#');
   assert(path&&id&&read(path+'index.html').includes('id="'+id+'"'),'Destination must exist for '+anchor);
+ }
+ for(const hash of ['#2023-12-05','#timeline/2023-12-05']){
+  const december=load(base+'timeline/'+hash,read('timeline/index.html'));
+  assert.equal(december.run('readRoute().arg'),'2023-12-05');
+  assert.equal(december.run('readRoute().anchor'),'');
  }
  const decision=load(base+'#who-decides',overview);
  assert.equal(decision.run('readRoute().view'),'overview');
@@ -247,7 +252,7 @@ assert.equal((who.match(/class="remark-card"/g)||[]).length,76);
 assert.equal((read('meetings-and-documents/index.html').match(/class="directory-card"/g)||[]).length,38);
 assert.equal((read('news-and-commentary/index.html').match(/class="directory-card news-card"/g)||[]).length,28);
 for(const page of pages)assert(!/psn-2018-barriers|psn-2018-fence|psn-2020/i.test(read(page+'index.html')),page+': unreviewed news entry returned');
-assert(read('timeline/index.html').includes('committee received and filed'));
+assert(read('timeline/index.html').includes('Public Safety Committee received and filed'));
 assert(read('budget/index.html').includes('$2,874,000'));
 const indexable=[...pages.filter(page=>page!=='search/'),'preserved-records/','preserved-records/tables.html'];
 assert.equal(indexable.length,17);
@@ -280,10 +285,10 @@ const schedulePairs=[
   ['May 2020','August 2021'],
   ['September 2023','November 15, 2023'],
   ['January 2024','July 17, 2024'],
-  ['early 2025','December 2025'],
-  ['December 2025','March 2026'],
-  ['March 2026','June 2026'],
-  ['June 2026','no date'],
+  ['early 2025','June 2025'],
+  ['December 2025','presentations for the following quarter'],
+  ['March 2026','back one quarter'],
+  ['June 2026','no new date'],
   ['June 30, 2028','December 31, 2027']
 ];
 for(const [index,[plan,result]] of schedulePairs.entries()){
@@ -303,7 +308,7 @@ for(const file of ['preserved-records/index.html','preserved-records/tables.html
   const links=(markup,base)=>[...markup.matchAll(/<a[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)].map(([,href,label])=>[new URL(href,base).pathname,label.replace(/<svg[\s\S]*?<\/svg>/g,'').replace(/<[^>]*>/g,'')]);
   const mainNav=read('index.html').match(/<nav class="view-nav" aria-label="Guide sections">[\s\S]*?<\/nav>/)[0];
   assert.deepEqual(links(nav,'https://coloradostreetbridgeproject.com/preserved-records/'),links(mainNav,'https://coloradostreetbridgeproject.com/'),'Archive primary links must match the main guide in order, text, and destination');
-  assert(html.includes('Site updated: December 11, 2026'));
+  assert(html.includes('Site updated: December 12, 2026'));
 }
 // Previous chapter URLs stay reachable without indexing a second copy of the guide.
 const retired=['','2017-2018','2018-2019','2021','2022','2023','2024','questions','2025-2026','forecasts','delays','where-that-leaves-pasadena','in-memory','sources','all'];
@@ -476,7 +481,7 @@ assert(read('preserved-records/tables.html').includes('Prepared September 13, 20
 assert(read('preserved-records/tables.html').includes('Added September 15, 2026'));
 for(const route of pages){
   const html=read(route+'index.html');
-  assert(html.includes('Site updated: December 11, 2026'));
+  assert(html.includes('Site updated: December 12, 2026'));
   assert(!html.includes('Page revised:'));
 }
 const collectionHtml=read('who-said-what/index.html');
