@@ -4,7 +4,7 @@ const root=path.resolve(__dirname,'..'),read=file=>fs.readFileSync(path.join(roo
 const key='csb-reading-theme';
 function themeContext(saved,blocked=false,systemLight=false){
   const events={},storage=new Map([[key,saved]]),buttons=[{},{}],meta={};
-  for(const button of buttons){button.hidden=true;button.attrs={};button.setAttribute=(k,v)=>button.attrs[k]=v;button.addEventListener=(event,fn)=>button[event]=fn;}
+  for(const button of buttons){button.hidden=true;button.removeAttribute=k=>delete button.attrs[k];button.attrs={};button.setAttribute=(k,v)=>button.attrs[k]=v;button.addEventListener=(event,fn)=>button[event]=fn;}
   const document={documentElement:{dataset:{}},querySelector:()=>({setAttribute:(k,v)=>meta[k]=v}),querySelectorAll:()=>buttons,addEventListener:(event,fn)=>events[event]=fn};
   const media={matches:systemLight,addEventListener:(event,fn)=>events['system-'+event]=fn};
   const context={document,matchMedia:()=>media,localStorage:{getItem:k=>{if(blocked)throw Error('Storage denied');return storage.get(k);},setItem:(k,v)=>{if(blocked)throw Error('Storage denied');storage.set(k,v);}},addEventListener:(event,fn)=>events[event]=fn};
@@ -15,7 +15,7 @@ for(const initial of [undefined,'dark','light','untrusted-value']){
   app.events.DOMContentLoaded();assert(app.buttons.every(b=>!b.hidden));
   app.buttons[0].click();
   const expected=initial==='light'?'dark':'light';
-  assert.equal(app.storage.get(key),expected);assert(app.buttons.every(b=>b.attrs['aria-pressed']===String(expected==='light')));
+  assert.equal(app.storage.get(key),expected);assert(app.buttons.every(b=>b.textContent===(expected==='light'?'Use dark mode':'Use light mode')&&!('aria-pressed' in b.attrs)&&!('aria-label' in b.attrs)));
   assert.equal(app.meta.content,expected==='light'?'#f7f8fa':'#0c1420');
   assert.equal(themeContext(app.storage.get(key)).document.documentElement.dataset.theme,expected,'Choice survives a new document');
   app.events.storage({key,newValue:'light'});assert.equal(app.document.documentElement.dataset.theme,'light');
@@ -48,10 +48,17 @@ for(const [theme,palette] of [['dark',dark],['light',light]]){
   }
 }
 const template=read('index.template.html');
-assert.equal((template.match(/data-theme-toggle aria-pressed="false" hidden/g)||[]).length,2);
-assert.equal((template.match(/aria-label="Light mode"/g)||[]).length,2,'Toggle name stays constant when its decorative indicator changes');
+assert.equal((template.match(/data-theme-toggle hidden/g)||[]).length,2);
+assert.equal((template.match(/hidden>Use light mode/g)||[]).length,2,'Toggle labels describe the next action');
 assert(template.indexOf('theme.js')<template.indexOf('styles.css'),'Saved preference applies before stylesheet paint');
-const tables=read('preserved-records/tables.html');assert(tables.includes('../theme.js'));assert(tables.includes('data-theme-toggle'));
+for(const file of ['preserved-records/tables.html','sources/index.html']){
+  const page=read(file);
+  assert(page.includes('../theme.js'),file+': apply the shared reading preference');
+  assert(page.includes('data-theme-toggle'),file+': readers can switch themes');
+}
+const sources=read('sources/index.html');
+assert(sources.indexOf('theme.js')<sources.indexOf('styles.css'),'Apply the saved reading theme before painting Sources');
+assert(sources.includes('class="skip" href="#content"'),'Readers can skip directly to the source list');
 for(const file of ['2017-07-19_Public_Safety_Committee_Minutes.pdf','2018-04-18_Public_Safety_Committee_Minutes.pdf','2019-04-17_Public_Safety_Committee_Minutes.pdf','2019-05-15_Public_Safety_Committee_Minutes.pdf','2020-02-03_Public_Safety_Committee_Minutes.pdf','2020-02-03_Public_Safety_Committee_Agenda_Packet.pdf'])assert(read('meetings-and-documents/index.html').includes(file));
 assert(read('news-and-commentary/index.html').includes('an interview with Didi Hirsch’s Kita Curry'));
 assert(read('about/index.html').includes('I’m Christopher Clark, a longtime Pasadena resident and registered nurse'));

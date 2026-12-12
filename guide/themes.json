@@ -1,0 +1,207 @@
+[
+  {
+    "anchor": "questions-across-meetings",
+    "slot": "questions",
+    "title": "What changed when the same questions came up again?",
+    "entries": [
+      {
+        "ids": ["passage-questions-1", "passage-questions-2", "passage-questions-3", "csb-questions-note"],
+        "text": "I followed five questions through the July 2024 review. Sometimes staff repeated an earlier finding. Other times, they came back with cost estimates or explained what engineers and rescue crews had learned about this bridge. The dates below show when I found each question in the records. Someone may have asked it earlier."
+      }
+    ]
+  },
+  {
+    "anchor": "questions-other-locations",
+    "slot": "questions",
+    "title": "Would deaths move elsewhere?",
+    "entries": [
+      {
+        "ids": ["passage-questions-4", "passage-questions-5"],
+        "text": "In April 2018, Councilmembers Andy Wilson and Victor Gordo asked whether a barrier would simply move deaths to other places. Public Health Director Michael Johnson said the research showed an overall decline after barriers went up."
+      },
+      {
+        "ids": ["passage-questions-6"],
+        "text": "In November 2023, Councilmember Justin Jones asked a similar question about attempts. Staff said people generally didn’t go to the next bridge. They agreed to bring health professionals to the next review."
+      },
+      {
+        "ids": ["passage-questions-7"],
+        "text": "In July 2024, suicide prevention specialist Sandri Kramer explained why time matters. Restricting access can give a crisis time to ease or someone else a chance to help."
+      }
+    ]
+  },
+  {
+    "anchor": "questions-horizontal-net",
+    "slot": "questions",
+    "title": "Why did staff advise against a net?",
+    "entries": [
+      {
+        "ids": ["passage-questions-8", "passage-questions-9"],
+        "text": "In April 2018, the task force gave horizontal netting a relatively high rating for effectiveness. It gave low ratings for appearance and the effect on emergency services."
+      },
+      {
+        "ids": ["passage-questions-10"],
+        "text": "Councilmember Steve Madison raised netting again in November 2023. Design Commission Chair Julianna Delgado asked about it in January 2024. The Public Safety Committee took it up again in July."
+      },
+      {
+        "ids": ["passage-questions-11"],
+        "text": "By July 2024, engineers had studied this bridge, staff had consulted Golden Gate Bridge officials and the Pasadena Fire Department had reviewed how crews would handle rescues. Staff said all the reviewers advised against a net here. The engineering work was still preliminary."
+      }
+    ]
+  },
+  {
+    "anchor": "questions-planting",
+    "slot": "questions",
+    "title": "Could trees or ground cover replace a barrier?",
+    "entries": [
+      {
+        "ids": ["passage-questions-12", "passage-questions-13"],
+        "text": "In April 2018, the task force reported that it found no scientific evidence that planting would cushion a fall or discourage an attempt. It considered trees only as an addition to a barrier."
+      },
+      {
+        "ids": ["passage-questions-14"],
+        "text": "In November 2023, Councilmember Steve Madison asked about trees and shrubs. In January 2024, Design Commission Chair Julianna Delgado asked about other uses for the land below the bridge."
+      },
+      {
+        "ids": ["passage-questions-15"],
+        "text": "In July 2024, Madison asked about ground cover, obstacles and layers of netting. Staff and consultants explained how the distance of a fall, the bridge’s structure, cost and appearance limited those options."
+      }
+    ]
+  },
+  {
+    "anchor": "questions-round-the-clock-patrols",
+    "slot": "questions",
+    "title": "Could patrols take the place of a barrier?",
+    "entries": [
+      {
+        "ids": ["passage-questions-16", "passage-questions-17"],
+        "text": "In 2018, the task force considered patrols as extra protection alongside a barrier."
+      },
+      {
+        "ids": ["passage-questions-18"],
+        "text": "In August 2021, the Public Safety Committee discussed whether staff on the bridge could replace a barrier or work alongside one. In November 2023, members asked about coverage and cost. Mayor Victor Gordo also asked whether seeing someone on duty could deter an attempt."
+      },
+      {
+        "ids": ["passage-questions-19"],
+        "text": "In July 2024, staff estimated that 24-hour patrols would cost at least about $600,000 a year for private security or $1.16 million for law enforcement. Training and mental health support would cost extra. When Councilmember Justin Jones asked why staff ruled out patrols alone, they cited both cost and effectiveness."
+      }
+    ]
+  },
+  {
+    "anchor": "questions-camera-response",
+    "slot": "questions",
+    "title": "Could someone offer help through a camera system?",
+    "entries": [
+      {
+        "ids": ["passage-questions-20", "passage-questions-21"],
+        "text": "In 2018, the task force considered cameras and motion sensors as additions to a physical barrier."
+      },
+      {
+        "ids": ["passage-questions-22", "passage-questions-23"],
+        "text": "In July 2024, Councilmember Tyron Hampton proposed cameras and motion detectors. Mayor Victor Gordo asked if someone watching the video could speak to a person on the bridge during a crisis. The discussion left open how that would work and gave no evidence that it could replace a barrier."
+      }
+    ]
+  },
+  {
+    "anchor": "delays-design-and-funding",
+    "slot": "delays",
+    "title": "What slowed the work, and what did the City finish?",
+    "entries": [
+      {
+        "ids": ["passage-130", "passage-131"],
+        "text": "Designers had to work out how to attach and maintain a barrier, leave room for emergency crews and preserve the bridge’s historic character. They also had to consider whether crews could undo the changes later. COVID-19 delayed deliveries and work on the full-size models. When the City later sought a new design consultant, its first request drew no proposals."
+      },
+      {
+        "ids": ["passage-2020-budget"],
+        "text": "The pandemic also changed the City’s budget plans. In April 2020, Pasadena dropped a proposal to add $2 million from the General Fund so it could keep that money available for essential services. The adopted capital budget for fiscal year 2021 added no money for the bridge. It called for design work to continue and for construction to start when funds became available."
+      },
+      {
+        "ids": ["passage-132"],
+        "text": "Pasadena had money for design. It still needed to fund construction separately. The City mounted a major emergency response to the Eaton Fire in January 2025. I found no bridge record that ties the fire to a specific delay."
+      },
+      {
+        "ids": ["passage-133"],
+        "text": "Pasadena chose a physical barrier, paid for design work, hired specialists and built the models. In May 2019, Public Works even moved its target for finishing design up ten months, from February 2021 to April 2020. Sue Mossman, former executive director of Pasadena Heritage, later wrote that the process took “much longer than anticipated” and that after so many trials, “no solution is going to be perfect.”"
+      }
+    ]
+  },
+  {
+    "anchor": "delays-agreement-on-design",
+    "slot": "delays",
+    "title": "Why was it harder to agree on a design?",
+    "entries": [
+      {
+        "ids": ["passage-137"],
+        "text": "In April 2018, Mayor Terry Tornek warned that agreement would be harder once the Council saw specific designs. He said, “This is probably the highest level of consensus we’ll achieve in this process, I predict.” Minutes later, as councilmembers debated height and curvature, he called it “a harbinger of the discussion to come.”"
+      },
+      {
+        "ids": ["passage-134"],
+        "text": "After the Council chose a physical barrier, officials kept revisiting alternatives. Staff brought back more detail on costs, engineering and rescues. They said patrols could supplement a barrier but couldn’t replace one. They also found engineering and rescue problems with netting at this bridge. Many people who answered the 2024 survey still questioned whether a vertical barrier was needed or would work."
+      },
+      {
+        "ids": ["passage-136"],
+        "text": "In July 2024, committee members heard the same answers and wanted different next steps. Justin Jones asked for a plan to move ahead with one of the two remaining designs. Tyron Hampton preferred vertical mesh and still wanted to consider a net. Steve Madison pressed for protection below the bridge. Mayor Victor Gordo kept asking about staffing and technology."
+      },
+      {
+        "ids": ["passage-138"],
+        "text": "In April 2018, the Council agreed that people on the bridge needed protection. Agreeing on what to build has been harder. I think that helps explain why the decision is still open more than eight years later."
+      }
+    ]
+  },
+  {
+    "anchor": "grafton-bridge",
+    "slot": "research",
+    "title": "What happened when Auckland removed its barriers?",
+    "entries": [
+      {
+        "ids": ["passage-141"],
+        "text": "In 1996, Auckland, New Zealand, removed barriers that had stood on Grafton Bridge for decades. Concerns included their appearance, the effect on the historic bridge and access for rescue crews. Researchers recorded three deaths by suicide at the bridge in 1992–1995 and 15 in 1997–2000. Auckland installed new curved-glass barriers in 2003. A follow-up study found no deaths by suicide at the bridge in 2003–2006. Researchers called the removal and replacement a natural experiment. To me, it’s a warning. Low counts may mean a barrier is working. They don’t show that a bridge has become permanently “decoupled” from the risk of suicide."
+      }
+    ]
+  },
+  {
+    "anchor": "what-the-fence-means",
+    "slot": "conclusion",
+    "title": "Where I think that leaves Pasadena",
+    "entries": [
+      {
+        "ids": ["passage-139", "passage-143"],
+        "text": "Pasadena put up the chain-link fence in an emergency. It remains in place while the City looks for a permanent design that protects people and preserves the bridge’s historic character."
+      },
+      {
+        "ids": ["passage-145"],
+        "text": "The City still needs money for construction. In 2025, it moved $176,000 out of the design account. Staff said enough remained to finish design. In April 2026, Public Works warned that another transfer would leave Pasadena without the matching funds for a grant application that had made the shortlist. In their report for the first quarter of fiscal year 2027, staff said they needed the Public Safety Committee to tell them which design to pursue next."
+      },
+      {
+        "ids": ["passage-140"],
+        "text": "Fewer people died at the bridge in the first few years after crews put up the fence. Those counts tell us what happened with the fence in place. They can’t tell us what would happen without it. In November 2023, Police Lieutenant Brad May told the committee about deaths at the bridge in 2022 and 2023. The risk hadn’t disappeared."
+      },
+      {
+        "ids": ["passage-142"],
+        "text": "A city shouldn’t need another rise in deaths to remember why access was restricted in the first place."
+      },
+      {
+        "ids": ["passage-146"],
+        "text": "If Pasadena decides to keep the existing fence, it should explain why and how it’ll maintain effective protection. If people remain unhappy with how the fence looks, pressure to remove or weaken it could grow."
+      },
+      {
+        "ids": ["passage-147"],
+        "text": "Its effect on the bridge is visible every day. The deaths it may prevent are not."
+      }
+    ]
+  },
+  {
+    "anchor": "in-memory",
+    "slot": "dedication",
+    "title": "In memory",
+    "entries": [
+      {
+        "ids": ["passage-148", "passage-149"],
+        "text": "This guide is dedicated to the people who died by suicide at the Colorado Street Bridge, including those whose names are not included in the surviving public record."
+      },
+      {
+        "ids": ["passage-150"],
+        "covered": "The site footer gives the crisis support line and the options to call or text."
+      }
+    ]
+  }
+]

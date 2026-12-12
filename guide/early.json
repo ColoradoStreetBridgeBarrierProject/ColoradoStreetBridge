@@ -1,0 +1,198 @@
+[
+  {
+    "anchor": "bridge-history",
+    "slot": "history",
+    "title": "How the bridge changed the crossing",
+    "entries": [
+      {
+        "ids": ["passage-history-crossing"],
+        "text": "The wooden Scoville Bridge crossed the stream at the bottom of the arroyo. The steep roads on either side made the crossing difficult for horse-drawn vehicles and early cars. The new bridge carried Colorado Street across the ravine at street level."
+      },
+      {
+        "ids": ["passage-history-construction"],
+        "text": "Builder John Drake Mercereau adapted engineer John Alexander Low Waddell’s design. Construction began in July 1912. Residents celebrated the opening with a parade of decorated cars."
+      },
+      {
+        "ids": ["passage-4"],
+        "images": [1],
+        "text": "The bridge after its 1993 restoration. The concrete arches follow the curve across the Arroyo Seco. Photograph by BCA Associates."
+      },
+      {
+        "ids": ["passage-6"],
+        "text": "Pasadena designated the bridge a Cultural Heritage Landmark. It also appears on the National Register of Historic Places and in the Historic American Engineering Record. Since 1978, Pasadena’s Bridge Party has celebrated the bridge and the work to preserve it."
+      },
+      {
+        "ids": ["passage-5", "passage-7"],
+        "text": "The bridge has also been known as “Suicide Bridge.” In Charlie Chaplin’s The Kid (1921), Edna Purviance plays a character who considers suicide there. The bridge appeared again in La La Land (2016)."
+      }
+    ]
+  },
+  {
+    "anchor": "earlier-fences",
+    "slot": "history",
+    "title": "What did Pasadena try before 2017?",
+    "entries": [
+      {
+        "ids": ["passage-10"],
+        "text": "In 2017, City staff reported more than 150 deaths by suicide at the bridge since 1919. They estimated that 79 occurred in the 1930s. During that decade, Pasadena spent $20,000 a year to station police at the bridge."
+      },
+      {
+        "ids": ["passage-11", "passage-13", "passage-15"],
+        "images": [2, 3],
+        "text": "City engineers drew up proposals for a fence and a net around 1932. These drawings from the City of Pasadena’s 2017 presentation show what engineers proposed. They do not show what crews installed."
+      },
+      {
+        "ids": ["passage-16"],
+        "text": "The Glendale News-Press reported that concerns about the bridge’s appearance slowed the City’s response. In 1937, crews put up a 7½-foot mesh fence topped with barbed wire. In 1992, the Los Angeles Times reported that no one died by suicide at the bridge in the two years after installation. Deaths later resumed. According to the Times, the annual count had never again reached the levels of the 1930s."
+      },
+      {
+        "ids": ["passage-18", "passage-20"],
+        "images": [4],
+        "text": "Left, the mesh fence topped with barbed wire in 1937. Los Angeles Public Library. Right, an enlarged detail of the iron railing curving toward the sidewalk in 1988. Tavo Olmos, Historic American Engineering Record."
+      }
+    ]
+  },
+  {
+    "anchor": "seating-alcoves",
+    "slot": "history",
+    "title": "What happened to the original seating areas?",
+    "entries": [
+      {
+        "ids": ["passage-17"],
+        "text": "By 1956, Pasadena had replaced the mesh fence with an iron barrier. A 2019 historical report says crews also removed the original concrete railing and seating alcoves. Earlier records give a different account. The 1980 National Register nomination says the decorative posts were gone but describes seating on both sidewalks. A 1988 federal survey photo identifies the seating areas as original and the railing as a later addition. It remains unclear whether crews changed individual benches or parts of some alcoves."
+      },
+      {
+        "ids": ["passage-17-retrofit"],
+        "text": "During planning for the earthquake retrofit, the City considered replacing the alcoves with a smooth wall to protect against vehicle crashes. The 1988 plan put a separate vehicle barrier at the curb so crews could rebuild the alcoves in their original shape. In 1989, the Los Angeles Times reported that Pasadena also planned to change the outer fence to reduce the “tunnel effect.”"
+      },
+      {
+        "ids": ["passage-history-restoration"],
+        "text": "By the time work finished in 1993, crews had rebuilt the seating alcoves and concrete railings, installed wrought-iron fencing above the railings and restored the original lighting design."
+      }
+    ]
+  },
+  {
+    "anchor": "emergency-fencing",
+    "slot": "timeline-0",
+    "title": "Why did the City fence the alcoves first?",
+    "entries": [
+      {
+        "ids": ["passage-8", "passage-9"],
+        "text": "Pasadena recorded 28 deaths by suicide at the bridge from 2006 through 2016. On July 19, 2017, City staff told the Public Safety Committee that deaths and attempts had increased. They described several ways to prevent deaths."
+      },
+      {
+        "ids": ["passage-21", "passage-24"],
+        "text": "The concrete railing and barrier together stood nearly eight feet high. Staff identified gaps in protection at both ends of the bridge and at the 20 semicircular seating areas that extended from the sidewalk overlooking the arroyo."
+      },
+      {
+        "ids": ["passage-23"],
+        "text": "Mayor Terry Tornek supported emergency fencing at the alcoves and recommended extending it to the ends and approaches. He asked staff to work with local architects and engineers on a design that would protect people, suit the bridge and make good use of City funds. Vice Mayor John J. Kennedy, who chaired the committee, said the fence would buy time to find a permanent solution. Councilmember Tyron Hampton supported fencing the ends and approaches, adding cameras and patrols, and planting trees below the bridge as several speakers had suggested."
+      },
+      {
+        "ids": ["passage-25", "passage-27"],
+        "images": [5],
+        "text": "Left, a restored seating alcove before fencing. Right, the temporary alcove fencing that crews finished in July 2017. The City of Pasadena’s presentation gives no photo dates. The exact alcove locations are unconfirmed."
+      }
+    ]
+  },
+  {
+    "anchor": "task-force",
+    "slot": "timeline-0",
+    "title": "Who served on the task force and what did they consider?",
+    "entries": [
+      {
+        "ids": ["passage-28"],
+        "text": "Public Works Director Ara Maloyan brought together the City’s health officer and public health director, a suicide prevention specialist from Didi Hirsch Mental Health Services, police and fire personnel, architects, engineers and preservation advocates."
+      },
+      {
+        "ids": ["passage-29"],
+        "text": "The group considered barriers, nets and changes to railings and landscaping. It also looked at ways to help people get support sooner, including patrols, cameras, motion sensors, crisis phones, signs and lighting. One suggestion was to plant hedges below the bridge to spell “HOPE.”"
+      },
+      {
+        "ids": ["passage-30"],
+        "text": "Pasadena had considered fences, nets and police patrols more than 80 years earlier. How to protect people while preserving the bridge’s appearance remained an open question."
+      }
+    ]
+  },
+  {
+    "anchor": "barrier-recommendation",
+    "slot": "timeline-1",
+    "title": "What did the task force recommend?",
+    "entries": [
+      {
+        "ids": ["passage-37", "passage-38"],
+        "text": "The task force recommended a barrier at least 7 feet 6 inches above the highest foothold. At the April 18 committee meeting, Councilmember Steve Madison supported the recommendation and asked for dimensions or a picture before the Council vote. Mayor Terry Tornek wanted a picture that showed the barrier’s scale."
+      },
+      {
+        "ids": ["passage-39", "passage-45"],
+        "text": "On April 23, Public Works reviewed patrols, technology, netting, landscaping and vertical barriers with the Council. The task force wanted a physical barrier to keep people from reaching the edge. Other measures could help alongside it."
+      },
+      {
+        "ids": ["passage-40", "passage-43"],
+        "text": "Councilmember Tyron Hampton asked staff to consider temporary fencing at the ends and approaches until crews could install a permanent barrier. Councilmember Margaret McAustin asked what the consultant would study. Public Works Director Ara Maloyan said the consultant would develop vertical barrier designs for preservation experts, designers and the public to review."
+      },
+      {
+        "ids": ["passage-44"],
+        "text": "Tornek thought this might be the most agreement the Council would reach on the project."
+      }
+    ]
+  },
+  {
+    "anchor": "council-questions",
+    "slot": "timeline-1",
+    "title": "Would people go elsewhere if the City put up a barrier?",
+    "entries": [
+      {
+        "ids": ["passage-22", "passage-35"],
+        "text": "City staff had addressed this question in July 2017. A person may have been in distress for a long time, yet the immediate crisis can be brief. A barrier can interrupt an attempt before anyone notices, giving the crisis time to ease and responders time to arrive. Preventing a death at one bridge does not mean the person will die by suicide elsewhere."
+      },
+      {
+        "ids": ["passage-41"],
+        "text": "In April 2018, Councilmembers Andy Wilson and Victor Gordo asked whether a barrier would reduce deaths across the region or shift them to other locations. Public Health Director Michael Johnson said the research suggested an overall decline after barriers went up. He cited a study from Toronto."
+      },
+      {
+        "ids": ["passage-42"],
+        "text": "Councilmember Gene Masuda asked whether the City could close the bridge to pedestrians. Public Works Director Ara Maloyan said preventing access would also mean closing the bridge to vehicles. He said that was impossible."
+      }
+    ]
+  },
+  {
+    "anchor": "full-length-fence",
+    "slot": "timeline-2",
+    "title": "What changed when crews extended the fence?",
+    "entries": [
+      {
+        "ids": ["passage-31", "passage-36"],
+        "text": "After a prolonged intervention on September 2, the City ordered a ten-foot fence. Crews installed it that month. It stayed in place while Pasadena reviewed permanent designs."
+      },
+      {
+        "ids": ["passage-33"],
+        "images": [6],
+        "text": "Temporary chain-link fencing on both sides of the bridge. City of Pasadena, November 2019 presentation."
+      },
+      {
+        "ids": ["passage-34"],
+        "text": "A police table presented in 2021 lists ten deaths in 2017. In September 2018, Pasadena Now quoted then-City Manager Steve Mermell as saying nine. Police listed four deaths for all of 2018, one in 2019, none in 2020 and one through June 13, 2021. The 2018 count spans the months before and after installation. The records do not cover every recent year or tell us how much of the change was due to the fence."
+      }
+    ]
+  },
+  {
+    "anchor": "first-contract",
+    "slot": "timeline-3",
+    "title": "Why did the schedule and budget change?",
+    "entries": [
+      {
+        "ids": ["passage-46"],
+        "text": "In May 2018, the Council set aside $400,000 for design and environmental work. Public Works began looking for a consultant that October and interviewed two firms in February 2019."
+      },
+      {
+        "ids": ["passage-47"],
+        "text": "At the April 17, 2019 Public Safety Committee meeting, Mayor Terry Tornek said the schedule was too slow given the urgency of the work. Councilmember Steve Madison warned that rushing other projects had led to opposition from residents and the Council, especially when a historic landmark was involved. He supported revising the schedule and asked staff to review costs and look for grants."
+      },
+      {
+        "ids": ["passage-48", "passage-49"],
+        "text": "On May 15, Madison moved to approve the revised recommendation. Tornek seconded the motion and the committee voted unanimously in favor. Even with the shorter design schedule, Councilmember Andy Wilson called it “almost a four or five year project.”"
+      }
+    ]
+  }
+]

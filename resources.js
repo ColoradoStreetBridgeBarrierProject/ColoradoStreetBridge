@@ -839,7 +839,7 @@ const newsRecords = [
     "title": "Public Invited to View, Weigh In on Barrier Mock-Ups on Colorado Street Bridge",
     "url": "https://pasadenanow.com/main/public-invited-to-view-weigh-in-on-barrier-mock-ups-on-colorado-street-bridge",
     "kind": "News report",
-    "note": "The survey invitation is historical. The results and their separate response groups are discussed in the paper’s 2021 section."
+    "note": "The survey invitation is historical. The results and their separate response groups are discussed in the 2021 survey results under Evidence & limits."
   },
   {
     "id": "pnow-2021-open-house",
@@ -893,7 +893,7 @@ const newsRecords = [
     "title": "City Committee Wants Further Review of Recommended Suicide Prevention Barriers for Colorado Street Bridge",
     "url": "https://pasadenanow.com/main/city-committee-wants-further-review-of-recommended-suicide-prevention-barriers-for-colorado-street-bridge",
     "kind": "Committee report",
-    "note": "The article says options A and B received the most votes. Among the 1,038 people who ranked the designs, the order was B, C, then A. The article also adds an extra “million” after $1,050,000. The City report and the paper’s 2021 table provide the figures used in this guide."
+    "note": "The article says options A and B received the most votes. Among the 1,038 people who ranked the designs, the order was B, C, then A. The article also adds an extra “million” after $1,050,000. The City report and the 2021 survey table provide the figures used in this guide."
   },
   {
     "id": "pnow-2022-delay",
@@ -956,7 +956,7 @@ const newsRecords = [
     "title": "Mother’s Emotional Testimony Urges Swift Action to Prevent Suicides at Colorado Street Bridge",
     "url": "https://pasadenanow.com/main/mothers-emotional-testimony-urges-swift-action-to-prevent-suicides-at-colorado-street-bridge",
     "kind": "Committee report",
-    "note": "The official minutes support the paper’s account of the testimony. The meeting produced no final permanent-design recommendation."
+    "note": "The official minutes support the guide’s account of the testimony. The meeting produced no final permanent-design recommendation."
   },
   {
     "id": "pnow-2025-response",

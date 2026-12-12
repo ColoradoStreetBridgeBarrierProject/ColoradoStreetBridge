@@ -11,7 +11,9 @@
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content',light?'#f7f8fa':'#0c1420');
     document.querySelectorAll('[data-theme-toggle]').forEach(button=>{
       button.hidden=false;
-      button.setAttribute('aria-pressed',String(light));
+      button.removeAttribute('aria-pressed');
+      button.removeAttribute('aria-label');
+      button.textContent=light?'Use dark mode':'Use light mode';
     });
   }
   let choice=null;

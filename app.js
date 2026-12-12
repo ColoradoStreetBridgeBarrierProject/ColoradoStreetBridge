@@ -94,101 +94,102 @@ const head = (_n,title,description) => `<div class="section-head"><div><h2>${tit
 
 const topics = {
   netting: {
-    name:'Horizontal netting',sub:'Engineering & rescue',tag:'Studied, but not recommended for this bridge',
-    title:'Netting was considered more than once.',
-    answer:'Pasadena’s reviewers recommended against a net at this bridge because of engineering, appearance, and rescue concerns. Some engineering work remained preliminary.',
+    name:'Horizontal netting',sub:'Could a net work at this bridge?',
+    title:'How the City reviewed netting',
+    answer:'In 2018, the task force rated netting relatively high for effectiveness but raised concerns about how it would look and how crews would carry out rescues. In July 2024, City staff said all the experts who reviewed the proposal recommended against a net at this bridge. The engineering work was still preliminary.',
     steps:[
-      {date:'2017–2018',title:'Netting was part of the original comparison',text:'The City presented a safety-netting concept in 2017. The 2018 task-force comparison rated horizontal netting relatively highly for effectiveness, but poorly for appearance and its effect on emergency services.',result:'The Council’s adopted direction centered on a physical barrier that kept people from reaching the edge.',page:16,refs:'2, 5–7, 17',links:[['2018 comparison · p. 29',urls.p2018+'#page=29']]},
-      {date:'Nov 2023',title:'The question returned with new vertical designs',text:'Councilmember Steve Madison asked about horizontal netting and landscaping. Staff said both had been studied and described difficulties involving the bridge’s geometry, structural demands, remaining fall distance, and the appearance of a net beneath its arches.',result:'No permanent design was selected. Further reviews and a survey continued.',page:13,refs:'14–15',links:[['November 2023 recording',urls.v2023]]},
-      {date:'Jan 2024',title:'The Design Commission revisited the alternative',text:'Chair Julianna Delgado asked whether a horizontal net or another measure could be used. Someone speaking off camera described the earlier review and the Council’s decision to pursue a vertical barrier. The records give neither the speaker’s name nor their role.',result:'The commission did not reach consensus on a design.',page:15,refs:'33',links:[['January 2024 minutes',urls.mjan24],['Recording · go to ~00:41:27',urls.vjan24]]},
-      {date:'Jul 2024',title:'Staff presented a more detailed review',text:'Staff described the early engineering work, their discussions with Golden Gate Bridge officials, and concerns about rescues. Fire Chief Chad Augustin could not recommend netting from a public-safety standpoint. Staff said the experts who reviewed the proposal unanimously recommended against netting.',result:'Staff recommended against netting, but it remained in the committee’s discussion. No permanent design was sent to the full Council.',page:16,refs:'16, 18, 20–22',links:[['2024 presentation · p. 48',urls.p2024+'#page=48'],['Recording · Fire at ~00:34:00',urls.v2024]]}
+      {date:'2017–2018',title:'The task force compares the options',text:'The City presented a safety net concept in 2017. The next year, the task force rated it higher for effectiveness than for appearance or its effect on emergency services.',result:'The Council’s adopted direction centered on a physical barrier that kept people from reaching the edge.',page:16,refs:'2, 5–7, 17',links:[['2018 comparison · p. 29',urls.p2018+'#page=29']]},
+      {date:'Nov 2023',title:'Steve Madison asks about a net',text:'Councilmember Steve Madison asked about horizontal netting and landscaping. Staff said the City had studied both ideas. They explained how the bridge’s shape, the loads it could carry and the distance to a net affected the proposal. They also discussed how a net would look beneath the arches.',result:'No permanent design was selected. Further reviews and a survey continued.',page:13,refs:'14–15',links:[['November 2023 recording',urls.v2023]]},
+      {date:'Jan 2024',title:'The Design Commission revisits netting',text:'Chair Julianna Delgado asked whether a horizontal net or another measure could be used. Someone speaking off camera described the earlier review and the Council’s decision to pursue a vertical barrier. The records give neither the speaker’s name nor their role.',result:'The commission did not reach consensus on a design.',page:15,refs:'33',links:[['January 2024 minutes',urls.mjan24],['Recording · go to ~00:41:27',urls.vjan24]]},
+      {date:'Jul 2024',title:'Staff explain their recommendation',text:'Staff described the early engineering work and their discussions with Golden Gate Bridge officials. They raised concerns about rescues. Fire Chief Chad Augustin said he could not recommend netting for public safety reasons.',result:'Staff recommended against netting, but it remained in the committee’s discussion. No permanent design was sent to the full Council.',page:16,refs:'16, 18, 20–22',links:[['2024 presentation · p. 48',urls.p2024+'#page=48'],['Recording · Fire at ~00:34:00',urls.v2024]]}
     ],
-    limit:'The 2024 engineering work was unfinished. Engineers had not designed the connections, and more study was needed to determine whether the bridge itself would need changes.',limitPage:29,limitRefs:'16–17'
+    limit:'Engineers had not designed the connections for the net. In 2024 they still needed to study whether the bridge itself would need changes.',limitPage:29,limitRefs:'16–17'
   },
   landscaping: {
-    name:'Trees & landscaping',sub:'Alongside a barrier or instead of one?',tag:'Considered as an addition to a barrier',
-    title:'The task force examined planting below the bridge.',
-    answer:'The 2018 report found no scientific evidence that trees below the bridge would cushion a fall or discourage an attempt. It treated trees as a possible addition to a vertical barrier.',
+    name:'Trees & landscaping',sub:'What could planting below the bridge do?',
+    title:'What residents and officials proposed',
+    answer:'Several people at a public meeting suggested planting trees below the bridge. The task force found no scientific evidence that trees would cushion a fall or discourage an attempt. Its 2018 report said trees could still supplement a barrier.',
     steps:[
-      {date:'2017–2018',title:'Trees were proposed and assessed',text:'Public speakers and Councilmember Tyron Hampton supported planting below the bridge. The task force reviewed the idea alongside fencing, netting, patrols, and technology.',result:'The 2018 report identified both an evidence gap and areas where planting could not occur.',page:5,refs:'2, 5, 7',links:[['Task-force report · p. 3',urls.r2018+'#page=3']]},
-      {date:'Nov 2023',title:'Landscaping returned to the discussion',text:'As the committee reviewed three new barrier designs, Councilmember Steve Madison asked about horizontal netting and landscaping below the bridge. Staff said both approaches had already been studied.',result:'The new design process continued without selection of a permanent design.',page:13,refs:'5, 14',links:[['Recording · trees at ~00:33:24',urls.v2023]]},
-      {date:'Jan 2024',title:'The commission discussed planting and buildings below the bridge',text:'Design Commission Chair Julianna Delgado asked about landscaping, suggested cacti, and relayed a public suggestion for apartment buildings below the bridge. Speakers discussed the buildings already there and why the City wanted to keep people safe on the bridge deck.',result:'The commission reached no consensus on the presented designs. These suggestions were discussion, not adopted safety measures.',page:15,refs:'33',links:[['Recording · cacti at ~00:47:03',urls.vjan24],['Design Commission minutes',urls.mjan24]]},
-      {date:'Jul 2024',title:'Ground cover and layered netting came back',text:'Madison asked about ground cover, physical impediments, and layered netting. Staff and consultants again discussed limits involving fall distance, structure, cost, and appearance.',result:'The below-bridge alternatives remained part of the discussion while the permanent design was unresolved.',page:19,refs:'18, 22',links:[['Recording · alternatives exchange at 01:06:24',urls.v2024]]}
+      {date:'2017–2018',title:'The task force reviews planting',text:'Public speakers and Councilmember Tyron Hampton supported planting below the bridge. The task force reviewed the idea alongside fencing, netting, patrols, and technology.',result:'The 2018 report identified both an evidence gap and areas where planting could not occur.',page:5,refs:'2, 5, 7',links:[['Task-force report · p. 3',urls.r2018+'#page=3']]},
+      {date:'Nov 2023',title:'The committee revisits landscaping',text:'As the committee reviewed three new barrier designs, Councilmember Steve Madison asked about horizontal netting and landscaping below the bridge. Staff said both approaches had already been studied.',result:'The new design process continued without selection of a permanent design.',page:13,refs:'5, 14',links:[['Recording · trees at ~00:33:24',urls.v2023]]},
+      {date:'Jan 2024',title:'Julianna Delgado asks about other uses of the land',text:'Design Commission Chair Julianna Delgado asked about landscaping, suggested cacti, and relayed a public suggestion for apartment buildings below the bridge. Speakers discussed the buildings already there and why the City wanted to keep people safe on the bridge deck.',result:'The commission reached no consensus on the presented designs. These suggestions were discussion, not adopted safety measures.',page:15,refs:'33',links:[['Recording · cacti at ~00:47:03',urls.vjan24],['Design Commission minutes',urls.mjan24]]},
+      {date:'Jul 2024',title:'Madison asks about ground cover and layered netting',text:'Madison asked about ground cover, physical obstacles and layers of netting. Staff and consultants discussed the distance of a fall, the bridge’s structure, cost and appearance.',result:'The below-bridge alternatives remained part of the discussion while the permanent design was unresolved.',page:19,refs:'18, 22',links:[['Recording · alternatives exchange at 01:06:24',urls.v2024]]}
     ],
-    limit:'The assessment concerned planting below the bridge to cushion a landing or discourage an attempt.',limitPage:26,limitRefs:'5'
+    limit:'The 2018 task force assessed planting below the bridge. Its findings do not address Madison’s later suggestion about ground cover and layers of netting.',limitPage:26,limitRefs:'5'
   },
   staffing: {
-    name:'Staffing & patrols',sub:'Coverage, cost & response',tag:'Staff advised against replacing a barrier with patrols',
-    title:'Staffing was discussed at several meetings.',
-    answer:'City staff studied what patrols would cost and how much coverage they could provide. Staff saw a role for patrols alongside a physical barrier and repeatedly advised against relying on patrols alone.',
+    name:'Staffing & patrols',sub:'What would 24-hour patrols cost?',
+    title:'How the City assessed patrols',
+    answer:'In July 2024, City staff estimated the minimum yearly cost of round-the-clock patrols at about $600,000 for private security or $1.16 million for law enforcement. Training and mental health support would cost extra. Staff recommended using patrols alongside a barrier.',
     steps:[
-      {date:'2017–2018',title:'The task force compared patrols with other options',text:'The task force’s review included police presence, patrols, technology, and physical barriers. Some options would limit access to the edge. Others would make it more likely someone could step in to help.',result:'The Council adopted a direction centered on a physical barrier.',page:5,refs:'2, 5–7',links:[['2018 task-force report',urls.r2018]]},
-      {date:'Aug 2021',title:'Around-the-clock staffing was proposed',text:'Councilmember Tyron Hampton proposed staffing the bridge 24 hours a day. City Manager Steve Mermell said the idea had come up before. He estimated it would cost several hundred thousand dollars a year and said it could not replace a barrier. Mayor Victor Gordo suggested using Old Pasadena’s hosts and guides as a model. People at the bridge could watch for problems, report concerns, and tell visitors about its history.',result:'Further examination of staffing alongside a barrier remained in the discussion.',page:10,refs:'11',links:[['Recording · staffing at ~01:26:44',urls.v2021]]},
-      {date:'Nov 2023',title:'Staff explained the coverage problem',text:'Deputy Director of Public Works and City Engineer Kris Markarian described continuous coverage, multiple personnel, liability concerns, and incidents outside ordinary working hours. Gordo asked for more work on trained security and a daytime human presence. Councilmember Steve Madison questioned response speed.',result:'The committee requested additional staffing analysis.',page:14,refs:'15',links:[['Recording · response at ~00:47:01',urls.v2023]]},
-      {date:'Jul 2024',title:'Annual cost estimates were presented',text:'In July 2024, City staff estimated that round-the-clock patrols would cost at least about $600,000 a year for private security or $1.16 million for law enforcement. Staff listed training and mental health support as additional costs. Councilmember Justin Jones asked whether staffing was being ruled out because of cost, effectiveness, or both. Staff answered both.',result:'Staff continued to recommend a physical barrier as the primary measure.',page:17,refs:'16, 18',links:[['July 2024 patrol estimates · slide 22',urls.p2024+'#page=22'],['Recording · Jones at ~01:16:54',urls.v2024]]}
+      {date:'2017–2018',title:'The task force compares patrols with other options',text:'The task force’s review included police presence, patrols, technology, and physical barriers. Some options would limit access to the edge. Others would make it more likely someone could step in to help.',result:'The Council adopted a direction centered on a physical barrier.',page:5,refs:'2, 5–7',links:[['2018 task-force report',urls.r2018]]},
+      {date:'Aug 2021',title:'Tyron Hampton proposes 24-hour staffing',text:'Councilmember Tyron Hampton proposed staffing the bridge 24 hours a day. City Manager Steve Mermell said the idea had come up before. He estimated it would cost several hundred thousand dollars a year and said it could not replace a barrier. Mayor Victor Gordo suggested using Old Pasadena’s hosts and guides as a model. People at the bridge could watch for problems, report concerns, and tell visitors about its history.',result:'Further examination of staffing alongside a barrier remained in the discussion.',page:10,refs:'11',links:[['Recording · staffing at ~01:26:44',urls.v2021]]},
+      {date:'Nov 2023',title:'Staff explain the need for continuous coverage',text:'Kris Markarian, deputy director of Public Works and city engineer, explained why the City would need several people to cover all hours. She also discussed liability and incidents outside normal working hours. Gordo asked for more work on trained security and a daytime human presence. Councilmember Steve Madison questioned response speed.',result:'The committee requested additional staffing analysis.',page:14,refs:'15',links:[['Recording · response at ~00:47:01',urls.v2023]]},
+      {date:'Jul 2024',title:'Justin Jones asks about cost and effectiveness',text:'Staff presented their annual estimates for private security and law enforcement. Councilmember Justin Jones asked whether staff had ruled out patrols alone because of cost, effectiveness or both. Staff said both.',result:'Staff continued to recommend a physical barrier as the primary measure.',page:17,refs:'16, 18',links:[['July 2024 patrol estimates · slide 22',urls.p2024+'#page=22'],['Recording · Jones at ~01:16:54',urls.v2024]]}
     ],
-    limit:'Staff assessed coverage, cost, response time, liability, and training. They recommended using patrols alongside a physical barrier.',limitPage:29,limitRefs:'15–18'
+    limit:'Staff considered coverage, response time, liability and training. The estimates covered a year of patrols and excluded training and mental health support.',limitPage:29,limitRefs:'15–18'
   },
   technology: {
-    name:'Cameras & technology',sub:'Recognizing a crisis and responding',tag:'Discussed as ways to add protection alongside a barrier',
-    title:'Technology was part of the review from the beginning.',
-    answer:'The City considered cameras, sensors, and phones to help people spot or respond to a crisis. Later, officials discussed ways to speak remotely to someone on the bridge. The City considered these tools as additions to a physical barrier.',
+    name:'Cameras & technology',sub:'Who would monitor cameras and respond?',
+    title:'How the proposals changed',
+    answer:'Mayor Victor Gordo asked whether someone watching a camera could speak with a person on the bridge during a crisis. Staff raised questions about privacy and cost. The records I reviewed don’t say who would monitor the cameras or how the City would pay for the service.',
     steps:[
-      {date:'2017–2018',title:'The task force reviewed detection and communication',text:'The reviewed options included cameras, motion sensors, crisis phones, signs, and lighting, alongside physical barriers and patrols.',result:'The adopted direction centered on a physical barrier, with other measures potentially playing a supporting role.',page:5,refs:'2, 5–7',links:[['2018 safety presentation',urls.p2018]]},
-      {date:'Jul 2024',title:'Staff discussed monitoring, cost, and privacy',text:'While reviewing horizontal netting, staff also considered cameras and lights. They raised questions about remote monitoring, ongoing costs, and privacy. Councilmember Tyron Hampton suggested cameras and motion detection could also help protect people alongside a barrier.',result:'The technology discussion continued alongside the two remaining staff design options.',page:18,refs:'16, 20–21',links:[['July 2024 presentation',urls.p2024],['July 2024 minutes',urls.m2024]]},
-      {date:'Jul 2024',title:'Remote intervention was proposed',text:'Mayor Victor Gordo asked about cameras and a way to communicate remotely with a person in crisis. Staff continued to treat those tools as possible supplements to a physical barrier.',result:'The committee discussed remote intervention as a possible addition to a barrier.',page:19,refs:'18',links:[['Recording · proposal at ~01:14:21',urls.v2024]]}
+      {date:'2017–2018',title:'The task force reviews cameras and phones',text:'The task force considered cameras, motion sensors, crisis phones, signs and lighting alongside physical barriers and patrols.',result:'The adopted direction centered on a physical barrier, with other measures potentially playing a supporting role.',page:5,refs:'2, 5–7',links:[['2018 safety presentation',urls.p2018]]},
+      {date:'Jul 2024',title:'Staff raise questions about monitoring',text:'While reviewing horizontal netting, staff also considered cameras and lights. They raised questions about remote monitoring, ongoing costs, and privacy. Councilmember Tyron Hampton suggested cameras and motion detection could also help protect people alongside a barrier.',result:'The technology discussion continued alongside the two remaining staff design options.',page:18,refs:'16, 20–21',links:[['July 2024 presentation',urls.p2024],['July 2024 minutes',urls.m2024]]},
+      {date:'Jul 2024',title:'Victor Gordo asks about speaking to someone on the bridge',text:'Gordo asked whether a camera system could let someone offer help from a distance. Staff discussed how the City could use this system alongside a physical barrier.',result:'The committee discussed remote intervention as a possible addition to a barrier.',page:19,refs:'18',links:[['Recording · proposal at ~01:14:21',urls.v2024]]}
     ],
-    limit:'The records reviewed here do not say how the City would pay for the proposed system, who would staff it, or how it would operate.',limitPage:19,limitRefs:'16, 18, 20–21'
+    limit:'The records describe a proposal. They do not explain how the system would work in practice.',limitPage:19,limitRefs:'16, 18, 20–21'
   }
 };
 
+const august2023Schedule = 'https://www.cityofpasadena.net/public-works/wp-content/uploads/sites/29/2023-08-29-Community-Engagement-Presentation.pdf#page=42';
 const timeline = [
-  {id:'0',date:'Jul 2017',title:'Emergency fencing around the seating areas',text:'Pasadena fenced the restored seating alcoves, the recessed areas with benches. A task force with members from several fields then studied longer-term protection.',result:'An emergency response began while a permanent approach was being developed.',page:4,refs:'2, 4–5',links:[['2017 City presentation',urls.p2017]]},
-  {id:'1',date:'Apr 2018',title:'The Council agreed on a physical barrier',text:'On April 18, the Public Safety Committee voted unanimously to send the recommendation to the City Council. On April 23, the Council unanimously approved the task force’s measures, including a permanent vertical barrier. It directed staff to return with a project recommendation and an environmental review. Steve Madison made the motion, and Tyron Hampton seconded it.',result:'The decision set the direction for the design work that followed.',page:7,refs:'5–7',links:[['April 18 Public Safety minutes · p. 2',resourceUrls.minutes20180418+'#page=2'],['Council minutes',urls.m2018],['Task-force report',urls.r2018]]},
-  {id:'2',date:'Sep 2018',title:'The emergency fence extended along the bridge',text:'On August 27, Public Works asked for a bid to extend the temporary fence along the full length of the bridge. On September 2, first responders helped a person return to safety. The City Manager then issued an emergency purchase order for the fence. The contractor began fabricating the fence on September 4. Crews installed it that September.',result:'The emergency measure remained while the design process continued.',page:5,refs:'4, 28',links:[['September 17, 2018 Public Works report · p. 1',urls.fenceReport2018+'#page=1'],['City’s 2022 account',urls.r2022]]},
-  {id:'3',date:'May 2019',title:'The first design contract was approved',text:'Public Works moved its target for finishing the design from February 2021 to April 2020. It reduced the proposed contract from $700,000 to $500,000. The Council approved the contract with Donald MacDonald Architects. Public Works expected to ask the City Council to approve the barrier concept in December 2019. Construction could begin in August 2020 if the City approved additional funding.',result:'The Public Safety Committee reviewed mockups in August 2021. It did not select a permanent design.',page:8,refs:'8',links:[['May 2019 staff report · PDF p. 4',urls.r2019+'#page=4'],['August 2021 staff report',urls.r2021]]},
-  {id:'4',date:'Aug 2021',title:'Mockups reached the committee, but no design was selected',text:'After full-scale mockups and advisory reviews, the Public Safety Committee requested further design work, community input, and analysis.',result:'The committee did not recommend a permanent design.',page:8,refs:'9, 11',links:[['August 2021 staff report',urls.r2021],['Meeting recording · August 18, 2021',urls.v2021]]},
-  {id:'5',date:'2022–2023',title:'The design process restarted with another consultant',text:'The September 2022 report scheduled a Public Safety Committee return for September 2023. No one submitted a proposal the first time the City asked. A February 2023 newsletter forecast a return by year-end. The City invited proposals again and awarded the Apexx Architecture contract on April 14, 2023.',result:'The committee-return forecast had moved from September to the end of 2023 before the new concepts were presented.',page:12,refs:'4, 13, 24',links:[['City project page · April 14, 2023 contract award',urls.project],['Public Safety · September 21, 2022 · Schedule · PDF p. 3',urls.r2022+'#page=3'],['City Manager · February 9, 2023 · Newsletter · PDF p. 2',urls.rfp]]},
-  {id:'6',date:'Nov 2023',title:'Three new concepts, more questions, and further review',text:'Canted webmesh, vertical webmesh, and metal pickets were presented on November 15. Members again asked about netting, landscaping, staffing, and whether deaths would move elsewhere.',result:'The return came after the original September 2023 target but within the later year-end forecast. Commission reviews and a survey continued. No permanent design was selected.',page:13,refs:'13–15',links:[['Public Safety · November 15, 2023 · Concepts',urls.p2023],['February 2023 forecast · PDF p. 2',urls.rfp],['Meeting recording · November 15, 2023',urls.v2023]]},
+  {id:'0',date:'Jul 2017',title:'Pasadena fences the seating areas',text:'Later in 2017, Public Works brought together a task force to study how to protect people on the bridge.',result:'An emergency response began while a permanent approach was being developed.',page:4,refs:'2, 4–5',links:[['2017 City presentation',urls.p2017]]},
+  {id:'1',date:'Apr 2018',title:'The City Council agrees to pursue a permanent barrier',text:'On April 18, the Public Safety Committee voted unanimously to send the task force’s recommendations to the City Council. On April 23, the Council unanimously approved the recommendations, including a permanent vertical barrier. Steve Madison made the motion and Tyron Hampton seconded it. The Council asked staff to return with a project recommendation and an environmental review.',result:'The decision set the direction for the design work that followed.',page:7,refs:'5–7',links:[['April 18 Public Safety minutes · p. 2',resourceUrls.minutes20180418+'#page=2'],['Council minutes',urls.m2018],['Task-force report',urls.r2018]]},
+  {id:'2',date:'Sep 2018',title:'Crews extend the fence along the entire bridge',text:'On August 27, Public Works asked for a bid to extend the temporary fence along the entire bridge. On September 2, first responders helped a person return to safety. The City Manager then issued an emergency purchase order. The contractor began fabricating the fence on September 4.',result:'The emergency measure remained while the design process continued.',page:5,refs:'4, 28',links:[['September 17, 2018 Public Works report · p. 1',urls.fenceReport2018+'#page=1'],['City’s 2022 account',urls.r2022]]},
+  {id:'3',date:'May 2019',title:'The Council approves the first design contract',text:'Public Works moved its target for finishing the design from February 2021 to April 2020. It reduced the proposed contract from $700,000 to $500,000. On May 20, the City Council approved the contract with Donald MacDonald Architects. Public Works expected to ask the City Council to approve the barrier concept in December 2019. Construction could begin in August 2020 if the City approved additional funding.',result:'The Public Safety Committee reviewed mockups in August 2021. It did not select a permanent design.',page:8,refs:'8',links:[['May 2019 staff report · PDF p. 4',urls.r2019+'#page=4'],['August 2021 staff report',urls.r2021]]},
+  {id:'4',date:'Aug 2021',title:'The committee asks for more design work',text:'On August 18, the Public Safety Committee asked for more design work, public feedback and analysis. It declined to recommend any of the three designs.',result:'The committee did not recommend a permanent design.',page:8,refs:'9, 11',links:[['August 2021 staff report · Models on p. 2',urls.r2021+'#page=2'],['August 18 committee minutes',urls.m2021],['Meeting recording · August 18, 2021',urls.v2021]]},
+  {id:'5',date:'2022–2023',title:'Pasadena hires a new design team',text:'In September 2022, Public Works expected to return to the Public Safety Committee in September 2023. No one submitted a proposal when the City first sought a new design consultant. By February 2023, the City expected to return by the end of the year. The City invited proposals again and awarded the contract to Apexx Architecture on April 14, 2023.',result:'The committee-return forecast had moved from September to the end of 2023 before the new concepts were presented.',page:12,refs:'4, 13, 24',links:[['City project page · April 14, 2023 contract award',urls.project],['Public Safety · September 21, 2022 · Schedule · PDF p. 3',urls.r2022+'#page=3'],['City Manager · February 9, 2023 · Newsletter · PDF p. 2',urls.rfp]]},
+  {id:'6',date:'Nov 2023',title:'The committee reviews three new designs',text:'On November 15, staff presented three options to the Public Safety Committee. The City called them canted webmesh, vertical webmesh and metal pickets. Members asked about netting, landscaping, staffing and whether deaths would move elsewhere. The committee left the choice open. Commission reviews and a public survey followed.',result:'The return came after the original September 2023 target but within the later year-end forecast. Commission reviews and a survey continued. No permanent design was selected.',page:13,refs:'13–15',links:[['Public Safety · November 15, 2023 · Concepts',urls.p2023],['February 2023 forecast · PDF p. 2',urls.rfp],['Meeting recording · November 15, 2023',urls.v2023]]},
   {
-    id:'2023-12-05',date:'Dec 2023',title:'Public Works expected to return in May or June',
-    text:'On December 5, Hayden Melbourn, a principal engineer with Public Works, spoke to the Historic Preservation Commission. He said staff would probably return to the Public Safety Committee in May or June 2024 with public comments. He gave no new date for Council approval.',
-    note:'In August, Public Works expected a committee recommendation in January 2024 and Council approval in February. Melbourn did not say who changed the schedule or why.',
+    id:'2023-12-05',date:'Dec 2023',title:'The schedule changes',
+    text:'In August 2023, Public Works expected the Public Safety Committee to recommend a design in January 2024. Staff expected City Council approval in February. On December 5, Hayden Melbourn, a principal engineer with Public Works, spoke to the Historic Preservation Commission. He said staff would probably return to the committee in May or June 2024 with public comments. He gave no new date for Council approval. He did not say who changed the schedule or why.',
     links:[
       ['December 5 recording · Forecast starts at 24:21',urls.dec2023Forecast],
-      ['August 29 presentation · Schedule on slide 42','https://www.cityofpasadena.net/public-works/wp-content/uploads/sites/29/2023-08-29-Community-Engagement-Presentation.pdf#page=42']
+      ['August 29 presentation · Schedule on slide 42',august2023Schedule]
     ]
   },
-  {id:'7',date:'Jan–Jul 2024',title:'Review narrowed the options without a final selection',text:'The Design Commission reached no consensus in January. By July, staff had narrowed the options to vertical webmesh and metal pickets. Staff also reported on patrol costs, netting, rescue concerns, and survey results. Members of the Public Safety Committee asked staff to look into federal grants for the barrier. The committee agreed to receive and file the update.',result:'Staff proposed returning to the committee in early 2025 after further design work, public outreach, and commission reviews.',page:15,refs:'16–22, 33',links:[['January minutes',urls.mjan24],['July minutes · p. 3',urls.m2024+'#page=3']]},
-  {id:'8',date:'2025–2026',title:'The design schedule moved again',text:'City project reports moved the target completion date for the design-phase project to June 30, 2028. The report covering work through June 30, 2026 said the options were still being evaluated and design work was continuing.',result:'June 2028 was a design-phase target. It was not a funded construction-completion commitment.',page:19,refs:'26',links:[['Year-end project row · p. 184',urls.q426]]},
-  {id:'2026-11-10-finance',date:'Nov 2026',title:'Staff reported a new target while concepts remained under review',text:'The report posted for the November 10 Finance Committee meeting lists project 73324 in planning with a December 31, 2027 target. Staff identified committee direction on a preferred concept as the next milestone.',result:'The staff report left presentation dates and the design and construction schedule open.',links:[['First-quarter project row · PDF p. 77',urls.q127]]},
-  {id:'9',date:'Reviewed record',title:'Design and construction remained separate decisions',text:'The reviewed records showed no final permanent-design approval or construction award. The City project page said design was funded and construction funding remained to be identified.',result:'This describes the reviewed records. It is not a new live-status check.',page:20,refs:'26–28, 31, 34',links:[['City project page',urls.project],['April 2026 funding discussion',urls.v2026]]}
+  {id:'7',date:'Jan–Jul 2024',title:'Two designs remain under review',text:'The Design Commission did not agree on a design in January. In July, staff presented the two remaining designs to the Public Safety Committee. One used vertical mesh and the other used metal pickets. Staff also reported on patrol costs, netting, rescue concerns and survey results. Members asked staff to look into federal grants. The committee agreed to receive and file the update. It sent neither design to the City Council.',result:'Staff proposed returning to the committee in early 2025 after further design work, public outreach, and commission reviews.',page:15,refs:'16–22, 33',links:[['January minutes',urls.mjan24],['July minutes · p. 3',urls.m2024+'#page=3']]},
+  {id:'8',date:'2025–2026',title:'The City moves the design target to June 2028',text:'Pasadena moved its target for finishing the design phase to June 30, 2028. In the report covering work through June 30, 2026, the City said it was still evaluating the designs.',result:'June 2028 was a design-phase target. It was not a funded construction-completion commitment.',page:19,refs:'26',links:[['Year-end project row · p. 184',urls.q426]]},
+  {id:'2026-11-10-finance',date:'Nov 2026',title:'The City revises the design target to December 2027',text:'The City moved its target for finishing the design phase from June 30, 2028, to December 31, 2027. The report posted for the November 10 Finance Committee meeting listed project 73324 under “Planning.” Staff still needed guidance on which design to pursue. The report gave no dates for presentations.',result:'The staff report left presentation dates and the design and construction schedule open.',links:[['First-quarter project row · PDF p. 77',urls.q127],['Earlier year-end project row · PDF p. 184',urls.q426]]},
+  {id:'9',date:'Reviewed record',title:'What still needs to happen?',text:'The City funded design work. As of November 6, 2026, I found no record that the City Council had approved a final design, that the City had secured construction funding or that it had awarded a construction contract.',result:'This describes the reviewed records. It is not a new live-status check.',page:20,refs:'26–28, 31, 34',links:[['City project page',urls.project],['April 2026 funding discussion',urls.v2026]]}
 ];
 
 // Explicit IDs keep every published numeric timeline URL stable after future insertions.
-timeline.splice(4,0,{"id":"2020-02-03","date":"Feb 2020","title":"Design alternatives and a March–May forecast","text":"The February 2020 presentation compared straight mesh, pickets, curved mesh, and a hybrid. It projected mockup installation in March, commission reviews in April, and a committee recommendation and Council approval in May. At the meeting, Kennedy requested a cost estimate for enclosing the bridge with a roof before Council consideration.","result":"The minutes record that the committee received and filed the information. The March–May dates were forecasts, not completed approvals.","page":8,"refs":"10","note":"The February 3, 2020 presentation separates the task force’s recommended minimum height from the consultant’s broader design criteria. Those criteria included height, resistance to climbing, historic preservation, appearance, and emergency access. Slides 10–27 show the design options and their different dimensions.\n\nSlide 30 ranks curved mesh highest among the options shown, but it does not identify the final mesh type.\n\nSlide 31 gives the projected schedule for March through May. Kennedy’s request for a roof over the barrier appears in the meeting minutes on page 2, not in the presentation. Page 3 says the committee received and filed the information. The minutes do not record a vote to approve a permanent design.",links:[['February 2020 presentation · Schedule · Slide 31',urls.p2020+'#page=31'],['Preserved February 2020 minutes · PDF',urls.minutes20200203],['Preserved February 2020 agenda packet · PDF',urls.agenda20200203]]});
+timeline.splice(4,0,{"id":"2020-02-03","date":"Feb 2020","title":"The committee reviews four options","text":"On February 3, staff presented four options. They included straight mesh, pickets, curved mesh and a hybrid design. Staff expected crews to install full-size models in March and the commissions to review them in April. The schedule called for a committee recommendation and Council approval in May. Councilmember John Kennedy asked what it would cost to enclose the bridge with a roof before the Council considered that option.","result":"The minutes record that the committee received and filed the information. The March–May dates were forecasts, not completed approvals.","page":8,"refs":"10","note":"The February 3, 2020 presentation separates the task force’s recommended minimum height from the consultant’s broader design criteria. Those criteria included height, resistance to climbing, historic preservation, appearance, and emergency access. Slides 10–27 show the design options and their different dimensions.\n\nSlide 30 ranks curved mesh highest among the options shown, but it does not identify the final mesh type.\n\nSlide 31 gives the projected schedule for March through May. Kennedy’s request for a roof over the barrier appears in the meeting minutes on page 2, not in the presentation. Page 3 says the committee received and filed the information. The minutes do not record a vote to approve a permanent design.",links:[['February 2020 presentation · Schedule · Slide 31',urls.p2020+'#page=31'],['Preserved February 2020 minutes · PDF',urls.minutes20200203],['Preserved February 2020 agenda packet · PDF',urls.agenda20200203]]});
 
 // Milestone annotations belong to the chronology records. Both views use these
 // same objects, titles, dates, and source destinations, not a second timeline.
 const milestoneNotes = {
-  '0':['Jul 2017','Temporary fencing was placed around the seating alcoves.'],
-  '1':['Apr 2018','The Council set a direction for a permanent barrier. The temporary alcove fencing remained.'],
-  '2':['Sep 2018','The temporary fence was extended along the bridge.'],
-  '4':['Aug 2021','Full-size mockups were installed for review.'],
-  '6':['Nov 2023','The new design team presented three barrier concepts.'],
-  '7':['Jan–Jul 2024','Staff presented two remaining design options. The temporary fence remained in place.'],
-  '8':['2025–2026','The reviewed report described continuing design work.']
+  '0':['Jul 2017','Crews put up temporary fencing around the 20 seating alcoves, the recessed areas with benches.',true],
+  '1':['Apr 2018','The seating areas still had temporary fencing.'],
+  '2':['Sep 2018','Crews extended the temporary fence along the entire bridge in September.',true],
+  '4':['Aug 2021','In March 2021, crews installed three full-size models on the bridge for public review.',true],
+  '6':['Nov 2023','The temporary fence remained in place while the City reviewed the new designs.'],
+  '7':['Jan–Jul 2024','The temporary fence remained in place.'],
+  '8':['2025–2026','The temporary fence remained in place.'],
+  '2026-11-10-finance':['Nov 2026','The City gave no date to start building the barrier.',true]
 };
 for(const entry of timeline){
   if(Object.hasOwn(milestoneNotes,entry.id)){
-    const [label,bridge]=milestoneNotes[entry.id];
-    entry.milestone={label,bridge};
+    const [label,bridge,includeInChronology=false]=milestoneNotes[entry.id];
+    entry.milestone={label,bridge,includeInChronology};
   }
 }
 function milestoneDetail(entry){return `<p class="milestone-date">${esc(entry.date)}</p><h3 class="milestone-title">${esc(entry.title)}</h3><div class="milestone-tracks"><div><p class="milestone-track-label">On the bridge</p><p>${esc(entry.milestone.bridge)}</p></div><div><p class="milestone-track-label">Project decisions and work</p><p>${esc(entry.text)}</p></div></div><a class="milestone-record-link" href="${esc(routeHref('timeline/'+entry.id))}" data-route="timeline/${esc(entry.id)}">Read this milestone’s full record and sources →</a>${entry.id==='7'?`<a class="milestone-record-link" href="${esc(routeHref('alternatives'))}" data-route="alternatives">See the City’s design illustrations →</a>`:''}`;}
 function milestoneExplorer(){
   const entries=timeline.filter(entry=>entry.milestone);
-  return `<section class="milestone-explorer" aria-labelledby="milestone-heading"><h2 id="milestone-heading">Explore the key milestones</h2><p class="milestone-intro">Physical changes and project decisions, side by side. The complete chronology remains below.</p><div id="milestone-controls" class="milestone-controls" role="group" aria-label="Choose a project milestone" hidden>${entries.map((entry,index)=>`<button type="button" class="milestone-button" data-milestone="${esc(entry.id)}" aria-controls="milestone-detail" aria-pressed="${index===0?'true':'false'}">${esc(entry.milestone.label)}</button>`).join('')}</div><div id="milestone-detail" class="milestone-detail" role="region" aria-label="Selected milestone" aria-live="polite" aria-atomic="true">${milestoneDetail(entries[0])}</div><p class="milestone-scope">Selected milestones from the reviewed record. The dates above each entry show when the work took place.</p></section>`;
+  return `<section class="milestone-explorer" aria-labelledby="milestone-heading"><h2 id="milestone-heading">Explore the key milestones</h2><p class="milestone-intro">See what changed on the bridge and what the City decided.</p><div id="milestone-controls" class="milestone-controls" role="group" aria-label="Choose a project milestone" hidden>${entries.map((entry,index)=>`<button type="button" class="milestone-button" data-milestone="${esc(entry.id)}" aria-controls="milestone-detail" aria-pressed="${index===0?'true':'false'}">${esc(entry.milestone.label)}</button>`).join('')}</div><div id="milestone-detail" class="milestone-detail" role="region" aria-label="Selected milestone" aria-live="polite" aria-atomic="true">${milestoneDetail(entries[0])}</div><p class="milestone-scope">The full chronology below includes the supporting records for each milestone.</p></section>`;
 }
 function selectMilestone(id){
   const entry=timeline.find(item=>item.id===id&&item.milestone);
@@ -199,51 +200,169 @@ function selectMilestone(id){
 }
 const decisionProcess = Object.freeze({
   title:'Who decides what?',
-  intro:'Four groups help decide what happens next.',
+  intro:'Several groups review each proposal before the Council decides.',
   roles:[
-    ['Public Works and the design team','City staff work with architects and engineers to develop the designs. They use technical advice and public feedback to revise them.'],
-    ['Historic Preservation Commission and Design Commission','Review the proposed designs and advise the committee and Council.'],
-    ['Public Safety Committee','Reviews the work, gives staff direction, and makes a recommendation to the City Council.'],
-    ['City Council','Decides whether to approve a barrier concept and the next steps.']
+    ['Public Works and the design team','Public Works develops the designs with architects and engineers. They revise them after technical review and public feedback.'],
+    ['Historic Preservation Commission and Design Commission','The commissions review the designs and advise the committee and the Council.'],
+    ['Public Safety Committee','The committee reviews the proposals, advises staff and can recommend a design to the Council.'],
+    ['City Council','The Council decides whether to approve the design in principle.']
   ],
-  remaining:'After concept approval, the City still has to complete detailed design, environmental documents, and construction documents. Building the barrier also requires construction funding and contract authorization.',
-  status:'The records reviewed for this guide describe continuing design work and further review, with no confirmed date for the next Bridge decision.'
+  remaining:'After that decision, the City still has to finish the detailed plans and environmental review, fund construction and approve a contract.',
+  status:'I found no confirmed date for the next decision in the records I reviewed through November 6, 2026.'
 });
 function decisionProcessView(){return `<details id="who-decides" class="decision-process scroll-focus" tabindex="-1"><summary>${esc(decisionProcess.title)}</summary><div role="region" aria-label="Who decides what?"><p>${esc(decisionProcess.intro)}</p><dl>${decisionProcess.roles.map(([role,text])=>`<dt>${esc(role)}</dt><dd>${esc(text)}</dd>`).join('')}</dl><p>${esc(decisionProcess.remaining)}</p><p>${esc(decisionProcess.status)}</p>${citations(null,'',[
   ['November 2023 presentation · PDF p. 34 · Decision process',urls.p2023+'#page=34'],
   ['August 2021 report · PDF p. 4 · Work after concept approval',urls.r2021+'#page=4'],
   ['August 2026 project report · PDF p. 184',urls.q426],
+  ['November 2026 project report · PDF p. 77',urls.q127],
   ['City project page · Design team and funding',urls.project]
 ])}</div></details>`;}
-const bridgeHistory = Object.freeze({"title": "Before the barrier project", "paragraphs": ["The Colorado Street Bridge opened on December 13, 1913. Travelers could cross above the Arroyo Seco without making the steep descent to the older Scoville Bridge. Its curved alignment helped the builders find firmer ground for the foundations. It later carried Route 66 and reopened after restoration in 1993.", "That history helps explain the importance of preserving the bridge’s character as Pasadena considers permanent protection."]});
-function timelineView(){return head('02','Agreeing to a barrier was only the first step','Follow the project from emergency fencing to questions about what permanent barrier to build and how to pay for it.')+`<p class="quick-links"><a href="${esc(routeHref('timeline'))}#chronology">Skip to the full chronology</a><a href="${esc(routeHref('timeline'))}#forecast-heading">Compare planned dates with what happened</a></p><section class="bridge-history-note" aria-labelledby="bridge-history-heading"><h2 id="bridge-history-heading" class="scroll-focus" tabindex="-1">${esc(bridgeHistory.title)}</h2>${bridgeHistory.paragraphs.map(text=>`<p>${esc(text)}</p>`).join('')}<p><a href="${esc(siteBase+'paper/')}">Read the bridge’s history in the paper</a> · <a href="https://www.pbssocal.org/shows/lost-la/colorado-street-bridge-the-birth-of-a-pasadena-landmark" target="_blank" rel="noopener noreferrer">Explore the archival photographs at PBS SoCal ↗</a> · <a href="https://www.nps.gov/places/colorado-street-bridge.htm" target="_blank" rel="noopener noreferrer">National Park Service history ↗</a></p></section>`+decisionProcessView()+milestoneExplorer()+'<h2 id="chronology" class="scroll-focus" tabindex="-1">The full chronology</h2><p class="timeline-key">Open the source section under an entry to see its supporting records.</p>'+steps(timeline,true)+forecastComparison();}
-function steps(items, year=false){return `<div class="timeline ${year?'year-timeline':''}">${items.map(s=>`<article class="timeline-item"${year?` id="timeline/${esc(s.id)}" tabindex="-1"`:''} data-timeline-id="${esc(s.id??'')}"><div class="timeline-date">${esc(s.date)}</div><div class="timeline-entry"><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p><details><summary>Read the supporting record</summary>${s.note?s.note.split('\n\n').map(p=>`<p>${esc(p)}</p>`).join(''):''}${citations(s.page,s.refs,s.links)}</details></div></article>`).join('')}</div>`;}
+const bridgeHistory = Object.freeze({"title": "Before the barrier project", "paragraphs": ["The Colorado Street Bridge opened on December 13, 1913. Travelers could cross above the Arroyo Seco without making the steep descent to the older Scoville Bridge. The curve helped the builders find firmer ground for the foundations. The bridge later carried Route 66 and reopened after restoration in 1993.", "Preserving the bridge’s historic character is one of the City’s goals for the barrier."]});
+// Each passage has one home. Preserve old anchors even when two passages now share a paragraph.
+function passageAnchors(entry){
+  return entry.ids.slice(1).map(id=>`<span class="guide-alias scroll-focus" id="${esc(id)}"></span>`).join('');
+}
+function guideCites(entry){
+  const shown=new Set();
+  if (!entry.cites.length)return '';
+  return ' <span class="guide-cites">'+entry.cites.map(({id,number})=>{
+    if(shown.has(number))return '';
+    shown.add(number);
+    return `<a class="csb-cite" id="${id}" href="${esc(siteBase)}sources/#csb-source-${number}" aria-label="Source ${number}">${number}</a>`;
+  }).join(' ')+'</span>';
+}
+// Use the full Figure 6 file for each detail. CSS selects the three panels
+// without changing the source asset, the complete figure or the credit.
+function mockupDetails(image) {
+  const options = [
+    ['A', 'Curved-straight mesh', 'Mesh curves over the bridge railing. The A sign is on the right.'],
+    ['B', 'Curved-curved mesh', 'The central mesh panel curves on both sides. The B sign is on the left.'],
+    ['C', 'Straight pickets', 'Vertical metal bars rise above the balustrade. The C sign is in the center.']
+  ];
+  return `<div class="mockup-views" role="group" aria-label="Larger views of Figure 6">
+    ${options.map(([letter,label,alt])=>`<details><summary>Enlarge ${letter} · ${label}</summary><img class="mockup-${letter}" src="${image}" loading="lazy" alt="${alt}"></details>`).join('')}
+  </div>`;
+}
+function guideEntry(entry) {
+  const attrs=`id="${entry.ids[0]}" class="guide-passage scroll-focus"`;
+  const anchors=passageAnchors(entry);
+  if(!entry.text)return `<span ${attrs}>${anchors}</span>`;
+  const text=esc(entry.text)+guideCites(entry);
+  if(!entry.images)return `<p ${attrs}>${anchors}${text}</p>`;
+  const figure=[1,2,2,3,4,5,6,7,8,8][entry.images[0]-1];
+  const illustrations=entry.images.map(n=>{
+    const {file,alt,width,height}=GuideData.images[n-1];
+    const image=esc(siteBase+'assets/paper/'+file);
+    return `<a href="${image}" target="_blank" rel="noopener noreferrer"><img src="${image}" width="${width}" height="${height}" loading="eager" decoding="async" alt="${esc(alt)}"><span>Open full image ↗</span></a>`;
+  }).join('');
+  const details=figure===6?mockupDetails(esc(siteBase+'assets/paper/image-07.webp')):'';
+  return `<figure ${attrs}>${anchors}${illustrations}<figcaption>${text} <a href="${esc(siteBase)}sources/#figure-${figure}">Figure ${figure} credit</a></figcaption></figure>${details}`;
+}
+function extras(slot) {
+  const groups=GuideData.groups.filter(g=>g.slot===slot);
+  if (!groups.length)return '';
+  return '<!--guide-extra-->'+groups.map(group=>{
+    const {anchor:key,title,entries}=group;
+    const body=entries.map(guideEntry).join('');
+    if(slot==='dedication'||key==='questions-across-meetings'){
+      return `<section id="${key}" class="guide-section scroll-focus"><h2>${esc(title)}</h2>${body}</section>`;
+    }
+    return `<details id="${key}" class="guide-detail scroll-focus"><summary>${esc(title)}</summary>${body}</details>`;
+  }).join('')+'<!--/guide-extra-->';
+}
+function sourceView(){
+  const {groups,sources,intro,credits}=GuideData;
+  const local=html=>html.replaceAll('href="#csb-source-',`href="${esc(siteBase)}sources/#csb-source-`)
+    .replaceAll('href="https://coloradostreetbridgeproject.com/preserved-records/',`href="${esc(siteBase)}preserved-records/`);
+  const citeMap=new Map();
+  for(const group of groups)for(const entry of group.entries){
+    const seen=new Set();
+    for(const cite of entry.cites){
+      if(seen.has(cite.number))continue;
+      seen.add(cite.number);
+      if(!citeMap.has(cite.number))citeMap.set(cite.number,[]);
+      citeMap.get(cite.number).push({id:cite.id,path:group.path,title:group.title,text:entry.text});
+    }
+  }
+  let from;
+  try {from=sessionStorage.getItem('guide-citation');}catch{}
+  const notes=sources.map(({number,title,html})=>{
+    const refs=citeMap.get(number)||[];
+    const previous=refs.find(ref=>ref.id===from);
+    const back=previous?`<p class="source-back"><a href="${esc(siteBase+previous.path)}#${previous.id}">← Return to passage</a></p>`:'';
+    const links=refs.map(ref=>`<li><a href="${esc(siteBase+ref.path)}#${ref.id}">${esc(ref.title)} · ${esc(ref.text.length>94?ref.text.slice(0,94).replace(/\s+\S*$/,'')+'…':ref.text)}</a></li>`).join('');
+    const passages=refs.length?`<details class="source-passages"><summary>Where this record is used (${refs.length})</summary><ul>${links}</ul></details>`:'';
+    return `<section id="csb-source-${number}" class="csb-source scroll-focus" tabindex="-1"><h2>${esc(title)}</h2>${back}${local(html)}${passages}</section>`;
+  }).join('');
+  const jump=sources.map(({number,title})=>`<li><a href="${esc(siteBase)}sources/#csb-source-${number}">${esc(title)}</a></li>`).join('');
+  let n=0;
+  const illustrated=groups.flatMap(g=>g.entries.filter(e=>e.images).map(e=>({n:e.images[0],href:siteBase+g.path+'#'+e.ids[0]}))).sort((a,b)=>a.n-b.n);
+  const figures=local(credits).replace(/<h3>Figure (\d+)<\/h3>/g,(_,number)=>{
+    const item=illustrated[n++];
+    return `<h3 id="figure-${number}" class="scroll-focus" tabindex="-1"><a href="${esc(item.href)}">Figure ${number}</a></h3>`;
+  });
+  return head('','Sources','Find a report, meeting recording or study and see how it supports the guide.')+
+    `<div class="source-notes"><details class="guide-detail"><summary>Browse the ${sources.length} numbered sources</summary><ul>${jump}</ul></details>
+    <details class="guide-detail"><summary>How I checked these records and what I couldn’t verify</summary><p>I reviewed the project records through ${formatDate(reviewDates.baseline)}. I’ve dated later additions and checks separately.</p>${local(intro)}</details>
+    <p class="quick-links"><a href="${esc(siteBase)}sources/#illustrations">Illustration sources</a></p>${notes}<section id="illustrations" class="scroll-focus" tabindex="-1">${figures}</section></div>`;
+}
 
-function overview(){return head('01','Why is the fence still there?','')+`
-  <article class="feature-card lead overview-summary"><p class="eyebrow">THE SHORT VERSION</p><p class="large">In 2018, Pasadena decided to pursue a permanent suicide prevention barrier on the Colorado Street Bridge. More than eight years later, the temporary fence remains.</p>
-  <p>The project has gone through successive design rounds without reaching agreement on a permanent concept. During the pandemic, it took longer to get materials and build mockups. One search for a design consultant drew no proposals. Funding plans also changed. <a href="${esc(routeHref('timeline'))}" data-go="timeline">Follow the chronology</a> and <a href="${esc(siteBase+'paper/delays/')}">read about the documented delays</a>.</p>
-  <p><strong>Where it stands</strong> The temporary fence is still in place. Pasadena’s ${link('adopted capital plan',urls.cip2027)} carries forward the existing $2.874 million budget for the design phase and says design and environmental work will continue in fiscal year 2027. As of ${formatDate(reviewDates.statusCheck)}, I found no final design approval, confirmed funding to build the barrier, or construction date. <a href="${esc(routeHref('evidence/funding'))}" data-route="evidence/funding">See the funding record</a>.</p>
-  <p><strong>Who decides next</strong> Public Works and the project team develop options. The commissions and Public Safety Committee review them. The City Council then decides whether to approve the concepts. No confirmed date for the next Bridge decision has been found. <a href="${esc(routeHref('timeline/who-decides'))}" data-route="timeline/who-decides">See each body’s role</a>.</p>
-  <p class="overview-schedule"><strong>What the new target means</strong> For the design-phase project, the ${link('report posted for the November 10 Finance Committee meeting',urls.q127)} lists the phase as “Planning” and gives December 31, 2027, as the target completion date. The ${link('earlier year-end report',urls.q426)} listed June 30, 2028 for the same project. Staff still needs committee direction on a preferred concept, and the design and construction schedule remains open.</p></article>
-  <nav class="next-cards" aria-label="Explore the project"><a class="next-card" href="${esc(routeHref('timeline'))}" data-go="timeline"><strong>How did the schedule change?</strong><span>In May 2019, construction was expected in August 2020 if the City approved the funding. See what happened next.</span><span class="action">The timeline →</span></a><a class="next-card" href="${esc(routeHref('alternatives'))}" data-go="alternatives"><strong>What alternatives were studied?</strong><span>See the upright barrier designs and the reviews of netting, trees, patrols, and cameras.</span><span class="action">The alternatives →</span></a><a class="next-card" href="${esc(routeHref('evidence/research'))}" data-route="evidence/research"><strong>Why would a barrier help?</strong><span>Read what prevention research tells us and what it does not answer.</span><span class="action">The evidence →</span></a></nav>
-  <section class="paper-feature"><p class="eyebrow">THE FULL HISTORY</p><h3><a href="${esc(siteBase)}paper/">The fence everyone can see</a></h3><p>How Pasadena arrived at the temporary fence, what happened to the permanent project, and what the record shows about the years in between.</p><a href="${esc(siteBase)}paper/">Read from the beginning →</a></section>
+function timelineView(){return head('02','Agreeing to a barrier was only the first step','Follow the City’s decisions about the temporary fence, a permanent design and how to pay for it.')+`<p class="quick-links timeline-shortcuts"><a href="${esc(routeHref('timeline'))}#chronology">Full chronology</a><a href="${esc(routeHref('timeline'))}#forecast-heading">Schedule changes</a></p>`+milestoneExplorer()+decisionProcessView()+`<section class="bridge-history-note" aria-labelledby="bridge-history-heading"><h2 id="bridge-history-heading" class="scroll-focus" tabindex="-1">${esc(bridgeHistory.title)}</h2>${bridgeHistory.paragraphs.map(text=>`<p>${esc(text)}</p>`).join('')}${extras('history')}<nav aria-label="Bridge history"><a href="https://www.pbssocal.org/shows/lost-la/colorado-street-bridge-the-birth-of-a-pasadena-landmark" target="_blank" rel="noopener noreferrer">Explore the archival photographs at PBS SoCal ↗</a><a href="https://www.nps.gov/places/colorado-street-bridge.htm" target="_blank" rel="noopener noreferrer">National Park Service history ↗</a></nav></section>`+'<h2 id="chronology" class="scroll-focus" tabindex="-1">The full chronology</h2><p class="timeline-key">Open “Read the supporting record” under any entry to see the sources.</p>'+steps(timeline,true)+forecastComparison()+`<section id="project-delays" class="scroll-focus" tabindex="-1"><h2>What delayed the project?</h2>${extras('delays')}</section>`;}
+function steps(items, year=false){return `<div class="timeline ${year?'year-timeline':''}">${items.map(s=>`<article class="timeline-item"${year?` id="timeline/${esc(s.id)}" tabindex="-1"`:''} data-timeline-id="${esc(s.id??'')}"><div class="timeline-date">${esc(s.date)}</div><div class="timeline-entry"><h3>${esc(s.title)}</h3>${s.milestone?.includeInChronology?`<p>${esc(s.milestone.bridge)}</p>`:''}<p>${esc(s.text)}</p><details><summary>Read the supporting record</summary>${s.note?s.note.split('\n\n').map(p=>`<p>${esc(p)}</p>`).join(''):''}${citations(s.page,s.refs,s.links)}</details>${year?extras('timeline-'+s.id):''}</div></article>`).join('')}</div>`;}
+
+function overview(){return `
+  <article class="feature-card lead overview-summary">
+    <header class="intro">
+      <div class="intro-copy">
+        <p class="eyebrow">Independent guide to Pasadena’s barrier project</p>
+        <h1>Why is the fence still there?</h1>
+        <p class="large">In April 2018, the Pasadena City Council voted unanimously to pursue a permanent suicide prevention barrier on the Colorado Street Bridge. That September, crews extended the temporary fence along the entire bridge. Eight years later, Pasadena was still deciding what to build.</p>
+        <nav class="shortcut" aria-label="Project topics">
+          <a href="${esc(routeHref('timeline'))}" data-go="timeline">Timeline</a>
+          <a href="${esc(routeHref('alternatives/gallery'))}" data-route="alternatives/gallery">Designs</a>
+          <a href="${esc(routeHref('evidence/funding'))}" data-route="evidence/funding">Funding</a>
+        </nav>
+      </div>
+      <div class="bridge-figure-group">
+        <figure class="bridge-image"><a href="${esc(siteBase)}bridge.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Open the larger bridge photograph"><img src="${esc(siteBase)}bridge-preview.webp" alt="The Colorado Street Bridge after its 1993 restoration, with concrete arches following the curve across the Arroyo Seco." width="620" height="250"></a><figcaption>After the 1993 restoration. BCA Associates.</figcaption></figure>
+        <div class="figure-links"><a href="${esc(siteBase)}bridge.jpeg" target="_blank" rel="noopener noreferrer">Enlarge photograph</a><a href="https://www.cityofpasadena.net/commissions/wp-content/uploads/sites/31/HRTR-Colorado-Street-Bridge_11072019.pdf#page=20" target="_blank" rel="noopener noreferrer">Image source</a></div>
+      </div>
+    </header>
+    <h2>Why has it taken so long?</h2>
+    <p>The pandemic delayed work on three full-size models. Crews installed them on the bridge in March 2021. That August, the Public Safety Committee reviewed the designs and asked for more work.</p>
+    <p>When Pasadena first sought a new design consultant, no one submitted a proposal. A new team later developed three more designs. By July 2024, two were still under consideration. The committee sent neither to the Council for approval.</p>
+    <div class="overview-links"><a href="${esc(routeHref('timeline/1'))}" data-route="timeline/1">The 2018 vote and records</a><a href="${esc(siteBase)}timeline/#project-delays">Documented delays</a></div>
+    <h2>What still needs to happen?</h2>
+    <p>The Public Safety Committee can recommend a design to the City Council. The Council decides whether to approve it. <a href="${esc(routeHref('timeline/who-decides'))}" data-route="timeline/who-decides">See each body’s role</a>.</p>
+    <p>Pasadena’s ${link('adopted capital plan',urls.cip2027)} sets aside $2.874 million for the design phase. As of ${formatDate(reviewDates.statusCheck)}, I found no record that the City had approved a final design, secured funding for construction or set a date to start building. <a href="${esc(routeHref('evidence/funding'))}" data-route="evidence/funding">See the funding record</a>.</p>
+    <h2 class="overview-schedule">What does December 2027 mean?</h2>
+    <p>The City moved its target for finishing the design phase from ${link('June 30, 2028',urls.q426)} to ${link('December 31, 2027',urls.q127)}. In the report posted for the November 10, 2026 Finance Committee meeting, staff still needed guidance on which design to pursue. The report gave no construction date.</p>
+  </article>
+  <nav class="next-cards" aria-label="Explore the project">
+    <a class="next-card" href="${esc(routeHref('timeline/forecast-heading'))}" data-route="timeline/forecast-heading"><strong>How did the schedule change?</strong><span>In May 2019, Public Works said construction could begin in August 2020 if the City approved additional funding.</span></a>
+    <a class="next-card" href="${esc(routeHref('alternatives'))}" data-go="alternatives"><strong>What else did Pasadena consider?</strong><span>The City also looked at nets, trees, patrols and cameras.</span></a>
+    <a class="next-card" href="${esc(routeHref('evidence/research'))}" data-route="evidence/research"><strong>How can a barrier help?</strong><span>Studies at other bridges help explain why time matters in a crisis.</span></a>
+  </nav>
+  <section class="author-view"><p class="eyebrow">Christopher Clark’s perspective</p><h2>The fence everyone can see</h2>${extras('conclusion')}</section>
+  <p class="dek">This independent guide to the Colorado Street Bridge Barrier Enhancements Project draws on City reports, meeting minutes and recordings dating back to 2017. <a href="${esc(routeHref('about'))}" data-route="about">About this guide</a></p>
   `;}
 
 const designStatuses = Object.freeze({
-  'temporary-fence':'Temporary protection shown in July 2024',
-  'metal-pickets':'Still under consideration in the July 2024 review',
-  'vertical-webmesh':'Still under consideration in the July 2024 review',
+  'temporary-fence':'Photograph in the City’s July 2024 presentation',
+  'metal-pickets':'Design under review in July 2024',
+  'vertical-webmesh':'Design under review in July 2024',
   'canted-webmesh':'Listed as eliminated in the July 2024 review'
 });
 const designIllustrations=[
-['temporary-fence','Temporary chain-link fence',6,1389,525,'Photograph looking along the bridge roadway, with chain-link fencing on both sides.','Photograph reproduced on slide 6. The presentation does not say when the photograph was taken.'],
-['metal-pickets','Metal picket concept',12,734,820,'City concept rendering with closely spaced vertical metal pickets beside the bridge lamps.','Design illustration, slide 12. Proposed design with closely spaced upright metal bars.'],
-['vertical-webmesh','Vertical webmesh concept',13,734,820,'City concept rendering with upright posts supporting fine mesh along the balustrade.','Design illustration, slide 13. Proposed design with mesh held by upright posts.'],
-['canted-webmesh','Canted webmesh concept',14,734,820,'City concept rendering with angled posts supporting mesh over the edge of the sidewalk.','Design illustration, slide 14. Shows mesh held by angled posts. Included for comparison. The summary of commission feedback on slide 16 says this option was eliminated.']
+['temporary-fence','Temporary chain-link fence',6,1389,525,'Photograph looking along the bridge roadway, with chain-link fencing on both sides.','The presentation does not say when the photograph was taken.'],
+['metal-pickets','Metal picket concept',12,734,820,'City concept rendering with closely spaced vertical metal pickets beside the bridge lamps.','The metal pickets are closely spaced upright bars.'],
+['vertical-webmesh','Vertical webmesh concept',13,734,820,'City concept rendering with upright posts supporting fine mesh along the balustrade.','Upright posts support the vertical mesh.'],
+['canted-webmesh','Canted webmesh concept',14,734,820,'City concept rendering with angled posts supporting mesh over the edge of the sidewalk.','Angled posts support the mesh. The summary of commission feedback on slide 16 says this option was eliminated.']
 ];
 function openIllustration(key,trigger){
   const illustration=designIllustrations.find(item=>item[0]===key);
-  if(!illustration)return false;
+  // On a phone the native image page supports zoom without a smaller dialog.
+  if(!illustration || (typeof matchMedia==='function' && matchMedia('(max-width: 44rem)').matches))return false;
   const dialog=document.createElement('dialog');
   if(typeof dialog.showModal!=='function')return false;
   const [file,title,page,width,height,alt,caption]=illustration;
@@ -257,54 +376,122 @@ function openIllustration(key,trigger){
   dialog.showModal();
   return true;
 }
-const designGalleryTitle='The temporary fence and proposed permanent barriers';
-const designGalleryIntro='These images come from the City’s July 17, 2024 presentation. The labels identify the temporary fence and show which permanent designs the City was still considering in July 2024.';
-function designGallery(){return `<section class="design-gallery" aria-labelledby="design-gallery-title"><h2 id="design-gallery-title" class="scroll-focus" tabindex="-1">${designGalleryTitle}</h2><p class="topic-orientation">${designGalleryIntro}</p><div class="design-grid">
-${designIllustrations.map(([file,title,page,width,height,alt,caption])=>`<figure><a href="${siteBase}assets/illustrations/${file}.jpeg" data-enlarge-image="${file}" aria-label="Enlarge image: ${esc(title)}"><img src="${siteBase}assets/illustrations/${file}.jpeg" width="${width}" height="${height}" loading="lazy" decoding="async" alt="${esc(alt)}"></a><figcaption><strong>${esc(title)}</strong><span class="design-status">${esc(designStatuses[file])}</span>${esc(caption)} <a class="image-enlarge-link" href="${siteBase}assets/illustrations/${file}.jpeg" data-enlarge-image="${file}" aria-label="Enlarge image: ${esc(title)}">Enlarge image</a><a class="source-link" href="${esc(urls.p2024+'#page='+page)}" target="_blank" rel="noopener noreferrer">View source presentation · City of Pasadena · July 17, 2024 · Slide ${page}</a></figcaption></figure>`).join('')}
-</div><p class="locator-note">Earlier curved-mesh mockups and the February 2020 enclosure request belong to different stages of the project. <a href="${esc(routeHref('timeline/2020-02-03'))}" data-route="timeline/2020-02-03">Read the February 2020 record.</a> Images are included to explain the designs and are credited to the City.</p></section>`;}
+const designGalleryTitle='Which designs were still under review in July 2024?';
+const designGalleryIntro='By July 2024, the City was considering two designs. One used mesh held by upright posts. The other used closely spaced metal bars. The City had set aside a third design that used angled posts. The City’s July 17, 2024 presentation included an undated photo of the temporary fence and illustrations of all three designs.';
+function designGallery(){
+  const figures=designIllustrations.map(([file,title,page,width,height,alt,caption])=>{
+    const image=esc(siteBase+'assets/illustrations/'+file+'.jpeg');
+    return `<figure aria-labelledby="design-${file}">
+      <p class="design-status">${esc(designStatuses[file])}</p>
+      <h3 id="design-${file}">${esc(title)}</h3>
+      <a href="${image}" data-enlarge-image="${file}" aria-label="View larger image of ${esc(title)}. ${esc(alt)}"><img src="${image}" width="${width}" height="${height}" loading="lazy" decoding="async" alt="${esc(alt)}"></a>
+      <figcaption>${esc(caption)}
+        <div class="design-links">
+          <a class="image-enlarge-link" href="${image}" aria-label="Full-size image of ${esc(title)}">Full-size image</a>
+          <a class="source-link" href="${esc(urls.p2024+'#page='+page)}" target="_blank" rel="noopener noreferrer" aria-label="City presentation, slide ${page}, Pasadena, July 17, 2024">City presentation, slide ${page}</a>
+        </div>
+      </figcaption>
+    </figure>`;
+  }).join('');
+  return `<section class="design-gallery" aria-labelledby="design-gallery-title"><h2 id="design-gallery-title" class="scroll-focus" tabindex="-1">${designGalleryTitle}</h2><p class="topic-orientation">${designGalleryIntro}</p><div class="design-grid">${figures}</div>
+    <p class="locator-note">Images courtesy of the City of Pasadena. The earlier curved-mesh models and the February 2020 request for an enclosure came at different stages of the project. <a href="${esc(routeHref('timeline/2020-02-03'))}" data-route="timeline/2020-02-03">Read the February 2020 record.</a></p></section>`;
+}
 
-const topicIntroductions = Object.freeze({
-  netting:'Follow Pasadena’s review of horizontal netting, including engineering, rescue, and preservation concerns.',
-  landscaping:'See why people proposed planting below the bridge and what the task force could establish about its effects.',
-  staffing:'See what patrols might cost and why City staff considered them alongside a barrier.',
-  technology:'Follow proposals for cameras, sensors, and remote communication as additions to physical protection.'
-});
 function topicExchangeLink(key){
   const route='speakers/all?topic='+key;
-  return `<nav class="related-reading" aria-label="Continue reading"><a href="${esc(routeHref(route))}" data-route="${esc(route)}">Selected exchanges: ${esc(speakerTopicLabel(key))} →</a></nav>`;
+  // With scripts off, a topic link still leads to the first matching exchange.
+  const first=speakerEntries('all',key)[0];
+  const href=routeHref('speakers')+'?topic='+encodeURIComponent(key)+(first?'#'+first.remark.id:'');
+  return `<nav class="related-reading" aria-label="Continue reading"><a href="${esc(href)}" data-route="${esc(route)}">Selected exchanges: ${esc(speakerTopicLabel(key))} →</a></nav>`;
 }
 function alternatives(key){
-  const selected=Object.hasOwn(topics,key),t=topics[selected?key:'netting'];
-  const navigation=`<nav class="topic-menu" aria-label="Approaches considered">${Object.entries(topics).map(([id,x])=>`<a href="${esc(routeHref('alternatives/'+id))}" data-topic="${id}" aria-current="${key===id?'page':'false'}">${esc(x.name)}<small>${esc(x.sub)}</small></a>`).join('')}</nav>`;
-  if(!selected)return head('03','What alternatives were studied?','Compare the upright barrier designs, then explore what the City learned about netting, planting, patrols, and cameras.')+`<p class="quick-links"><a href="${esc(routeHref('alternatives'))}#other-approaches">Skip to netting, landscaping, patrols, and technology</a></p>`+designGallery()+`<h2 id="other-approaches" class="scroll-focus" tabindex="-1">Other approaches studied</h2><p class="topic-orientation">The City reviewed these options while it worked on the permanent barrier the Council had requested.</p><div class="approach-grid">${Object.entries(topics).map(([id,x])=>`<article class="approach-card"><h3><a href="${esc(routeHref('alternatives/'+id))}" data-topic="${id}">${esc(x.name)}</a></h3><p>${esc(x.answer)}</p><a class="approach-link" href="${esc(routeHref('alternatives/'+id))}" data-topic="${id}">Read the ${esc(x.name.toLowerCase())} record →</a></article>`).join('')}</div>`;
-  return head('03',esc(t.name),esc(topicIntroductions[key]))+`<p class="quick-links"><a href="${esc(routeHref('alternatives'))}" data-route="alternatives">← All barrier designs and alternatives</a></p><article class="topic-answer"><h3 id="topic-title" class="scroll-focus" tabindex="-1">${esc(t.title.replace(/\.$/,''))}</h3><p>${esc(t.answer)}</p></article><div class="topic-layout">${navigation}<div class="topic-main">${steps(t.steps)}<div class="note"><h2 class="note-heading">Findings and limits</h2><p>${esc(t.limit)}</p>${citations(t.limitPage,t.limitRefs)}</div>${topicExchangeLink(key)}</div></div>`;
+  if(!Object.hasOwn(topics,key)){
+    const cards=Object.entries(topics).map(([id,t])=>`<article class="approach-card"><h3><a class="approach-link" href="${esc(routeHref('alternatives/'+id))}" data-topic="${id}">${esc(t.name)}</a></h3><p>${esc(t.sub)}</p></article>`).join('');
+    return head('03','What alternatives were studied?','Compare the upright barrier designs and explore other ways the City considered protecting people on the bridge.')+
+      `<p class="quick-links"><a href="${esc(routeHref('alternatives'))}#other-approaches">Skip to netting, landscaping, patrols, and technology</a></p>`+designGallery()+extras("designs")+
+      `<h2 id="other-approaches" class="scroll-focus" tabindex="-1">Other approaches studied</h2><div class="approach-grid">${cards}</div>`;
+  }
+  const t=topics[key];
+  const navigation=`<nav class="topic-menu" aria-label="Approaches considered">${Object.entries(topics).map(([id,x])=>`<a href="${esc(routeHref('alternatives/'+id))}" data-topic="${id}" aria-current="${key===id?'page':'false'}">${esc(x.name)}</a>`).join('')}</nav>`;
+  return head('03',esc(t.name),esc(t.answer))+
+    `<p class="quick-links"><a href="${esc(routeHref('alternatives'))}" data-route="alternatives">← All barrier designs and alternatives</a></p>
+    <div class="topic-layout"><div class="topic-main"><h2 id="topic-title" class="scroll-focus" tabindex="-1">${esc(t.title)}</h2>${steps(t.steps)}
+      <div class="note"><h2 class="note-heading">Findings and limits</h2><p>${esc(t.limit)}</p>${citations(t.limitPage,t.limitRefs)}</div>${topicExchangeLink(key)}${extras(key)}
+    </div>${navigation}</div>`;
 }
 
-function localCounts(){return `<section class="evidence-section" id="local-counts" tabindex="-1"><h2>What the local death counts show</h2><article data-evidence-id="9" class="feature-card wide"><h3>Available counts, with gaps and partial years</h3><p>The police table and later oral updates cover different periods. Together they do not give a complete total for deaths at the bridge since the full-length temporary fence went up in September 2018.</p>
+function localCounts(){return `<section class="evidence-section" id="local-counts" tabindex="-1"><h2 id="counts-title">What do the Pasadena records show?</h2>
+<article data-evidence-id="9" data-search-title="Local death counts and gaps in the record" aria-labelledby="counts-title" class="feature-card wide">
+<p>The records do not give a complete total for deaths at the bridge since the temporary fence went up. The police table lists fewer deaths in 2019 and 2020 than in 2017. The 2018 count includes the months before and after crews extended the temporary fence along the entire bridge that September.</p>
+<p>The police table ends on June 13, 2021. Police Lieutenant Brad May later gave counts for 2022 and part of 2023. I found no counts for 2024 through 2026 in the records I reviewed.</p>
+<p>These figures alone can’t tell us how the fence affected deaths at the bridge. We can’t count missing years as zero.</p>
 <table class="local-counts-table"><caption>Police Department table presented August 18, 2021</caption><thead><tr><th scope="col">Year or period</th><th scope="col">Deaths</th></tr></thead><tbody><tr><th scope="row">2015</th><td>4</td></tr><tr><th scope="row">2016</th><td>2</td></tr><tr><th scope="row">2017</th><td>10</td></tr><tr><th scope="row">2018</th><td>4</td></tr><tr><th scope="row">2019</th><td>1</td></tr><tr><th scope="row">2020</th><td>0</td></tr><tr><th scope="row">2021 through June 13 only</th><td>1</td></tr></tbody></table>
-<p class="quiet">The table covers January 1, 2015 through June 13, 2021. Pasadena Now quoted then-City Manager Steve Mermell in September 2018 as saying that nine people had died at the bridge in 2017. The 2018 figure covers time both before and after full-length fencing. The final row is not a full-year 2021 count.</p><p>${link('2021 staff report · Police tables · p. 2',urls.r2021+'#page=2')} ${link('Transcribed death and incident tables',urls.transcriptions+'#police-2021')}</p>
-<table class="local-counts-table"><caption>Separate oral update at Public Safety on November 15, 2023</caption><thead><tr><th scope="col">Year or period reported</th><th scope="col">Deaths reported</th></tr></thead><tbody><tr><th scope="row">2022</th><td>4</td></tr><tr><th scope="row">2023 as of the November 15 meeting</th><td>2</td></tr></tbody></table>
-<p>Police Lieutenant Brad May reported these figures and distinguished deaths from attempts. Public Works Director Tony Olmos later repeated them and specified that they concerned the bridge.</p><p>${link('May’s oral update · go to 00:25:22',urls.v2023)} ${link('Olmos’s clarification · go to 00:56:12',urls.v2023)}</p>
-<p class="quiet">The oral figures and approximate times were previously checked against the official recording. Together, the police table and the later oral updates leave gaps in the year-by-year record. The reviewed records include only partial counts for 2021 and 2023 and do not supply counts for 2024–2026. These partial counts cannot give a complete “since the fence” total. Do not count missing years as zero. These figures alone cannot tell us how the fence affected deaths at the bridge. Keep death counts separate from the report’s other incident figures. Adding the separate incident categories to the death counts would give a misleading total.</p></article></section>`;}
+<p class="quiet">The table covers January 1, 2015 through June 13, 2021. Its last row is not a full-year 2021 count.</p>
+<p>The police table lists ten deaths in 2017. Pasadena Now quoted then-City Manager Steve Mermell in September 2018 as saying that nine people had died at the bridge in 2017. I used the police table. <a href="${esc(siteBase)}sources/#csb-source-3">See both accounts in Source 3</a>.</p>
+<p>${link('2021 staff report · Police tables · p. 2',urls.r2021+'#page=2')} ${link('Transcribed death and incident tables',urls.transcriptions+'#police-2021')}</p>
+<table class="local-counts-table"><caption>Counts reported to the Public Safety Committee on November 15, 2023</caption><thead><tr><th scope="col">Year or period reported</th><th scope="col">Deaths reported</th></tr></thead><tbody><tr><th scope="row">2022</th><td>4</td></tr><tr><th scope="row">2023 as of the November 15 meeting</th><td>2</td></tr></tbody></table>
+<p>May distinguished deaths from attempts. Public Works Director Tony Olmos repeated the figures later in the meeting and confirmed they referred to the bridge.</p><p>${link('May’s oral update · go to 00:25:22',urls.v2023)} ${link('Olmos’s clarification · go to 00:56:12',urls.v2023)}</p>
+<p class="quiet">The figures and approximate times were checked against the official recording. Adding the report’s separate incident categories to the death counts would give a misleading total.</p></article></section>`;}
 
 function evidence(){return head('04','What does the evidence tell us?','Read the prevention studies, local surveys, and financial records, with the limits of each.')+`
-  <nav class="section-jumps" aria-label="On this page"><a href="${esc(routeHref('evidence/local-counts'))}" data-route="evidence/local-counts">Local death counts</a><a href="${esc(routeHref('evidence/research'))}" data-route="evidence/research">Research findings</a><a href="${esc(routeHref('evidence/design-criteria'))}" data-route="evidence/design-criteria">Design questions</a><a href="${esc(routeHref('evidence/surveys'))}" data-route="evidence/surveys">Local surveys</a><a href="${esc(routeHref('evidence/funding'))}" data-route="evidence/funding">Funding and schedule</a><a href="${esc(routeHref('evidence/unresolved'))}" data-route="evidence/unresolved">Unresolved questions</a><a href="${esc(routeHref('evidence/sources'))}" data-route="evidence/sources">Using the sources</a></nav><p class="crisis-resource quiet">For support, contact the 988 Suicide &amp; Crisis Lifeline: <a href="tel:988">call 988</a> or <a href="sms:988">text 988</a>.</p>${localCounts()}
-  <div class="evidence-copy"><section class="evidence-section" id="research" tabindex="-1"><h2>What prevention research supports</h2><article data-evidence-id="1" class="feature-card lead"><span class="pill">Why a barrier can help</span><h3>A barrier can create time</h3><p>A barrier can give someone in crisis time to get through it or give another person time to help. At the Clifton Suspension Bridge, deaths fell after the barriers went up. The number of incidents did not fall, but staff said they had more time to reach people.</p><p class="quiet">Clifton also used cameras and patrols. The study cannot tell us how much difference extra time made on its own. Other studies give no single duration for a crisis that applies to everyone.</p>${citations(18,'19, 29',[['Bennewith, Nowers & Gunnell · 2011 · European Journal of Public Health',urls.clifton],['2024 presentation · p. 43',urls.p2024+'#page=43']])}</article>
-<article data-evidence-id="2" class="feature-card"><span class="pill">Would deaths move elsewhere?</span><h3>Deaths do not necessarily move to another site</h3><p>Researchers have looked at what happens at other sites after a barrier goes up. At Toronto’s <a href="${esc(siteBase)}paper/sources/#csb-source-30">Bloor Viaduct</a>, the findings changed when researchers tracked deaths over a longer period. After the barrier went up, suicide deaths at bridges fell across Toronto. The researchers found no clear rebound over the next 17 years.</p><p class="quiet">A separate 2025 review combined results from several studies. It found no clear increase at other sites and fewer deaths using the same method overall. When the researchers counted deaths by all methods together, they found no clear decrease. They also had limited data for some of the sites they compared.</p>${citations(32,'30',[['Bloor Viaduct follow-up · 2025','https://pmc.ncbi.nlm.nih.gov/articles/PMC11562882/'],['2025 review',urls.too]])}</article></section>
-<section class="evidence-section" id="design-criteria" tabindex="-1"><h2>What the research does not decide about Pasadena’s design</h2><article data-evidence-id="3" class="feature-card"><span class="pill">Local design choice</span><h3>Research does not identify one best design for every bridge</h3><p>The Swiss study cited in the early City presentations grouped complete vertical barriers and nets together. It did not establish that one type was more effective than the other.</p><p class="quiet">Pasadena also weighed how a design would look, how it could be built, and how it would affect emergency responders. In 2024, engineers still had open questions about using netting at this bridge.</p>${citations(26,'5, 16–17',[['Swiss study',urls.hemmer],['Preliminary assessment · p. 37',urls.p2024+'#page=37']])}</article>
-<article data-evidence-id="0" class="feature-card wide"><span class="pill">Design dimensions</span><h3>Height depends on the measurement point</h3><p>The April 2018 task-force recommendation specified a minimum of 7 feet 6 inches above the highest foothold. The City FAQ, checked ${formatDate(reviewDates.heightFAQ)}, describes 8–11 feet above the nearest toehold and says its presented options use 10 feet. The wording and dates differ, but these statements alone do not show that the City officially replaced the earlier height requirement. Both measure height from a place someone could put a foot, not from the sidewalk.</p><p>${link('Public Safety · April 18, 2018 · Presentation · PDF p. 34',urls.p2018+'#page=34')} ${link('City height FAQ',urls.project)}</p></article></section>
-<section class="evidence-section" id="surveys" tabindex="-1"><h2>What the local surveys show</h2><article data-evidence-id="8" class="feature-card wide"><span class="pill">2021 survey</span><h3>Curved-curved mesh (Option B) led among respondents who ranked the mockups</h3><p>The City received 2,268 survey responses. Of those, 1,038 included a ranking of the three designs.</p><table class="survey-table"><caption>Design rankings from 1,038 respondents</caption><thead><tr><th scope="col">Design</th><th scope="col">Votes</th><th scope="col">Share</th></tr></thead><tbody><tr><th scope="row">Curved-curved mesh (Option B)</th><td>462</td><td>44.5%</td></tr><tr><th scope="row">Pickets (Option C)</th><td>360</td><td>34.7%</td></tr><tr><th scope="row">Curved-straight mesh (Option A)</th><td>216</td><td>20.8%</td></tr></tbody></table><p>Staff also grouped 622 written comments by topic. They reported that 44% of those comments favored no barriers and a return to the bridge’s original state.</p><p>Option B also matched the Historic Preservation Commission’s April 20, 2021 recommendation, with modifications. The minutes record eight votes in favor, none against, and one member absent. This was the commission’s advisory recommendation.</p><p class="quiet">People chose whether to take part. Their answers do not necessarily represent the views of Pasadena residents as a whole. Staff counted the rankings and the comments separately, using different totals. Neither result shows how opinion changed between this survey and the 2024 survey.</p>${citations(9,'9',[['Public Safety · August 18, 2021 · Survey · PDF p. 3',urls.r2021+'#page=3'],['Historic Preservation · April 20, 2021 · Minutes · PDF p. 2',urls.hpc2021],['Survey table',urls.transcriptions+'#survey-2021']])}</article>
-<article data-evidence-id="4" class="feature-card"><span class="pill">2024 survey</span><h3>Respondents expressed doubts and design preferences</h3><p>The survey drew 678 responses overall. The City asked two questions about a vertical barrier. Did the bridge need one? The City reported 57% no and 43% yes. Would one help prevent suicides? It reported 40% yes, 33% no, and 27% don’t know. The records do not show that all 678 people answered every question. Some respondents skipped the design ranking.</p><p>Metal pickets ranked first for material and design. The City reported 81% support for added lighting. Separately, the Historic Preservation Commission unanimously supported lighting under the bridge railing.</p><p>${link('Public Safety · July 17, 2024 · Survey summary · PDF p. 18',urls.p2024+'#page=18')} · ${link('Survey charts · PDF p. 19',urls.p2024+'#page=19')} · ${link('Commission feedback · PDF p. 16',urls.p2024+'#page=16')}</p><p class="quiet">People chose whether to take part. Their answers do not necessarily represent the views of Pasadena residents as a whole. The 2021 results grouped written comments by topic, while this survey asked direct questions. Comparing them does not establish a change in opinion.</p></article></section>
-<section class="evidence-section" id="funding" tabindex="-1"><h2>What the records say about funding and the schedule</h2><article data-evidence-id="6" class="feature-card wide"><h3>Existing funds are being used, and construction needs more funding</h3><div class="stat-pair"><div><b>$1.48 million</b> <span>Total spending recorded for project 73324 through ${formatDate(financePeriod)}, rounded from $1,475,508.</span></div><div><b>December 2027</b> <span>The first-quarter report lists the phase as “Planning” and gives this target for the design-phase project.</span></div></div><p>The project has recorded $1.48 million in spending, and two transfers in 2025 reduced its approved budget by $176,000. Staff said the remaining budget was enough to finish design. The reviewed records do not show secured funding to build the permanent barrier.</p><p class="quiet">The report covering activity through June 30, 2026, lists an approved project budget of $2,874,000. The August 2021 report lists temporary fencing and maintenance among earlier project expenses. The ${link("first-quarter report through September 30, 2026",urls.q127)} lists the same appropriation and spending totals. It gives December 31, 2027 as the target and leaves the design and construction schedule open.</p><details class="funding-detail"><summary>Budget details and supporting records</summary><p>The ${link("adopted FY 2027–2031 capital plan · project 73324 · PDF p. 10",urls.cip2027)} carries forward the $2,874,000 design-phase budget without a new appropriation for the project. It lists $2 million as ARPA, $774,000 from the General Fund, and $100,000 in Gas Tax funding. It says design and environmental work will continue in fiscal year 2027.</p><p>The report at the end of fiscal year 2026 listed a $2,874,000 approved budget for project 73324, titled “Colorado Street Bridge Barrier Enhancements – Design Phase.” The August 2021 report describes earlier project spending on temporary fencing and maintenance, mockups, environmental assessment, conceptual design, and outreach. The cited 2026 project row does not break down that later spending total by category.</p><p>In 2021, staff estimated $4–6 million to finish the design and build the barrier. Their April 2026 estimate of about $4 million covered construction alone. The two estimates cannot tell us whether costs fell.</p><p>The approved project budget reached $3,050,000. The budget listed $950,000 from the General Fund, $100,000 in Gas Tax funding, and $2 million under ARPA, the federal American Rescue Plan Act. In 2025, the Council transferred $130,000 on June 9 and $46,000 on July 21 to the San Rafael Bridge Seismic Retrofit project, reducing the total to $2,874,000. Staff said enough remained to finish design without affecting its progress. Construction still required additional funding.</p><p class="quiet">In May 2023, Council assigned the General Fund to cover unpaid ARPA commitments. The federal reports give no spending figure for this bridge. The City’s records do not establish how much is currently available after outstanding commitments. <a href="${esc(siteBase)}paper/sources/#csb-source-41">Funding records in Source 41</a>.</p><p><a class="source-link" href="https://www.cityofpasadena.net/public-works/wp-content/uploads/sites/29/04-Streets-and-Streetscapes-2.pdf#page=8" target="_blank" rel="noopener noreferrer">FY2023 adopted capital budget, project 73324, PDF p. 8</a> <a class="source-link" href="https://ww2.cityofpasadena.net/2025%20Agendas/Jun_09_25/AR%203.pdf#page=2" target="_blank" rel="noopener noreferrer">June 9, 2025 staff report, p. 2</a> <a class="source-link" href="https://ww2.cityofpasadena.net/2025%20Agendas/CC%20MINUTES/2025%2006%2009%20CC%20MIN.pdf#page=4" target="_blank" rel="noopener noreferrer">June 9 approved Council minutes, pp. 4 and 6</a> <a class="source-link" href="https://ww2.cityofpasadena.net/2025%20Agendas/Jul_21_25/AR%2014.pdf#page=2" target="_blank" rel="noopener noreferrer">July 21, 2025 staff report, pp. 2–4</a> <a class="source-link" href="https://ww2.cityofpasadena.net/2025%20Agendas/CC%20MINUTES/2025%2007%2021%20CC%20MIN.pdf#page=8" target="_blank" rel="noopener noreferrer">July 21 approved Council minutes, pp. 8–9 and 12</a></p><p class="quiet">${link("City project page",urls.project)} · Checked ${formatDate(reviewDates.projectPage)}.</p><p class="quiet">Financial activity through ${formatDate(financePeriod)}. Source row checked ${formatDate(reviewDates.financeRow)}.</p>${citations(20,'26, 31, 41',[['Finance & Audit · August 24, 2026 · PDF p. 184 excerpt',urls.financeExcerpt],['Public Safety · August 18, 2021 · Fiscal section · PDF p. 5',urls.r2021+'#page=5'],['Checked financial table',urls.transcriptions+'#finance-2026']])}</details></article></section>
-<section class="evidence-section" id="unresolved" tabindex="-1"><h2 id="unresolved-title">What remains unresolved</h2><article data-evidence-id="5" data-search-title="What remains unresolved" aria-labelledby="unresolved-title" class="feature-card wide"><ul class="limit-list"><li><strong>Complete year-by-year death counts for recent years</strong><span>Police tables cover an earlier period. Later oral updates are identified separately. The reviewed records include only partial counts for 2021 and 2023 and do not supply counts for 2024–2026.</span> ${link('2021 staff report · p. 2',urls.r2021+'#page=2')}</li><li><strong>What caused each delay, and how long it lasted</strong><span>The pandemic delayed the delivery of materials and work on the full-size mockups. Later, no one submitted a proposal when the City first sought a new consultant. The bridge records reviewed do not attribute a specific delay to the Eaton Fire. Repeated discussions alone do not tell us how many months of delay they caused.</span> ${link('August 2021 recording · 00:14:14',urls.v2021)}</li><li><strong>Construction funding</strong><span>The records reviewed identify no funding to build the barrier. In April 2026, staff discussed a $4.5 million “shortlist”. The records do not say which program it was or how it relates to the congressional request.</span> ${link('April 2026 Finance recording',urls.v2026)} · ${link('House committee report',urls.house)}</li></ul></article></section>
-<section class="evidence-section" id="sources" tabindex="-1"><h2 id="sources-title">How to use the sources</h2><article data-evidence-id="7" data-search-title="How to use the sources" aria-labelledby="sources-title" class="feature-card wide"><p>Follow the links to read City records and original studies or to hear a meeting. For a recording, the time shown is approximately where each discussion begins.</p><p class="quiet">Selected remarks distinguish quotations, caption excerpts, and transcript excerpts. Verification details appear with each selection. Search covers the material shown here, including remarks, but does not search inside linked reports or recordings.</p></article></section></div>`;}
+  <nav class="section-jumps evidence-jumps" aria-label="On this page"><a href="${esc(routeHref('evidence/local-counts'))}" data-route="evidence/local-counts">Local death counts</a><a href="${esc(routeHref('evidence/research'))}" data-route="evidence/research">Research findings</a><a href="${esc(routeHref('evidence/design-criteria'))}" data-route="evidence/design-criteria">Design questions</a><a href="${esc(routeHref('evidence/surveys'))}" data-route="evidence/surveys">Local surveys</a><a href="${esc(routeHref('evidence/funding'))}" data-route="evidence/funding">Funding and schedule</a><a href="${esc(routeHref('evidence/unresolved'))}" data-route="evidence/unresolved">Unresolved questions</a><a href="${esc(routeHref('evidence/sources'))}" data-route="evidence/sources">Using the sources</a></nav><p class="crisis-resource quiet">For support, contact the 988 Suicide &amp; Crisis Lifeline: <a href="tel:988">call 988</a> or <a href="sms:988">text 988</a>.</p>
+  <div class="evidence-copy">${localCounts()}
+<section class="evidence-section" id="research" tabindex="-1"><h2 id="research-title">How can a barrier help?</h2>
+<article data-evidence-id="1" data-search-title="How can a barrier help?" aria-labelledby="research-title" class="feature-card lead">
+<p>At England’s Clifton Suspension Bridge, staff said they had more time to reach people after the barriers went up. Fewer people died even though the number of incidents didn’t fall.</p>
+<p>The bridge also had cameras and patrols. The study couldn’t tell how much of a difference the extra time made on its own. Other studies give no single duration for a crisis that applies to everyone.</p>
+${citations(18,'19, 29',[['Bennewith, Nowers & Gunnell · 2011 · European Journal of Public Health',urls.clifton],['2024 presentation · p. 43',urls.p2024+'#page=43']])}</article>
+<article data-evidence-id="2" class="feature-card"><h3>Would deaths move elsewhere?</h3>
+<p>After Toronto put up a barrier at the <a href="${esc(siteBase)}sources/#csb-source-30">Bloor Viaduct</a>, deaths by suicide at bridges fell across the city. The length of the study mattered. When researchers followed the trend for 17 years, they found no clear rebound.</p>
+<p>A 2025 review of several studies found no clear increase at other sites. Overall, fewer people died by the same method. When the researchers counted deaths by all methods together, they found no clear decrease. They also had limited data for some sites.</p>
+${citations(32,'30',[['Bloor Viaduct follow-up · 2025','https://pmc.ncbi.nlm.nih.gov/articles/PMC11562882/'],['2025 review',urls.too]])}</article>${extras('research')}</section>
+<section class="evidence-section" id="design-criteria" tabindex="-1"><h2 id="design-criteria-title">Can research tell Pasadena which design to choose?</h2>
+<article data-evidence-id="3" data-search-title="Choosing a design for Pasadena" aria-labelledby="design-criteria-title" class="feature-card">
+<p>The Swiss study the City cited in its early presentations grouped complete vertical barriers and nets together. It couldn’t tell us whether one worked better than the other.</p>
+<p>Pasadena also considered how each design would look, how crews could build it and how it might affect emergency responders. In 2024, engineers still had questions about using netting at this bridge.</p>
+${citations(26,'5, 16–17',[['Swiss study',urls.hemmer],['Preliminary assessment · p. 37',urls.p2024+'#page=37']])}</article>
+<article data-evidence-id="0" class="feature-card wide"><h3>Height depends on the measurement point</h3><p>In April 2018, the task force recommended a minimum height of 7 feet 6 inches above the highest foothold. The City FAQ, checked ${formatDate(reviewDates.heightFAQ)}, describes a range of 8 to 11 feet above the nearest toehold. It says the designs the City presented use 10 feet.</p>
+<p>Both measurements start at a place where someone could put a foot. The wording and dates differ. These records alone don’t tell us whether the City formally changed the height requirement.</p><p>${link('Public Safety · April 18, 2018 · Presentation · PDF p. 34',urls.p2018+'#page=34')} ${link('City height FAQ',urls.project)}</p></article></section>
+<section class="evidence-section" id="surveys" tabindex="-1"><h2 id="surveys-title">What did people say in the surveys?</h2>
+<article data-evidence-id="8" class="feature-card wide" aria-labelledby="surveys-title">
+<p id="survey-limits">Both surveys were voluntary. The people who responded may have had different views from Pasadena residents as a whole. The City asked different questions each time, so we can’t tell whether public opinion changed.</p>
+<h3>2021 survey results</h3>
+<p>The City received 2,268 responses. Of the 1,038 people who ranked the designs, 462 (44.5%) put Option B first. That design curved inward along the entire bridge.</p>
+<div class="ranking-scroll" tabindex="0" role="region" aria-label="2021 design rankings">
+<table class="survey-table"><caption>Design rankings from 1,038 respondents</caption><thead><tr><th scope="col">Design</th><th scope="col">Votes</th><th scope="col">Share</th></tr></thead><tbody><tr><th scope="row">Curved-curved mesh (Option B)</th><td>462</td><td>44.5%</td></tr><tr><th scope="row">Pickets (Option C)</th><td>360</td><td>34.7%</td></tr><tr><th scope="row">Curved-straight mesh (Option A)</th><td>216</td><td>20.8%</td></tr></tbody></table>
+</div>
+<p>Staff also reviewed 622 written comments. They reported that 44% of those comments favored no barriers and a return to the bridge’s original state. Staff counted comments separately from design rankings.</p>
+<p>On April 20, 2021, the Historic Preservation Commission voted to recommend Option B with changes. Eight members voted in favor, none voted against and one was absent. The commission’s role was advisory.</p>
+${citations(9,'9',[['Public Safety · August 18, 2021 · Survey · PDF p. 3',urls.r2021+'#page=3'],['Historic Preservation · April 20, 2021 · Minutes · PDF p. 2',urls.hpc2021],['Survey table',urls.transcriptions+'#survey-2021']])}</article>
+<article data-evidence-id="4" class="feature-card" aria-describedby="survey-limits"><h3>2024 survey results</h3>
+<p>The City received 678 responses. The records don’t say how many people answered each question.</p>
+<p>Among those who answered whether the bridge needed a vertical barrier, 57% said no and 43% said yes. Asked whether one would help prevent suicides, 40% said yes, 33% said no and 27% were unsure.</p>
+<p>Some people skipped the design ranking. Metal pickets ranked first for material and design. The City reported 81% support for added lighting. Separately, the Historic Preservation Commission unanimously supported lighting under the bridge railing.</p>
+<p>${link('Public Safety · July 17, 2024 · Survey summary · PDF p. 18',urls.p2024+'#page=18')} ${link('Survey charts · PDF p. 19',urls.p2024+'#page=19')} ${link('Commission feedback · PDF p. 16',urls.p2024+'#page=16')}</p></article>${extras('surveys')}</section>
+<section class="evidence-section" id="funding" tabindex="-1"><h2 id="funding-title">What has Pasadena paid for?</h2>
+<article data-evidence-id="6" data-search-title="Project funding and the design schedule" aria-labelledby="funding-title" class="feature-card wide">
+<p>Pasadena’s capital plan lists an approved project budget of $2,874,000 for the design phase. I found no record that the City had secured funding to build the barrier.</p>
+<div class="stat-pair">
+  <div><span class="context">Spending through ${formatDate(financePeriod)}</span> <b>$1,475,508</b> <span>The report through September 30, 2026, showed the same budget and spending totals for project 73324.</span></div>
+  <div><span class="context">Target for the design phase</span> <b>December 31, 2027</b> <span>The first-quarter report lists the phase as “Planning” and gives no construction start date.</span></div>
+</div>
+<p>Earlier expenses included temporary fencing and maintenance, full-size models, environmental assessment, design work and public outreach. The 2026 reports give a total without listing each expense. I couldn’t tell how much of the remaining budget the City had already committed.</p>
+<p>In April 2026, City Engineer Brent Maue estimated it would cost about $4 million to build the barrier. That estimate covered construction alone. The City’s 2021 estimate of $4 million to $6 million also included finishing the design. We can’t tell from those estimates whether construction costs fell.</p>
+<div class="evidence-links">${link('Year-end report through June 30, 2026 · PDF p. 184',urls.q426)}${link('First-quarter report through September 30, 2026 · PDF p. 77',urls.q127)}${link('April 2026 Finance recording',urls.v2026)}</div>
+<details class="funding-detail"><summary>Budget details and supporting records</summary>
+<p>The approved budget for project 73324, “Colorado Street Bridge Barrier Enhancements – Design Phase,” reached $3,050,000. It included $950,000 from the General Fund, $100,000 in Gas Tax funding and $2 million under the federal American Rescue Plan Act (ARPA).</p>
+<p>In 2025, the Council transferred $176,000 to the San Rafael Bridge Seismic Retrofit project. It moved $130,000 on June 9 and $46,000 on July 21. Staff said enough remained to finish design without delaying the work.</p>
+<p class="budget-plan">The ${link("adopted FY 2027–2031 capital plan · project 73324 · PDF p. 10",urls.cip2027)} carries the reduced budget forward with no new appropriation. It lists $774,000 from the General Fund, $100,000 in Gas Tax funding and $2 million under ARPA. The plan says design and environmental work will continue in fiscal year 2027.</p>
+<p class="quiet">In May 2023, Council assigned the General Fund to cover unpaid ARPA commitments. The federal reports give no spending figure for this bridge. The City’s records do not establish how much is currently available after outstanding commitments. <a href="${esc(siteBase)}sources/#csb-source-41">Funding records in Source 41</a>.</p><p><a class="source-link" href="https://www.cityofpasadena.net/public-works/wp-content/uploads/sites/29/04-Streets-and-Streetscapes-2.pdf#page=8" target="_blank" rel="noopener noreferrer">FY2023 adopted capital budget, project 73324, PDF p. 8</a> <a class="source-link" href="https://ww2.cityofpasadena.net/2025%20Agendas/Jun_09_25/AR%203.pdf#page=2" target="_blank" rel="noopener noreferrer">June 9, 2025 staff report, p. 2</a> <a class="source-link" href="https://ww2.cityofpasadena.net/2025%20Agendas/CC%20MINUTES/2025%2006%2009%20CC%20MIN.pdf#page=4" target="_blank" rel="noopener noreferrer">June 9 approved Council minutes, pp. 4 and 6</a> <a class="source-link" href="https://ww2.cityofpasadena.net/2025%20Agendas/Jul_21_25/AR%2014.pdf#page=2" target="_blank" rel="noopener noreferrer">July 21, 2025 staff report, pp. 2–4</a> <a class="source-link" href="https://ww2.cityofpasadena.net/2025%20Agendas/CC%20MINUTES/2025%2007%2021%20CC%20MIN.pdf#page=8" target="_blank" rel="noopener noreferrer">July 21 approved Council minutes, pp. 8–9 and 12</a></p><p class="quiet">${link("City project page",urls.project)} · Checked ${formatDate(reviewDates.projectPage)}.</p><p class="quiet">Financial activity through ${formatDate(financePeriod)}. Source row checked ${formatDate(reviewDates.financeRow)}.</p>${citations(20,'41',[['Finance & Audit · August 24, 2026 · PDF p. 184 excerpt',urls.financeExcerpt],['Public Safety · August 18, 2021 · Fiscal section · PDF p. 5',urls.r2021+'#page=5'],['Checked financial table',urls.transcriptions+'#finance-2026']])}</details></article>${extras('funding')}</section>
+<section class="evidence-section" id="unresolved" tabindex="-1"><h2 id="unresolved-title">What remains unresolved</h2><article data-evidence-id="5" data-search-title="What remains unresolved" aria-labelledby="unresolved-title" class="feature-card wide"><ul class="limit-list"><li><strong>Complete year-by-year death counts for recent years</strong><span>The reviewed records include only partial counts for 2021 and 2023 and do not supply counts for 2024–2026.</span> ${link('2021 staff report · p. 2',urls.r2021+'#page=2')}</li><li><strong>What caused each delay, and how long it lasted</strong><span>The pandemic delayed materials and work on the full-size models. Later, no one submitted a proposal when the City first sought a new consultant. I found no record tying a specific delay to the Eaton Fire. We can’t tell how much time repeated discussions added.</span> ${link('August 2021 recording · 00:14:14',urls.v2021)}</li><li><strong>Construction funding</strong><span>In April 2026, staff discussed a $4.5 million “shortlist.” The records don’t identify the program or explain how it relates to the congressional request.</span> ${link('April 2026 Finance recording',urls.v2026)} · ${link('House committee report',urls.house)}</li></ul></article></section>
+<section class="evidence-section" id="sources" tabindex="-1"><h2 id="sources-title">How to use the sources</h2><article data-evidence-id="7" data-search-title="How to use the sources" aria-labelledby="sources-title" class="feature-card wide"><p>Follow the links to read City records and original studies or to hear a meeting. For a recording, the time shown is approximately where each discussion begins.</p><p class="quiet">Selected remarks identify quotations, caption excerpts and transcript excerpts. Each selection explains what I checked. Search covers the guide and its <a href="${esc(siteBase)}sources/">source notes</a>. It skips the contents of linked reports, articles and recordings.</p></article></section></div>`;}
 
 
-const views = ['overview','timeline','alternatives','evidence','speakers','meetings','news'];
-const sectionPaths = Object.freeze({overview:'',timeline:'timeline',alternatives:'alternatives-studied',evidence:'evidence-and-limits',speakers:'who-said-what',meetings:'meetings-and-documents',news:'news-and-commentary',search:'search',about:'about'});
-const sectionLabels = Object.freeze({overview:'Overview',timeline:'Timeline',alternatives:'Alternatives studied',evidence:'Evidence & limits',speakers:'Who said what',meetings:'Meetings & documents',news:'News & commentary',search:'Search results',about:'About this guide'});
+const views = ['overview','timeline','alternatives','evidence','speakers','meetings','news','about'];
+const sectionPaths = Object.freeze({overview:'',timeline:'timeline',alternatives:'alternatives-studied',evidence:'evidence-and-limits',speakers:'who-said-what',meetings:'meetings-and-documents',news:'news-and-commentary',search:'search',about:'about',sources:'sources'});
+const sectionLabels = Object.freeze({overview:'Overview',timeline:'Timeline',alternatives:'Alternatives studied',evidence:'Evidence & limits',speakers:'Who said what',meetings:'Meetings & documents',news:'News & commentary',search:'Search results',about:'About this guide',sources:'Sources'});
 const evidenceSections = Object.freeze(['local-counts','research','design-criteria','surveys','funding','unresolved','sources']);
-const descriptions={overview:'An independent guide to Pasadena’s Colorado Street Bridge barrier project, with a decision timeline and links to City records and recordings.',timeline:'Follow the Colorado Street Bridge barrier project’s decisions, planned dates, and what happened next, with links to supporting City records.',alternatives:'Read the local reviews of netting, landscaping, staffing, and cameras for the Colorado Street Bridge.',evidence:'Read the prevention evidence, local surveys, funding records, and their limits for the Colorado Street Bridge project.',meetings:'Find the Colorado Street Bridge project’s meeting records, presentations, minutes, recordings, and preserved City documents.',news:'Read historical reporting, project coverage, interviews, and commentary about the Colorado Street Bridge.',search:'Search the Colorado Street Bridge guide and paper. JavaScript is required for search.',about:'Learn why Christopher Clark created this independent guide to the Colorado Street Bridge project and how to contact him with questions or corrections.'};
+const descriptions={sources:'Read the source notes, meeting references, research and image credits for the Colorado Street Bridge project guide.',overview:'An independent guide to Pasadena’s Colorado Street Bridge barrier project, with a decision timeline and links to City records and recordings.',timeline:'Follow the Colorado Street Bridge barrier project’s decisions, planned dates, and what happened next, with links to supporting City records.',alternatives:'Read the local reviews of netting, landscaping, staffing, and cameras for the Colorado Street Bridge.',evidence:'Read the prevention evidence, local surveys, funding records, and their limits for the Colorado Street Bridge project.',meetings:'Find the Colorado Street Bridge project’s meeting records, presentations, minutes, recordings, and preserved City documents.',news:'Read historical reporting, project coverage, interviews, and commentary about the Colorado Street Bridge.',search:'Search the Colorado Street Bridge guide and its sources by name, date or topic. JavaScript is required for search.',about:'Learn why Christopher Clark created this independent guide to the Colorado Street Bridge project and how to contact him with questions or corrections.'};
 const topicDescriptions={netting:'Follow Pasadena’s reviews of horizontal netting, engineering feasibility, and rescue access for the Colorado Street Bridge.',landscaping:'Read the Colorado Street Bridge discussions of trees, cacti, and landscaping, including the local terrain and access limits.',staffing:'Compare the Colorado Street Bridge discussions of patrols, staffing costs, response time, and the limits of continuous coverage.',technology:'Read proposals for cameras, motion detection, and ways to speak remotely with someone in crisis as possible additions to a Colorado Street Bridge barrier.'};
 function pageMetadata({view,arg}) {
   const isTopic=view==='alternatives'&&Object.hasOwn(topics,arg);
@@ -336,6 +523,7 @@ function routeHref(route) {
   const base=siteBase+(sectionPaths[view]?sectionPaths[view]+'/':'');
   if(view==='alternatives' && Object.hasOwn(topics,arg))return base+arg+'/';
   if(view==='timeline' && arg==='who-decides' && !query)return base+'#who-decides';
+  if(view==='timeline' && arg==='forecast-heading' && !query)return base+'#forecast-heading';
   if(view==='timeline' && arg==='history' && !query)return base+'#bridge-history-heading';
   if(view==='alternatives' && arg==='gallery' && !query)return base+'#design-gallery-title';
   if(view==='about' && arg==='corrections' && !query)return base+'#corrections';
@@ -358,7 +546,10 @@ function syncHeaderHeight() {
   document.documentElement.style.setProperty('--mobile-header-height',height+'px');
 }
 if(mobileHeader && typeof ResizeObserver!=='undefined')new ResizeObserver(syncHeaderHeight).observe(mobileHeader);
-addEventListener('resize',syncHeaderHeight);
+addEventListener('resize',()=>{
+  syncHeaderHeight();
+  if(menuOpen && mobileHeaderHeight===0)closeMenu();
+});
 let menuOpen=false;
 function closeMenu(focus=false) {
   menuOpen=false;
@@ -373,6 +564,13 @@ menuToggle?.addEventListener('click',()=>{
   menuToggle.setAttribute('aria-expanded',String(menuOpen));
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menuOpen)closeMenu(true);});
+// The menu is a disclosure. Tabbing beyond it must reveal the next focused item.
+document.addEventListener('focusin',e=>{
+  if(!menuOpen || e.target===menuToggle || e.target.closest('#site-sidebar'))return;
+  closeMenu();
+  const rect=e.target.getBoundingClientRect();
+  if(rect.top<mobileHeaderHeight || rect.bottom>innerHeight)e.target.scrollIntoView({block:'center',behavior:'instant'});
+});
 
 // Document-specific destinations supplement the preserved source records.
 const preservedRemarkLinks = Object.freeze({
@@ -425,7 +623,7 @@ const remarkCopyEdits=Object.freeze({
   },
   "wilson-timetable": {
     "context": "Wilson called attention to the project’s length, even after staff shortened the proposed design schedule.",
-    "response": "Staff moved its design completion target from February 2021 to April 2020 and reduced the proposed contract from $700,000 to $500,000. Construction was expected around August 2020, provided the City approved additional construction funding."
+    "response": "Staff moved its design completion target from February 2021 to April 2020 and reduced the proposed contract from $700,000 to $500,000. Construction could begin in August 2020 if the City approved additional funding."
   },
   "mermell-staffing": {
     "response": "Gordo suggested adapting Old Pasadena’s host or guide program. Guides could watch for trouble, report concerns, and tell visitors about the bridge’s history. Members then discussed whether guides could physically intervene."
@@ -504,7 +702,10 @@ const remarkCopyEdits=Object.freeze({
     "response": "April’s federal program remains unidentified. Its relationship to Rep. Chu’s published $4 million request is unresolved."
   },
   "masuda-access": {
-    "earlier": ""
+    "title": "Could the City close the bridge to pedestrians?",
+    "context": "Councilmember Gene Masuda raised the question. Public Works Director Ara Maloyan said the City would also have to close the bridge to vehicles to keep people off it. He called that impossible.",
+    "earlier": "",
+    "response": ""
   },
   "maloyan-consultant-scope": {
     "earlier": ""
@@ -514,7 +715,10 @@ const remarkCopyEdits=Object.freeze({
     "response": "Public Health Director Michael Johnson said research on bridges that draw people from across a region suggested that barriers could reduce suicide deaths across that region. Mermell joined the discussion at 01:25:58. Wilson called on Public Health at 01:26:46, and Johnson began answering at 01:27:14."
   },
   "madison-two-options": {
-    "earlier": ""
+    "title": "What did Madison want the committee to do?",
+    "context": "Madison was not ready to recommend a single design. He proposed choosing two options and asking the community for another round of feedback.",
+    "earlier": "",
+    "response": "Gordo wanted to see more options before narrowing the choices."
   },
   "kennedy-review": {
     "earlier": "",
@@ -545,9 +749,17 @@ const remarkCopyEdits=Object.freeze({
     "earlier": "",
     "response": ""
   },
+  "jones-netting-review": {
+    "title": "Did any of the experts recommend a net?",
+    "context": "Councilmember Justin Jones put that question to Kris Markarian of Public Works. She said all the experts who reviewed the proposal recommended against a horizontal net at this bridge.",
+    "earlier": "The Fire Department had explained its concerns about access for rescue crews.",
+    "response": ""
+  },
   "jones-design": {
+    "title": "What did Jones want staff to do next?",
+    "context": "Jones wanted staff to come back with a plan to pursue one of the two remaining designs. He proposed using the feedback to refine the design.",
     "earlier": "",
-    "response": "He proposed using the feedback to refine components and variations and return with a plan."
+    "response": "The committee asked staff to look into federal grants. It sent neither design to the City Council."
   },
   "augustin-cushion": {
     "earlier": ""
@@ -564,6 +776,9 @@ const remarkCopyEdits=Object.freeze({
     "response": ""
   },
   "markarian-netting-recommendation": {
+    "title": "The experts’ recommendation on netting",
+    "context": "Markarian said all the experts who reviewed the proposal advised against a horizontal net at this bridge.",
+    "earlier": "Staff discussed the bridge’s structure, access for rescue crews and what they learned from the Golden Gate Bridge project.",
     "response": ""
   },
   "hampton-urgency": {
@@ -625,7 +840,7 @@ function readableSourceNote(note,remark={}) {
   if(/^(Excerpt read in the preserved City-hosted captions|Wording from the preserved working transcript|Summary of the recorded discussion retained|Discussion summary carried)/.test(note))return '';
   return note;
 }
-function sourceLegend(){return `<p class="source-legend">Each role is the one the speaker held at that meeting. To hear a passage, open the recording and go to the time shown. Recording times are approximate.</p>`;}
+function sourceLegend(){return `<p class="source-legend">Each title reflects the speaker’s role at the time. Recording times are approximate.</p>`;}
 
 function remarkExcerpt(remark) {
   if(!remark.quote)return '';
@@ -641,9 +856,9 @@ function remarkCard(key, person, remark) {
   remark=readableRemark(remark);
   const outcome=outcomeParts(remark), sourceNote=readableSourceNote(remark.basis,remark);
   return `<article class="remark-card" id="${esc(remark.id)}" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">${esc(person.name)}<span class="speaker-role">${esc(speakerRole(person,remark))}</span></p><time class="remark-date" datetime="${esc(remark.sortDate)}">${esc(remark.date)}</time><span class="remark-topic">${esc(speakerTopicLabel(remark.topic))}</span></div>
+    <div class="remark-top"><p class="remark-person">${esc(person.name)}<span class="speaker-role">${esc(speakerRole(person,remark))}</span></p><time class="remark-date" datetime="${esc(remark.sortDate)}">${esc(remark.date)}</time></div>
     <h4>${esc(remark.title)}</h4>
-    <p class="remark-kind">${esc(sourceType(remark))}</p>
+    <div class="remark-labels"><p class="remark-kind">${esc(sourceType(remark))}</p><span class="remark-topic">${esc(speakerTopicLabel(remark.topic))}</span></div>
     ${remarkExcerpt(remark)}
     <p>${esc(remark.context)}</p>
     ${remark.meeting ? `<div class="recording-link">${link(remark.recordingLabel||'Open recording · go to '+remark.time,urls[remark.meeting])}${remark.recordingLabel?'':'<span class="approx-label">Approximate start time</span>'}</div>` : '<p class="recording-link">Written source. Open the supporting records below.</p>'}
@@ -687,13 +902,17 @@ function speakerView(key='all', topic='all', year='all') {
     if(!group||group.date!==item.remark.date||group.body!==item.remark.body){group={date:item.remark.date,body:item.remark.body,items:[]};groups.push(group);}
     group.items.push(item);
   }
-  return head('05','Questions, answers, and decisions','Read selected exchanges in date order, with their background, responses, and supporting records.')+`
-    <div class="filter-bar scroll-focus" id="speaker-controls" tabindex="-1" aria-label="Speaker filters">
+  return head('05','Questions, answers, and decisions','Follow questions about the bridge through meeting recordings, minutes and interviews.')+`
+    <details class="speaker-controls scroll-focus" id="speaker-controls" tabindex="-1"${activeFilters.length?' open':''}>
+    <summary>Filter by speaker, topic or year</summary>
+    <div class="filter-bar">
     <div class="speaker-filter speaker-filter-person"><label for="speaker-person">Choose a speaker</label><select id="speaker-person"><option value="all">All ${Object.keys(speakerDirectory).length} speakers</option>${key==='other'?'<option value="other" selected>Other speakers (legacy selection)</option>':''}${Object.entries(speakerDirectory).sort((a,b)=>a[1].name.localeCompare(b[1].name)).map(([id,p])=>`<option value="${id}" ${id===key?'selected':''}>${esc(p.name)} · ${esc(speakerRole(p))}</option>`).join('')}</select></div>
     <div class="speaker-filter speaker-filter-topic"><label for="speaker-topic">Follow a topic</label><select id="speaker-topic">${Object.keys(speakerTopics).map(id=>`<option value="${id}" ${id===topic?'selected':''}>${esc(speakerTopicLabel(id))}</option>`).join('')}</select></div>
     <div class="speaker-filter speaker-filter-year"><label for="speaker-year">Choose a year</label><select id="speaker-year"><option value="all">All years</option>${years.map(y=>`<option value="${y}" ${year===y?'selected':''}>${y}</option>`).join('')}</select></div></div>
+    </details>
     <p class="filter-actions">${activeFilters.length?`<span class="active-filter-summary">Showing: ${esc(activeFilters.join(' · '))}</span><a href="${esc(routeHref('speakers'))}" data-route="speakers">Clear filters</a>`:''}${Object.hasOwn(topics,topic)?`<a href="${esc(routeHref('alternatives/'+topic))}" data-route="alternatives/${esc(topic)}">Read the ${esc(topics[topic].name.toLowerCase())} overview →</a>`:''}</p>
     ${groups.length>1?`<details class="meeting-jumps scroll-focus" id="meeting-index" tabindex="-1"><summary>Jump to a date (${groups.length})</summary><nav aria-label="Selected dates">${groups.map(g=>{const entry=g.items[0];const params=new URLSearchParams();if(topic!=='all')params.set('topic',topic);if(year!=='all')params.set('year',year);const route='speakers/'+key+'/'+entry.remark.id+(params.toString()?'?'+params:'');return `<a href="${esc(routeHref('speakers')+'#'+entry.remark.id)}" data-route="${esc(route)}">${esc(g.date)} · ${esc(g.body)} (${g.items.length})</a>`;}).join('')}</nav></details>`:''}
+    ${activeFilters.length?'':`<details class="guide-detail question-list"><summary>Five questions that came up at more than one meeting</summary>${extras('questions')}${extras('exchanges')}</details>`}
     ${sourceLegend()}
     <div class="speaker-heading"><h2>${esc(name)}</h2><p role="status">${countLabel(entries.length)} · oldest first</p></div>
     ${key==='other'?'<p class="locator-note">35 entries from 15 people in the former “Other speakers” group.</p>':''}
@@ -721,63 +940,100 @@ function directoryLinks(items,recordId) {
     const label=files?(item.source.startsWith('agenda')?'Open agenda packet (PDF)':'Open minutes (PDF)'):locatorLabel(item.label)+(/\.pdf(?:[?#]|$)/i.test(url)&&! /\bPDF\b/i.test(item.label)?' · PDF':'');
     const noteId=recordId+'-link-note-'+index;
     const note=item.note;
-    return `<li><a class="source-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer"${note?` aria-describedby="${esc(noteId)}"`:''}><span class="source-label">${esc(label)}${linkArrow(url)}</span></a>${note?`<small id="${esc(noteId)}">${esc(note)}</small>`:''}</li>`;
+    const unavailable=recordId==='meeting-2023-02-22' && item.label==='Recording on Zoom';
+    const visibleLabel=unavailable?'Original Zoom link':label;
+    const warning=unavailable?'<strong class="recording-availability">Recording unavailable at the October 2026 check</strong>':'';
+    return `<li>${warning}<a class="source-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer"${note?` aria-describedby="${esc(noteId)}"`:''}><span class="source-label">${esc(visibleLabel)}${linkArrow(url)}</span></a>${note?`<small id="${esc(noteId)}">${esc(note)}</small>`:''}</li>`;
   }).join('')+'</ul>';
 }
-const meetingsIntro='Find meeting recordings, agendas, presentations, minutes, and related funding documents.';
+const meetingsIntro='Find meeting recordings, agendas, minutes, presentations and funding records by date.';
 function meetingsView(year='all', order='oldest') {
   const selected=meetingRecords.filter(m=>year==='all'||m.date.startsWith(year));
   if(order==='newest')selected.reverse();
   const years=[...new Set(meetingRecords.map(m=>m.date.slice(0,4)))];
   return head('06','Meetings & documents',meetingsIntro)+
-    `<article class="feature-card" id="record-check-2026-11-06" aria-labelledby="finance-record-check-heading">
-      <h2 id="finance-record-check-heading">November 6, 2026 record check</h2>
-      <p>The agenda for the November 10 special Finance Committee meeting at 3 p.m. listed the fiscal year 2027 first-quarter report as an information item. For the bridge project (73324), the report said the next step was for the committee to give direction on a preferred design. It gave no dates for presentations.</p>
-      <p>${link('November 10 Finance agenda · Item 5',urls.q127.split('#')[0])} · ${link('Bridge project row · PDF p. 77',urls.q127)}</p>
-    </article>
-    <article class="feature-card" id="record-check-2026-11-05" aria-labelledby="record-check-heading">
-      <h2 id="record-check-heading">November 5, 2026 record check</h2>
-      <p>The October 13 budget amendment did not change the Bridge project’s funding. The October 21 Public Safety Committee meeting was canceled, and the notice did not give a reason. The City calendar lists a special meeting for November 9, but I found no posted Bridge item as of November 5.</p>
-      <p>${link('October 13 Council recap · item 8','https://ww2.cityofpasadena.net/2026%20Agendas/Oct_13_26/Agendarecap.asp')} · ${link('October 21 cancellation notice','https://www.cityofpasadena.net/commissions/wp-content/uploads/sites/31/2026-10-21-Public-Safety-Committee-Meeting-Cancellation.pdf')} · ${link('Public Safety meeting calendar','https://www.cityofpasadena.net/series/public-safety-committee/')} · ${link('Adopted capital plan · project 73324',urls.cip2027)}</p>
-    </article>
-    <div class="meeting-filters speaker-filter"><label for="meeting-year">Choose a year</label><select id="meeting-year"><option value="all">All years</option>${years.map(y=>`<option value="${y}" ${year===y?'selected':''}>${y}</option>`).join('')}</select><label for="meeting-order">Order</label><select id="meeting-order"><option value="oldest" ${order==='oldest'?'selected':''}>Oldest first</option><option value="newest" ${order==='newest'?'selected':''}>Newest first</option></select><span role="status">${countLabel(selected.length,'meeting or related record','meeting and related records')}</span></div>
+    `<aside class="record-checks" aria-labelledby="record-checks-title">
+      <h2 id="record-checks-title">Recent record checks</h2>
+      <details class="record-check scroll-focus" id="record-check-2026-11-06">
+        <summary id="finance-record-check-heading">November 6, 2026 record check</summary>
+        <p>The Finance Committee’s November 10 agenda listed the quarterly report for information. Staff said they needed guidance on which design to pursue. The report gave no dates for presentations.</p>
+        <p class="record-sources">${link('November 10 Finance agenda · Item 5',urls.q127.split('#')[0])} ${link('Bridge project row · PDF p. 77',urls.q127)}</p>
+      </details>
+      <details class="record-check scroll-focus" id="record-check-2026-11-05">
+        <summary id="record-check-heading">November 5, 2026 record check</summary>
+        <p>The October 13 budget amendment left bridge funding intact. The City canceled the October 21 Public Safety Committee meeting. The notice gave no reason. As of November 5, I found no bridge item posted for the November 9 special meeting.</p>
+        <p class="record-sources">${link('October 13 Council recap · item 8','https://ww2.cityofpasadena.net/2026%20Agendas/Oct_13_26/Agendarecap.asp')} ${link('October 21 cancellation notice','https://www.cityofpasadena.net/commissions/wp-content/uploads/sites/31/2026-10-21-Public-Safety-Committee-Meeting-Cancellation.pdf')} ${link('Public Safety meeting calendar','https://www.cityofpasadena.net/series/public-safety-committee/')} ${link('Adopted capital plan · project 73324',urls.cip2027)}</p>
+      </details>
+    </aside>
+    <h2 id="meeting-directory-title">Meeting directory</h2>
+    <div class="meeting-filters speaker-filter" role="group" aria-label="Meeting directory filters"><label for="meeting-year">Meeting year</label><select id="meeting-year"><option value="all">All years</option>${years.map(y=>`<option value="${y}" ${year===y?'selected':''}>${y}</option>`).join('')}</select><label for="meeting-order">Sort by date</label><select id="meeting-order"><option value="oldest" ${order==='oldest'?'selected':''}>Oldest first</option><option value="newest" ${order==='newest'?'selected':''}>Newest first</option></select><span role="status">${countLabel(selected.length,'meeting or related record','meeting and related records')}</span></div>
 ${year!=='all'||order!=='oldest'?`<p class="filter-actions"><a href="${esc(routeHref('meetings'))}" data-route="meetings">Reset filters</a></p>`:''}
-    <details class="directory-notes"><summary>About the directory and preserved records</summary><aside id="source-folder" class="source-folder" tabindex="-1"><div><h3>Preserved City records</h3><p>Six original City PDFs are available directly on this website, including minutes for early meetings where recordings were unavailable. The files retain their original contents and metadata. This guide also provides tables copied and checked by hand, searchable copies of two scanned reports, and a labeled page showing the project’s finances.</p>${link('Read the tables and preservation notes',urls.transcriptions)}</div>${link('Browse the preserved City PDFs',urls.dropbox)}</aside>
+    <details class="directory-notes"><summary>About the directory and preserved records</summary><aside id="source-folder" class="source-folder" tabindex="-1"><div><h3>Preserved City records</h3><p>This guide includes five sets of Public Safety Committee minutes and one agenda packet. These are copies of the City’s original PDFs. On September 13, 2026, I checked the tables against the original reports. You can also read searchable copies of two scanned reports and a page showing the project’s finances.</p>${link('Read the tables and preservation notes',urls.transcriptions)}</div>${link('Browse the preserved City PDFs',urls.dropbox)}</aside>
     <p class="locator-note">The City’s project page lists the original documents. Its “upcoming” meeting list still shows Summer 2024 (checked ${formatDate(reviewDates.projectPage)}). Use the ${link('Public Safety agenda archive','https://www.cityofpasadena.net/commissions/city-council-public-safety-committee/past-agendas/')} for current meeting dates.</p>
     </details>
     <div class="directory-grid">${selected.map(m=>`<article class="directory-card" id="${esc(m.id)}" tabindex="-1"><p class="eyebrow">${esc(m.kind)}</p><p class="directory-date">${esc(m.body)}</p><h3><time class="meeting-heading-date" datetime="${esc(m.date)}">${esc(formatDate(m.date))}</time>${esc(m.title)}</h3>${m.note?'<p>'+esc(m.note)+'</p>':''}${directoryLinks(m.links,m.id)}${meetingExchangesLink(m)}</article>`).join('')}</div>
     <p class="directory-tail">${link('City project page and meeting list',urls.project)} · ${link('Public Safety agenda archive','https://www.cityofpasadena.net/commissions/city-council-public-safety-committee/past-agendas/')}</p>`;
 }
-// Relevance notes describe the cited article, not a new verification of its claims.
+// Neutral headings for the guide. Each link keeps the published headline.
+const newsHeadings = Object.freeze({
+  'lat-1989':'Plans to restore the bridge',
+  'lat-1992':'A personal account from 1937',
+  'gnp-2013':'Crisis signs on the bridge',
+  'pbs-2013-history':'How the bridge got its curve',
+  'cbs-2017-community':'Residents ask for protection',
+  'lat-2017':'What could help beyond a temporary fence?',
+  'lamag-2018':'Safety and historic preservation',
+  'pnow-2018':'The City extends the temporary fence',
+  'pnow-2019-community':'What residents thought of the first designs',
+  'psn-2019-designs':'Commissioners want to see full-size models',
+  'pnow-2020-budget':'A change in the City’s budget plans',
+  'pnow-2020-mockups':'When did the models go up?',
+  'pnow-2021-survey':'The City asks for feedback on three models',
+  'pnow-2021-open-house':'Why the designers favored mesh',
+  'pnow-2021-hanson':'Pasadena Beautiful makes a case for netting',
+  'pnow-2021-heritage':'Pasadena Heritage asks for other designs',
+  'wpra-2021-letter':'A request to study other options',
+  'pnow-2021-miller':'A former resident remembers the bridge',
+  'pnow-2021-deferral':'The committee asks for more work',
+  'pnow-2022-delay':'Four years with the temporary fence',
+  'pnow-2022-reset':'A new timetable for design work',
+  'pnow-2023-reset':'The City looks for a new design team',
+  'laist-2023-designs':'Four ideas for a permanent barrier',
+  'pnow-2024-design-commission':'The Design Commission reaches no consensus',
+  'pnow-2024':'What was on the July committee agenda?',
+  'pnow-2024-testimony':'Bonnie Tang speaks to the committee',
+  'pnow-2025-response':'Residents ask the City for a decision',
+  'wpra-2026':'The bridge and Pasadena’s preservation work'
+});
 const newsRelevance={
- 'lat-1989':'Background on the bridge’s rehabilitation and the preservation choices that preceded the current barrier project.',
- 'lat-1992':'A retrospective account of a child’s survival in 1937 and the public response that followed.',
- 'gnp-2013':'Explains the earlier decision to install crisis signs and the discussion of their limits.',
- 'lat-2017':'Connects the 2017 emergency fencing with longer-term prevention proposals and an interview with Didi Hirsch’s Kita Curry.',
- 'lamag-2018':'Interviews on the tension between prevention measures and historic preservation during the early task-force period.',
- 'pnow-2018':'Reports the emergency decision to extend temporary fencing along the bridge in September 2018.',
- 'pnow-2024':'Previews the July 2024 review of barrier concepts, commission feedback, surveys, and other prevention measures.',
- 'wpra-2026':'Sue Mossman places the lengthy barrier process alongside other unresolved Pasadena preservation projects.',
- "cbs-2017-community":"Residents discuss protection before emergency fencing.",
- "pnow-2019-community":"Reports residents’ and officials’ responses to the October 2019 concepts, including mesh transparency, alcoves, and the balance between protection and appearance.",
- "psn-2019-designs":"Reports preservation commissioners’ mixed reactions to the early designs and requests for full-scale mockups, alongside differing views about netting.",
- "pnow-2020-budget":"Reports the pandemic-era budget proposal to omit a planned new $2 million appropriation for the Bridge. The paper’s Source 47 links the adopted budget outcome.",
- "pnow-2020-mockups":"Covers the Council’s approval of a mockup contract capped at $160,210 and the installation and review schedule anticipated at the time.",
- "pnow-2021-survey":"Describes the launch of public viewing and the survey for the three full-scale mockups, including the different vantage points available to visitors.",
- "pnow-2021-hanson":"Pasadena Beautiful’s president argues for reconsidering horizontal netting and describes the board’s objections to the vertical mockups.",
- "pnow-2021-heritage":"Reports Pasadena Heritage’s reasons for finding none of the three mockups acceptable as presented and its request for more compatible options.",
- "wpra-2021-letter":"WPRA asks the City to delay implementing the proposed vertical barriers while alternatives receive further study, including technology and lower barriers.",
- "pnow-2021-miller":"A former resident recalls the bridge’s place in her life, supports a permanent barrier, and hopes the design will preserve its character.",
- "pnow-2021-deferral":"Reports the committee’s decision to seek further work, along with members’ differing views on enclosure, staffing, design choices, and timing.",
- "pnow-2022-delay":"Reports contemporary frustration with the project’s pace, including comments from Sue Mossman and a resident, four years after the emergency fence.",
- "pnow-2022-reset":"Covers the design reset, the projected 2023 review sequence, construction-funding uncertainty, and Madison’s call to hold to the proposed timetable.",
- "pnow-2023-reset":"Reports removal of the earlier mockups, a second consultant solicitation, and plans for the February community meeting.",
- "laist-2023-designs":"Explains the four concepts shown in August 2023, with design illustrations, the public-feedback invitation, and the City’s anticipated next steps.",
- "pnow-2024-testimony":"Reports Bonnie Tang’s testimony about her son Nicholas and summarizes the committee’s discussion of barriers, netting, patrols, technology, and funding.",
- "pnow-2025-response":"Reports the San Rafael Neighborhoods Association’s call for a decision and Brent Maue’s response about internal mockup testing and anticipated summer and fall reviews.",
- "pbs-2013-history":"Nathan Masters explains the earlier Scoville crossing, construction of the Colorado Street Bridge, its curved alignment, and the 1913 opening, with archival photographs and captions.",
- "pnow-2021-open-house":"Reports the designers’ reasons for favoring mesh and their concerns about the height, light-standard changes, and visual effects of straight pickets.",
- "pnow-2024-design-commission":"Reports the lack of consensus and differing views of Julianna Delgado, Robert Carpenter, Srinivas Rao, and Marie-Claude Fares about the three concepts."
+  'lat-1989':'The article looks at the choices Pasadena faced when it planned to repair the historic bridge.',
+  'lat-1992':'The story looks back at a child’s survival in 1937 and how the community responded.',
+  'gnp-2013':'The article explains why Pasadena put up signs and what people hoped they could do.',
+  'pbs-2013-history':'Nathan Masters uses archival photographs to trace the earlier crossing and the construction of the bridge, which opened in 1913.',
+  'cbs-2017-community':'Residents discussed safety before Pasadena installed the emergency fencing.',
+  'lat-2017':'Steve Lopez discusses longer-term options in an interview with Didi Hirsch’s Kita Curry.',
+  'lamag-2018':'The interviews explore how to protect people and preserve the bridge’s historic character.',
+  'pnow-2018':'In September 2018, Pasadena decided to install temporary fencing along the entire bridge.',
+  'pnow-2019-community':'Residents and City officials discussed views through the mesh and the design of the seating areas.',
+  'psn-2019-designs':'Preservation commissioners differed on the early designs. They asked to see how the barriers would look on the bridge.',
+  'pnow-2020-budget':'The City dropped a proposal to add $2 million to the project. The adopted budget kept the $950,000 the City had already set aside. See Source 47.',
+  'pnow-2020-mockups':'The City Council approved up to $160,210 for the full-size models. The City expected to install them in November 2020. They went up in March 2021.',
+  'pnow-2021-survey':'People could view the models from several locations and answer a survey.',
+  'pnow-2021-open-house':'The designers discussed the height of the pickets, the changes to the lamps and the effect on views.',
+  'pnow-2021-hanson':'Brad Hanson explains why the board opposed the proposed barriers and wanted the City to reconsider a horizontal net.',
+  'pnow-2021-heritage':'The organization explained why it could not support any of the three designs as presented.',
+  'wpra-2021-letter':'The West Pasadena Residents’ Association asked the City to wait while it studied other options, including technology and lower barriers.',
+  'pnow-2021-miller':'Kathleen Clary Miller supports a permanent barrier and hopes the design will preserve the bridge’s character.',
+  'pnow-2021-deferral':'Committee members differed on the designs, staffing, timing and whether to enclose the bridge.',
+  'pnow-2022-delay':'Sue Mossman and a resident discussed how long the project was taking.',
+  'pnow-2022-reset':'The City outlined its plans for 2023. Construction funding remained uncertain. Madison urged the City to keep to the schedule.',
+  'pnow-2023-reset':'The article covers removal of the models, the second search for a consultant and plans for the February community meeting.',
+  'laist-2023-designs':'The article shows the August 2023 designs and explains how the City planned to gather feedback.',
+  'pnow-2024-design-commission':'Julianna Delgado, Robert Carpenter, Srinivas Rao and Marie-Claude Fares gave their views on the three designs.',
+  'pnow-2024':'The committee planned to review design options, commission comments, surveys and other ways to prevent suicide.',
+  'pnow-2024-testimony':'Tang spoke about her son Nicholas. The committee discussed barriers, netting, patrols, technology and funding.',
+  'pnow-2025-response':'The San Rafael Neighborhoods Association asked for action. Brent Maue described internal testing of the models and plans for further review.',
+  'wpra-2026':'Sue Mossman discusses the barrier alongside other unresolved preservation projects in Pasadena.'
 };
 function newsView(year='all',order='oldest'){
   const selected=newsRecords.filter(n=>year==='all'||n.date.slice(0,4)===year);
@@ -785,13 +1041,13 @@ function newsView(year='all',order='oldest'){
   const years=[...new Set(newsRecords.map(n=>n.date.slice(0,4)))].sort();
   const groups=[['news-project','Project reporting and commentary',selected.filter(n=>n.date.slice(0,4)>='2017')],['news-history','Earlier history and prevention efforts',selected.filter(n=>n.date.slice(0,4)<'2017')]].filter(([, ,records])=>records.length);
   return head('07','News & commentary','Browse reporting, interviews, letters from organizations, and personal accounts about the bridge.')+
-    `<div class="meeting-filters speaker-filter"><label for="news-year">Choose a year</label><select id="news-year"><option value="all">All years</option>${years.map(y=>`<option value="${y}" ${year===y?'selected':''}>${y}</option>`).join('')}</select><label for="news-order">Sort each section by date</label><select id="news-order"><option value="oldest" ${order==='oldest'?'selected':''}>Oldest first</option><option value="newest" ${order==='newest'?'selected':''}>Newest first</option></select><span role="status">${countLabel(selected.length,'article or letter','articles and letters')}</span></div>`+
+    `<div class="meeting-filters speaker-filter" role="group" aria-label="Filters for each news section"><label for="news-year">Publication year</label><select id="news-year"><option value="all">All years</option>${years.map(y=>`<option value="${y}" ${year===y?'selected':''}>${y}</option>`).join('')}</select><label for="news-order">Sort by date</label><select id="news-order"><option value="oldest" ${order==='oldest'?'selected':''}>Oldest first</option><option value="newest" ${order==='newest'?'selected':''}>Newest first</option></select><span role="status">${countLabel(selected.length,'article or letter','articles and letters')}</span></div>`+
     (year!=='all'||order!=='oldest'?`<p class="filter-actions"><a href="${esc(routeHref('news'))}" data-route="news">Reset filters</a></p>`:'')+
     (groups.length>1?`<p class="quick-links"><a href="${esc(routeHref('news'))}#news-history" data-scroll-target="news-history">Earlier history and prevention efforts ↓</a></p>`:'')+
     groups.map(([id,title,records])=>`<section class="news-section scroll-focus" id="${id}" tabindex="-1"><h2>${title}</h2><div class="directory-grid">${records.map(n=>{
       let description=esc(newsRelevance[n.id]||'');
-      if(n.id==='pnow-2020-budget')description=description.replace('Source 47',`<a href="${esc(siteBase+'paper/sources/#csb-source-47')}">Source 47</a>`);
-      return `<article class="directory-card news-card" id="${esc(n.id)}" tabindex="-1"><p class="eyebrow">${esc(n.publisher)}</p><p class="directory-date">${esc(formatDate(n.date))} · ${esc(n.kind)}</p><h3>${link(n.title,n.url)}</h3>${description?'<p>'+description+'</p>':''}${n.note?'<details class="source-detail"><summary>Source and access note</summary><p>'+esc(n.note)+'</p></details>':''}</article>`;
+      if(n.id==='pnow-2020-budget')description=description.replace('Source 47',`<a href="${esc(siteBase+'sources/#csb-source-47')}">Source 47</a>`);
+      return `<article class="directory-card news-card" id="${esc(n.id)}" tabindex="-1"><p class="eyebrow">${esc(n.publisher)}</p><p class="directory-date">${esc(formatDate(n.date))} · ${esc(n.kind)}</p><h3>${esc(newsHeadings[n.id]||n.title)}</h3>${description?'<p>'+description+'</p>':''}<p class="news-source">${link(n.title,n.url)}</p>${n.note&&n.id!=='pnow-2020-mockups'?'<details class="source-detail"><summary>Source and access note</summary><p>'+esc(n.note)+'</p></details>':''}</article>`;
     }).join('')}</div></section>`).join('');
 }
 
@@ -839,10 +1095,12 @@ function searchIndex() {
   timeline.forEach((t,i)=>result.push({type:'Timeline',title:t.date+' · '+t.title,aliases:searchDateAliases(t.id),text:[t.text,t.note,t.milestone?.bridge].filter(Boolean).join(' '),route:'timeline/'+(t.id??i)}));
   for (const [key,person] of Object.entries(speakerDirectory)) person.remarks.map(readableRemark).forEach(r=>result.push({type:'Selected remark',title:person.name+' · '+r.title,aliases:[...(speakerNameAliases[key]||[]),...searchDateAliases(r.sortDate)],text:[r.date,r.time,r.body,speakerTopicLabel(r.topic),r.quote,r.context,r.earlier,r.response,outcomeParts(r).event,...remarkSourceLinks(r).flatMap(l=>[l.label,l.time]),readableSourceNote(r.basis,r)].join(' '),metadata:[r.date+(r.time?' · '+r.time:''),r.body,speakerTopicLabel(r.topic)],previewFields:[{label:'Summary',text:r.context},{label:sourceType(r),text:r.quote},{label:'Background',text:r.earlier},{label:'Response',text:r.response},{label:'Later',text:outcomeParts(r).event},{label:'Supporting record',text:remarkSourceLinks(r).flatMap(l=>[l.label,l.time]).filter(Boolean).join(' · ')},{label:'Source note',text:readableSourceNote(r.basis,r)}],route:'speakers/'+key+'/'+r.id}));
   meetingRecords.forEach(m=>result.push({type:'Meeting & documents',title:formatDate(m.date)+' · '+m.body,aliases:searchDateAliases(m.date),text:[m.title,m.kind,m.note,...m.links.flatMap(l=>[l.label,...(preservedFileNames[l.source]||[])])].filter(Boolean).join(' · '),summary:[m.title,m.kind,m.note].filter(Boolean).map(text=>/[.!?]$/.test(text)?text:text+'.').join(' '),metadata:meetingSearchMetadata(m),route:'meetings/'+m.id}));
-  newsRecords.forEach(n=>result.push({type:'News & commentary',title:n.publisher+' · '+n.title,aliases:searchDateAliases(n.date),text:[formatDate(n.date),n.kind,newsRelevance[n.id],n.note].filter(Boolean).join(' '),route:'news/'+n.id}));
+  newsRecords.forEach(n=>result.push({type:'News & commentary',title:n.publisher+' · '+n.title,aliases:searchDateAliases(n.date),text:[formatDate(n.date),n.kind,newsHeadings[n.id],newsRelevance[n.id],n.note].filter(Boolean).join(' '),route:'news/'+n.id}));
   result.push({type:'Source collection',title:'Preserved City records',text:'Agendas, minutes, and preserved official records supporting the project history.',route:'meetings/source-folder'});
   for (const [view,html] of [['evidence',evidence()],['overview',overview()]]) {
-    const div=document.createElement('div');div.innerHTML=SearchText.separateBlocks(html);
+    // The expanded sections below have their own search records and anchors.
+    const baseHtml=html.replace(/<!--guide-extra-->[\s\S]*?<!--\/guide-extra-->/g,' ');
+    const div=document.createElement('div');div.innerHTML=SearchText.separateBlocks(baseHtml);
     const pageHeading=div.querySelector('h1,h2')?.textContent;
     div.querySelectorAll('article.feature-card,aside.feature-card').forEach((a,i)=>{
       const h=a.querySelector('h3,.eyebrow');
@@ -852,7 +1110,16 @@ function searchIndex() {
       result.push({type:view==='evidence'?'Evidence & limits':'Overview',title:view==='overview'&&i===0?pageHeading:a.dataset?.searchTitle||(h?h.textContent:'Project overview'),aliases:[i===0?pageHeading:null,sectionHeading].filter(Boolean),text:a.textContent,summary:[...a.querySelectorAll('p')].map(p=>p.textContent).join(' '),metadata,route});
     });
   }
-  if (typeof PaperSearchData !== 'undefined') result.push(...PaperSearchData);
+  for (const {anchor:key,path,label,title,entries} of GuideData.groups) {
+    const href=path+'#'+key;
+    const text=entries.map(entry=>entry.text).join(' ');
+    const summary=entries.find(entry=>entry.text)?.text;
+    result.push({type:label,title,text,summary,entries,path,route:href,href});
+  }
+  for (const {number,title,text} of GuideData.sources) {
+    const href='sources/#csb-source-'+number;
+    result.push({type:'Sources',title,text,sourceNumber:number,route:href,href});
+  }
   indexCache=result;return result;
 }
 function highlight(text, words) {
@@ -868,11 +1135,12 @@ const searchSummaryRoutes = Object.freeze({funding:'evidence/6',netting:'alterna
 // substring triggers: a speaker name, date or quotation added to a query keeps
 // the ordinary relevance rules. No claims or keywords are added to source text.
 const searchQuestions = Object.freeze([
-  {queries:['delay','delays','project delays','why so long','why is it taking so long','why has it taken so long','why is the fence still there','why is the temporary fence still there',"why haven't they finished",'why have they not finished',"why isn't it finished",'why is it not finished'],routes:['overview/0','paper/delays/','evidence/5']},
+  {queries:['the fence everyone can see'],routes:['overview/0'],homepage:true},
+  {queries:['delay','delays','project delays','why so long','why is it taking so long','why has it taken so long','why is the fence still there','why is the temporary fence still there',"why haven't they finished",'why have they not finished',"why isn't it finished",'why is it not finished'],routes:['overview/0','timeline/#delays-design-and-funding','evidence/5']},
   {queries:['displacement','displacement effect','move elsewhere','would deaths move elsewhere','do deaths move elsewhere','will people just go somewhere else','they will go somewhere else','substitution'],routes:['evidence/2'],relatedQuery:'displacement'},
   {queries:['do barriers work','do suicide barriers work','does a barrier work','do fences work','barrier effectiveness','barriers effectiveness','why would a barrier help','means restriction','does fencing save lives'],routes:['evidence/1','evidence/2','evidence/3']},
   {queries:['where did the money go','money spent','how much has been spent','who is paying','how much did this cost','how much does it cost','how much will it cost','what is the cost','how much has it cost','who is paying for this','who is paying for it','who pays for this','where is the money coming from'],routes:['evidence/6'],relatedQuery:'funding'},
-  {queries:['current status','what happens next','when will it be finished','when will the fence come down','when are they taking the fence down','when is the fence coming down','when will the project be finished','when will it be done','what is the current status','what is next','when will construction start'],routes:['overview/0','paper/forecasts/']},
+  {queries:['current status','what happens next','when will it be finished','when will the fence come down','when are they taking the fence down','when is the fence coming down','when will the project be finished','when will it be done','what is the current status','what is next','when will construction start'],routes:['overview/0','timeline/#schedule-forecasts']},
   {queries:['who decides','who decides what','who approves the design','who is responsible'],routes:['timeline/who-decides']},
   {queries:['net','nets','why not a net','why not netting'],routes:['alternatives/netting'],relatedQuery:'netting'},
   {queries:['guard','guards','security guard','security guards'],routes:['alternatives/staffing'],relatedQuery:'patrols'},
@@ -906,11 +1174,10 @@ function rankedSearchResults(query) {
     const position=explanations.indexOf(item.route);
     const relatedScore=relatedQuery?SearchText.score(item,SearchText.terms(relatedQuery),relatedQuery):0;
     const score=Math.max(SearchText.score(item,words,literalQuery),relatedScore)+(position<0?0:(explanations.length-position)*1000);
-    const result=item.type==='Paper'?SearchText.paperResult(item,words,query):{...item};
-    if(position>=0)result.explanationMatch=true;
-    if(position>=0&&item.type==='Paper'){
-      result.href=item.path+'#paper-top';
-      result.summary=item.passages.find(p=>p.text.length>100)?.text||item.title;
+    const result=score>0 && item.entries && position<0 ? SearchText.guideResult(item,words,literalQuery) : {...item};
+    if(position>=0){
+      result.explanationMatch=true;
+      if(group.homepage)result.href='';
     }
     return {item:result,score};
   }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score || (preferred ? Number(b.item.route===preferred)-Number(a.item.route===preferred) : 0));
@@ -918,23 +1185,43 @@ function rankedSearchResults(query) {
 function searchRecoveryLinks(){return `<nav class="section-jumps" aria-label="Browse topics after an unsuccessful search">${[['evidence/funding','Funding'],['overview/0','Project status'],['alternatives/gallery','Designs'],['evidence/local-counts','Death counts'],['meetings','Meeting records']].map(([route,label])=>`<a href="${esc(routeHref(route))}" data-route="${esc(route)}">${label}</a>`).join('')}</nav>`;}
 function searchView(query) {
   const words=SearchText.terms(query);
-  const heading=head('','Search this site','Search the guide and paper by topic, name, date, filename, decision, or phrase. Paper results are grouped by chapter. Select a result to read the matching passage. Search does not cover the contents of linked reports, articles, or recordings.')+`<form id="results-search-form" class="search-form results-search" role="search" aria-label="Search results"><label for="results-search-input">Search terms</label><div class="search-controls"><input id="results-search-input" name="q" type="search" maxlength="200" placeholder="Topic or name" enterkeyhint="search" value="${esc(query)}"><button type="submit">Search</button></div></form>`;
+  const heading=head('','Search this site','')+`<form id="results-search-form" class="search-form results-search" role="search" aria-label="Search results"><label for="results-search-input">Search terms</label><div class="search-controls"><input id="results-search-input" name="q" type="search" maxlength="200" placeholder="Topic or name" enterkeyhint="search" value="${esc(query)}"><button type="submit">Search</button></div></form><p class="search-scope">Search the guide and its source notes by name, date or topic. Search does not cover the contents of linked reports, articles or recordings.</p>`;
   if (!words.length) return heading+'<p class="search-empty">Try <button class="inline-search" data-query="netting">netting</button>, <button class="inline-search" data-query="funding">funding</button>, or <button class="inline-search" data-query="Madison">Madison</button>.</p>';
   const matches=rankedSearchResults(query);
   const count=`${matches.length} ${matches.length===1?'result':'results'} for “${query}”`;
-  return heading+`<p class="result-count" role="status">${esc(count)}</p>`+(matches.length?`<ol class="search-results">${matches.map(({item})=>{const excerptWords=item.titleMatch?[]:words;const preview=SearchText.preview(item,excerptWords);return `<li><p class="result-type">${esc(item.type)}</p><h3><a ${item.type==='Paper'?'':'data-route="'+esc(item.route)+'"'} href="${esc(item.type==='Paper'?siteBase+item.href:routeHref(item.route))}">${highlight(item.title,words)}</a></h3>${item.metadata?`<p class="result-meta">${item.metadata.map(text=>highlight(text,words)).join(' · ')}</p>`:''}<p class="result-excerpt">${preview.label?`<span class="result-excerpt-label">${esc(preview.label)}: </span>`:''}${highlight(preview.text,excerptWords)}</p></li>`;}).join('')}</ol>`:`<div class="search-empty"><p>We couldn’t find a match in the guide or paper. Try fewer words, or browse a topic below.</p>${searchRecoveryLinks()}</div>`);
+  const status=`<p class="result-count" role="status">${esc(count)}</p>`;
+  if (!matches.length) return heading+status+`<div class="search-empty"><p>We couldn’t find a match. Try fewer words, or browse a topic below.</p>${searchRecoveryLinks()}</div>`;
+  const results=matches.map(({item})=>{
+    const preview=SearchText.preview(item,words);
+    const link=item.href===undefined
+      ? `data-route="${esc(item.route)}" href="${esc(routeHref(item.route))}"`
+      : `data-guide-result href="${esc(siteBase+item.href)}"`;
+    return `<li><p class="result-type">${esc(item.type)}</p><h3><a ${link}>${highlight(item.title,words)}</a></h3>${item.metadata?`<p class="result-meta">${item.metadata.map(text=>highlight(text,words)).join(' · ')}</p>`:''}<p class="result-excerpt">${preview.label?`<span class="result-excerpt-label">${esc(preview.label)}: </span>`:''}${highlight(preview.text,words)}</p></li>`;
+  });
+  return heading+status+`<ol class="search-results">${results.join('')}</ol>`;
 }
+// Keep the search return link when following a native section or source URL.
+// Modified clicks and opening the link in another tab still use its real href.
+content.addEventListener('click',event=>{
+  if(event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button>0)return;
+  const link=event.target.closest('a[data-guide-result]');
+  if(!link)return;
+  event.preventDefault();
+  returnQuery=readRoute().query;
+  history.pushState(null,'',link.getAttribute('href'));
+  render(true);
+});
 function readRoute() {
   const relative=(location.pathname||siteBase).slice(siteBase.length).replace(/index\.html$/,'').replace(/\/$/,'');
   const [slug,topic]=relative.split('/');
   const pathView=Object.keys(sectionPaths).find(key=>sectionPaths[key]===slug)||'overview';
   const fallback=pathView+(pathView==='alternatives'&&Object.hasOwn(topics,topic)?'/'+topic:'');
   const hash=(location.hash||'').slice(1);
-  const legacy=Object.hasOwn(sectionPaths,hash.split(/[/?]/)[0]);
+  const legacy=hash!=='sources'&&Object.hasOwn(sectionPaths,hash.split(/[/?]/)[0]);
   const [path,queryString='']=(legacy?hash:fallback).split('?');
   const [raw,arg,detail]=path.split('/');
   const view=Object.hasOwn(sectionPaths,raw)?raw:'overview';
-  const params=new URLSearchParams(queryString);
+  const params=new URLSearchParams(queryString || (view==='search'||view==='speakers'?location.search:''));
   const filter=Object.hasOwn(speakerTopics,params.get('topic'))?params.get('topic'):'all';
   const year=(view==='news'?newsRecords:meetingRecords).some(m=>m.date.slice(0,4)===params.get('year'))?params.get('year'):'all';
   const order=params.get('order')==='newest'?'newest':'oldest';
@@ -950,17 +1237,28 @@ function aboutView() {
       <p>${aboutIdentity}</p>
       <h2 id="corrections" class="scroll-focus" tabindex="-1">Questions or corrections</h2>
       <p>${aboutContact} <a href="mailto:contact@coloradostreetbridgeproject.com">contact@coloradostreetbridgeproject.com</a>.</p>
+      ${extras('dedication')}
     </div>`;
 }
-function forecastComparison(){return `<section aria-labelledby="forecast-heading"><h2 id="forecast-heading">Planned dates and what happened next</h2><div class="forecast-table" role="region" aria-label="Schedule comparison" tabindex="0"><table role="table" aria-labelledby="forecast-heading"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">What was planned</th><th role="columnheader" scope="col">What happened next</th></tr></thead><tbody role="rowgroup">
-<tr><th scope="row">In May 2019, Public Works expected to ask the City Council to approve the barrier concept in December 2019. Construction could begin in August 2020 if the City approved additional funding.</th><td>Mockups reached the committee in August 2021, but no permanent design was selected. ${link('May 2019 report · p. 4',urls.r2019+'#page=4')} ${link('August 2021 report',urls.r2021)}</td></tr>
-<tr><th scope="row">In September 2022, staff expected to return to the Public Safety Committee in September 2023. In February 2023, staff expected to return by the end of 2023.</th><td>New designs were presented on November 15, 2023, after the original target but within the revised schedule. ${link('September 2022 report · p. 3',urls.r2022+'#page=3')} ${link('February 2023 newsletter · p. 2',urls.rfp)} ${link('November 2023 presentation',urls.p2023)}</td></tr>
-<tr><th scope="row">The fiscal year 2026 year-end report listed June 30, 2028 as the target completion date for the design-phase project.</th><td>The fiscal year 2027 first-quarter report listed the phase as “Planning” and gave December 31, 2027, as the target for the same project. Presentation dates and the design and construction schedule remained open. Construction funding remained unidentified. ${link('Year-end project row · PDF p. 184',urls.q426)} ${link('First-quarter project row · PDF p. 77',urls.q127)}</td></tr>
-</tbody></table></div><p><a href="${esc(siteBase)}paper/forecasts/">Compare the project forecasts</a></p></section>`.replaceAll('<tr><th scope="row">','<tr role="row"><th role="rowheader" scope="row"><span class="forecast-cell-label" aria-hidden="true">What was planned</span>').replaceAll('<td>','<td role="cell"><span class="forecast-cell-label" aria-hidden="true">What happened next</span>');}
+function forecastComparison(){
+  const {anchor:key,title,entries}=GuideData.groups.find(g=>g.slot==='forecasts');
+  const links={
+    0:`${link('May 2019 report · p. 4',urls.r2019+'#page=4')} ${link('August 2021 report · p. 2',urls.r2021+'#page=2')}`,
+    2:`${link('September 2022 report · p. 3',urls.r2022+'#page=3')} ${link('February 2023 newsletter · p. 2',urls.rfp)} ${link('November 2023 presentation',urls.p2023)}`,
+    3:`${link('August 2023 schedule · slide 42',august2023Schedule)} ${link('December 5 recording · 24:21',urls.dec2023Forecast)} ${link('July 2024 minutes · p. 3',urls.m2024+'#page=3')}`,
+    8:`${link('Year-end project row · PDF p. 184',urls.q426)} ${link('First-quarter project row · PDF p. 77',urls.q127)}`
+  };
+  const rows=[];
+  for(let i=1;i<entries.length;i+=2){
+    const cell=(entry,label)=>`<span class="forecast-cell-label" aria-hidden="true">${label}</span><span id="${entry.ids[0]}" class="scroll-focus">${passageAnchors(entry)}${esc(entry.text)}${guideCites(entry)}</span>`;
+    rows.push(`<tr role="row"><th role="rowheader" scope="row">${cell(entries[i],'What was planned')}</th><td role="cell">${cell(entries[i+1],'What happened next')} ${links[rows.length]||''}</td></tr>`);
+  }
+  return `<section id="${key}" class="scroll-focus" aria-labelledby="forecast-heading"><h2 id="forecast-heading" class="scroll-focus" tabindex="-1">${esc(title)}</h2>${guideEntry(entries[0])}<div class="forecast-table" role="region" aria-label="Schedule comparison" tabindex="0"><table role="table" aria-labelledby="forecast-heading"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">What was planned</th><th role="columnheader" scope="col">What happened next</th></tr></thead><tbody role="rowgroup">${rows.join('')}</tbody></table></div></section>`;
+}
 function viewMarkup({view,arg,filter='all',year='all',order='oldest',query=''}) {
   const topic=Object.hasOwn(topics,arg)?arg:'netting';
   const person=arg==='other'||Object.hasOwn(speakerDirectory,arg)?arg:'all';
-  let markup=view==='overview'?overview():view==='timeline'?timelineView():view==='alternatives'?alternatives(Object.hasOwn(topics,arg)?arg:undefined):view==='evidence'?evidence():view==='speakers'?speakerView(person,filter,year):view==='meetings'?meetingsView(year,order):view==='news'?newsView(year,order):view==='about'?aboutView():searchView(query);
+  let markup=view==='overview'?overview():view==='timeline'?timelineView():view==='alternatives'?alternatives(Object.hasOwn(topics,arg)?arg:undefined):view==='evidence'?evidence():view==='speakers'?speakerView(person,filter,year):view==='meetings'?meetingsView(year,order):view==='news'?newsView(year,order):view==='about'?aboutView():view==='sources'?sourceView():searchView(query);
   if(view!=='overview')markup=markup.replace('<h2>','<h1>').replace('</h2>','</h1>');
   if(['meetings','search'].includes(view))markup=markup.replace(/<h3([^>]*)>([\s\S]*?)<\/h3>/g,(_,attributes,text)=>`<h2${attributes}>${text}</h2>`);
   if(view==='alternatives' && Object.hasOwn(topics,arg))markup=markup.replace('<h3 id="topic-title"','<h2 id="topic-title"').replace(/(<h2 id="topic-title"[^>]*>[\s\S]*?)<\/h3>/,'$1</h2>');
@@ -971,7 +1269,7 @@ function viewMarkup({view,arg,filter='all',year='all',order='oldest',query=''}) 
 function render(focus=false) {
   const route=readRoute();
   const {view,arg,detail,query,filter,year,anchor}=route;
-  document.querySelector('.intro').hidden=view!=='overview';
+  document.getElementById('nav-sources')?.setAttribute('aria-current',view==='sources'?'page':'false');
   if(mobileView)mobileView.textContent=sectionLabels[view];
   // A longer section label can wrap. Measure it before scrolling to the target.
   syncHeaderHeight();
@@ -995,18 +1293,20 @@ function render(focus=false) {
   updateMetadata(route);
   let target=null;
   if(view==='timeline'&&arg==='who-decides')target=document.getElementById('who-decides');
+  if(view==='timeline'&&arg==='forecast-heading')target=document.getElementById('forecast-heading');
   if(view==='timeline'&&arg==='history')target=document.getElementById('bridge-history-heading');
   if(view==='evidence' && evidenceSections.includes(arg))target=document.getElementById(arg);
-  if (['timeline','evidence','overview'].includes(view) && /^(?:\d+|\d{4}-\d{2}-\d{2})$/.test(arg||'')) {
+  if ((view==='timeline' && timeline.some(t=>t.id===arg)) || (['evidence','overview'].includes(view) && /^\d+$/.test(arg||''))) {
     const items=content.querySelectorAll(view==='timeline'?'.timeline-item':'article.feature-card,aside.feature-card');
     target=view==='timeline'?[...items].find(item=>item.dataset.timelineId===arg):view==='evidence'?[...items].find(item=>item.dataset.evidenceId===arg):items[Number(arg)];
+    if(view==='evidence' && target?.hasAttribute?.('aria-labelledby') && target.parentElement?.querySelector('article')===target)target=target.parentElement;
     if(target && view==='timeline') {const d=target.querySelector('details');if(d)d.open=true;}
   }
   if(view==='speakers' && detail && speakerEntries(person,filter).some(({remark})=>remark.id===detail)) target=document.getElementById(detail);
   if(view==='meetings'&&(arg==='source-folder'||meetingRecords.some(m=>m.id===arg)))target=document.getElementById(arg);
   if(view==='news'&&newsRecords.some(n=>n.id===arg))target=document.getElementById(arg);
-  if(!target && anchor)target=document.getElementById(anchor);
-  if(target) {if(target.tagName==='DETAILS')target.open=true;let parent=target.parentElement;while(parent){if(parent.tagName==='DETAILS')parent.open=true;parent=parent.parentElement;}target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({block:'start'});}
+  if(!target && anchor)target=anchor==='site-title'?content:document.getElementById(anchor);
+  if(target) {if(target.tagName==='DETAILS')target.open=true;let parent=target.parentElement;while(parent){if(parent.tagName==='DETAILS')parent.open=true;parent=parent.parentElement;}if(target.tagName!=='A')target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({block:'start'});}
   else if(focus) {content.focus({preventScroll:true});content.scrollIntoView({block:'start'});}
 }
 let returnQuery='';
@@ -1015,8 +1315,9 @@ function navigate(path,focus=true,keepMenu=false) {
   if(previous.view==='search' && path.split(/[/?]/)[0]!=='search')returnQuery=previous.query;
   if(['overview','search'].includes(path.split(/[/?]/)[0]))returnQuery='';
   if(menuOpen&&!keepMenu){closeMenu();focus=true;}
+  if(menuOpen&&keepMenu)focus=false;
   const next=routeHref(path);
-  if((location.pathname||siteBase)+(location.hash||'')!==next)history.pushState(null,'',next);
+  if((location.pathname||siteBase)+(location.search||'')+(location.hash||'')!==next)history.pushState(null,'',next);
   render(focus);
 }
 searchForm.addEventListener('submit',e=>{e.preventDefault();navigate('search?q='+encodeURIComponent(searchInput.value.trim()));});
@@ -1026,6 +1327,8 @@ document.addEventListener('submit',e=>{
 });
 document.addEventListener('click',e=>{
   if(e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button>0)return;
+  const cite=e.target.closest('a.csb-cite');
+  if(cite){try{sessionStorage.setItem('guide-citation',cite.id);}catch{}}
   const illustration=e.target.closest('[data-enlarge-image]');
   if(illustration){if(openIllustration(illustration.dataset.enlargeImage,illustration))e.preventDefault();return;}
   const skip=e.target.closest('a.skip[href="#content"]');
@@ -1055,13 +1358,19 @@ document.addEventListener('change',e=>{
   const person=['speaker-person','other-speaker'].includes(id)?e.target.value:(route.arg==='other'||Object.hasOwn(speakerDirectory,route.arg)?route.arg:'all');
   const topic=id==='speaker-topic'?e.target.value:route.filter,year=id==='speaker-year'?e.target.value:route.year;
   const params=new URLSearchParams();if(topic!=='all')params.set('topic',topic);if(year!=='all')params.set('year',year);
-  navigate('speakers/'+person+(params.toString()?'?'+params:''),false);document.getElementById(id==='other-speaker'?'speaker-person':id).focus();
+  navigate('speakers/'+person+(params.toString()?'?'+params:''),false);
+  const controls=document.getElementById('speaker-controls');
+  if(controls?.tagName==='DETAILS')controls.open=true;
+  document.getElementById(id==='other-speaker'?'speaker-person':id).focus();
 });
 document.querySelector('.view-nav').addEventListener('keydown',e=>{
   if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(e.key))return;
   const current=e.target.closest('[data-view]');if(!current)return;e.preventDefault();
   let i=views.indexOf(current.dataset.view);i=e.key==='Home'?0:e.key==='End'?views.length-1:(i+(['ArrowRight','ArrowDown'].includes(e.key)?1:-1)+views.length)%views.length;
-  navigate(views[i],true,true);document.getElementById('tab-'+views[i]).focus({preventScroll:true});
+  navigate(views[i],true,true);
+  const selected=document.getElementById('tab-'+views[i]);
+  selected.focus({preventScroll:true});
+  selected.scrollIntoView({block:'nearest',inline:'nearest'});
 });
 addEventListener('hashchange',()=>render(true));
 addEventListener('popstate',()=>render(true));

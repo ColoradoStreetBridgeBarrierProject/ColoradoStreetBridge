@@ -8,8 +8,13 @@ const SearchText = (() => {
   // search copy, while leaving inline markup and its punctuation untouched.
   const separateBlocks = html => String(html).replace(/(<\/(?:p|h[1-6]|div|li|dt|dd|ul|ol|dl|section|article|aside|details|summary)\s*>|<br\b[^>]*>|<hr\b[^>]*>)/gi, '$1 ');
   const score = (item, words, query = words.join(' ')) => {
-    const title = matchingText([item.title, ...(item.aliases || [])].join(' '));
-    const body = matchingText(item.text);
+    // A reader looking up Source 1 should not have to sift through 10–19.
+    const lookup = normalize(query).match(/^source #?(\d+)$/);
+    if (lookup) return Number(lookup[1]) === item.sourceNumber ? 1 : 0;
+    // A source's topic is descriptive metadata. Keep it searchable alongside
+    // the note, reserving the title boost for its explicit source number.
+    const title = matchingText(item.sourceNumber ? 'Source '+item.sourceNumber : [item.title, ...(item.aliases || [])].join(' '));
+    const body = matchingText(item.sourceNumber ? item.title+' '+item.text : item.text);
     words = words.map(matchingText);
     if (!words.length || !words.every(word => (title + ' ' + body).includes(word))) return 0;
     const phrase = matchingText(query);
@@ -44,6 +49,7 @@ const SearchText = (() => {
   };
   const preview = (item, words) => {
     if (item.explanationMatch) return {label:'',text:excerpt(item.summary||item.text,[])};
+    if (item.entries) return {label:'',text:excerpt(item.summary||item.text,words)};
     if (!item.previewFields) return {label:'',text:excerpt(snippet(item,words),words)};
     // Metadata remains searchable, but does not get spliced into the prose.
     const metadata=normalize([item.title,...(item.aliases||[]),...(item.metadata||[])].join(' '));
@@ -56,16 +62,22 @@ const SearchText = (() => {
     const sentence=sentences.reduce((best,next)=>matchCount(next)>matchCount(best)?next:best,sentences[0]);
     return {label:field.label,text:excerpt(sentence,contentWords)};
   };
-  const paperResult = (item, words, query = words.join(' ')) => {
-    // A title lookup is a request for the work, before any passage-word matches.
-    if (item.work && normalize(query) === normalize(item.work.title)) {
-      return {...item,title:item.work.title,href:item.path+'#paper-top',summary:item.work.description,metadata:['By '+item.work.author],titleMatch:true};
+  // Show one result per guide section. Its excerpt and link should point at
+  // the same passage. A section-title match keeps the section's own anchor.
+  const guideResult = (item, words, query = words.join(' ')) => {
+    const phrase = matchingText(query);
+    if (phrase && matchingText(item.title).includes(phrase)) return {...item};
+    const terms = words.map(matchingText);
+    let best = null, highest = 0;
+    for (const entry of item.entries) {
+      if (!entry.text) continue;
+      const body = matchingText(entry.text);
+      const rank = terms.filter(term => body.includes(term)).length * 2 +
+        Number(terms.length > 1 && body.includes(phrase));
+      if (rank > highest) { best = entry; highest = rank; }
     }
-    const count = passage => words.filter(word => matchingText(passage.text).includes(matchingText(word))).length;
-    const rank = passage => count(passage)*10+(words.length>1 && matchingText(passage.text).includes(matchingText(query))?2:0);
-    const passage = item.passages.reduce((best, next) => rank(next) > rank(best) ? next : best, item.passages[0]);
-    const found=count(passage)>0;
-    return {...item, href:item.path+'#'+(found?passage.id:'paper-top'), summary:found?passage.text:[item.title,...item.aliases].join(' · '), metadata:['The fence everyone can see · Christopher Clark']};
+    if (!best) return {...item};
+    return {...item, href:best.ids?.[0] ? item.path+'#'+best.ids[0] : item.href, summary:best.text};
   };
-  return {normalize, terms, separateBlocks, score, snippet, excerpt, preview, paperResult};
+  return {normalize, terms, separateBlocks, score, snippet, excerpt, preview, guideResult};
 })();

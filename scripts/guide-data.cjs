@@ -1,0 +1,92 @@
+'use strict';
+const fs = require('node:fs'), path = require('node:path');
+const {secureHtml} = require('./security.cjs');
+const {passages, images, intro, notes, credits} = require('../guide/records.json');
+const labels = require('../guide/labels.json');
+const root = path.resolve(__dirname,'..');
+const groups = ['early','middle','late','themes','forecasts'].flatMap(file=>require('../guide/'+file+'.json'));
+const sections = {
+  chronology:['timeline/','Timeline'],
+  designs:['alternatives-studied/','Alternatives studied'],
+  speakers:['who-said-what/','Who said what'],
+  data:['evidence-and-limits/','Evidence & limits'],
+  conclusion:['','Overview'],dedication:['about/','About']
+};
+function destination(slot){
+  if (['netting','landscaping','staffing','technology'].includes(slot))
+    return ['alternatives-studied/'+slot+'/',slot[0].toUpperCase()+slot.slice(1)];
+  if (['history','delays','forecasts'].includes(slot)||slot.startsWith('timeline-')) return sections.chronology;
+  if (['evidence','research','surveys','funding'].includes(slot)) return sections.data;
+  if (['questions','exchanges'].includes(slot)) return sections.speakers;
+  if (!Object.hasOwn(sections,slot)) throw Error('Invalid placement '+slot);
+  return sections[slot];
+}
+function plain(html){
+  return html.replace(/<\/p>/g,' ').replace(/<[^>]*>/g,'').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
+}
+if(notes.length!==labels.length)throw Error('Missing source label');
+const sources=notes.map((html,i)=>({number:i+1,title:'Source '+(i+1)+' · '+labels[i],text:plain(html),html}));
+const seen=new Set(), keys=new Set(), figures=new Set();
+const legacy={all:{sources:'sources/'},sources:{}};
+for(const group of groups){
+  if(keys.has(group.anchor)||!/^[a-z0-9-]+$/.test(group.anchor))throw Error('Invalid key '+group.anchor);
+  keys.add(group.anchor);
+  [group.path, group.label]=destination(group.slot);
+  for(const entry of group.entries){
+    const link=group.path+'#'+entry.ids[0];
+    if(!entry.text&&!entry.covered)throw Error('Missing copy for '+link);
+    for(const image of entry.images||[]){
+      if(!images[image-1]||figures.has(image))throw Error('Check image '+image);
+      figures.add(image);
+    }
+    entry.cites=[];
+    for(const id of entry.ids){
+      if(!passages[id]||seen.has(id))throw Error('Unknown or duplicate passage '+id);
+      seen.add(id);
+      const {section,links,also=[]}=passages[id];
+      const aliases=legacy[section] ||= {};
+      for(const alias of [id,...also]){
+        aliases[alias]=link;
+        legacy.all['all-'+section+'-'+alias]=link;
+      }
+      for(const [oldId,number] of Object.entries(links)){
+        if(!sources[number-1]||!entry.text)throw Error('Missing reference at '+id);
+        const unique='ref-'+section+'-'+oldId;
+        entry.cites.push({id:unique,number});
+        // Repeated references to the same source in one paragraph use a single visible link.
+        const first=entry.cites.find(c=>c.number===number);
+        aliases[oldId]=legacy.all['all-'+section+'-'+oldId]=group.path+'#'+first.id;
+      }
+    }
+  }
+}
+if(seen.size!==Object.keys(passages).length||figures.size!==images.length)
+  throw Error('Unassigned material: '+Object.keys(passages).filter(id=>!seen.has(id)));
+const guideData={groups,sources,images,intro,credits};
+const defaults={
+  opening:'timeline/#bridge-history-heading','2017-2018':'timeline/#timeline/0','2018-2019':'timeline/#timeline/1',
+  '2021':'timeline/#timeline/4','2022':'timeline/#timeline/5','2023':'timeline/#timeline/6',
+  '2024':'timeline/#timeline/7','2025-2026':'timeline/#timeline/8',questions:'who-said-what/#questions-across-meetings',
+  forecasts:'timeline/#forecast-heading',delays:'timeline/#project-delays','where-that-leaves-pasadena':'#what-the-fence-means',
+  'in-memory':'about/#in-memory',all:'timeline/#bridge-history-heading',sources:'sources/'
+};
+for(const [slug,link] of Object.entries(defaults))legacy.all['section-'+slug]=link;
+for(const {number} of sources)legacy.all['csb-source-'+number]=legacy.sources['csb-source-'+number]='sources/#csb-source-'+number;
+function writeRedirects(){
+  // Only precomputed destinations may be opened. Never copy an arbitrary hash into a URL.
+  const js="'use strict';\nconst routes="+JSON.stringify(legacy)+";\n"+fs.readFileSync(path.join(__dirname,'legacy.js'),'utf8');
+  fs.writeFileSync(path.join(root,'guide/legacy.js'),js);
+  for(const [slug,destination] of Object.entries(defaults)){
+    const dir=slug==='opening'?'paper/':'paper/'+slug+'/';
+    const base=slug==='opening'?'../':'../../';
+    const href=base+destination;
+    const html=secureHtml('<!doctype html>\n<html lang="en" data-section="'+slug+'" data-root="'+base+'"><head><meta charset="utf-8">\n'+
+      '<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, follow">\n'+
+      '<title>Colorado Street Bridge project guide</title><link rel="canonical" href="https://coloradostreetbridgeproject.com/'+destination.split('#')[0]+'">\n'+
+      '<script defer src="'+base+'guide/legacy.js"></script></head><body><main><h1>Colorado Street Bridge project guide</h1>\n'+
+      '<p>This material is now part of the guide.</p><p><a id="destination" href="'+href+'">Continue to the guide</a></p></main></body></html>\n');
+    fs.mkdirSync(path.join(root,dir),{recursive:true});
+    fs.writeFileSync(path.join(root,dir,'index.html'),html);
+  }
+}
+module.exports={guideData,legacy,defaults,writeRedirects};
