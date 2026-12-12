@@ -72,7 +72,7 @@ for(let n=1;n<=51;n++){
   assert.equal(legacy.sources[anchor],'sources/#'+anchor);
   assert.equal(legacy.all[anchor],legacy.sources[anchor]);
   target(legacy.sources[anchor],anchor);
-  assert(notes.includes('<details id="'+anchor+'" class="csb-source scroll-focus" tabindex="-1"><summary>'));
+  assert(notes.includes('<details id="'+anchor+'" class="csb-source scroll-focus"><summary>'));
   assert.equal(notes.split('Source '+n+' · ').length-1,1,'One title for source '+n);
 }
 for(let n=1;n<=8;n++)assert(notes.includes('id="figure-'+n+'"'));
@@ -86,8 +86,17 @@ for(let n=139;n<=147;n++){
 }
 assert(new Set(Object.values(redistributed).map(link=>link.split('#')[0])).size>1,'Former closing passages should be integrated across topics');
 assert(!guideData.groups.some(g=>g.slot==='conclusion'));
-assert(page('timeline/').includes('I found no bridge record that ties the fire to a specific delay.'));
+assert(page('timeline/').includes('The bridge records reviewed do not tie the fire to a specific delay.'));
 assert(page('evidence-and-limits/').includes('Grafton Bridge'));
+assert(page('evidence-and-limits/').includes('no statistically significant difference between nets and vertical barriers'));
+const sourceText=n=>guideData.sources[n-1].text;
+assert(sourceText(31).includes('$1,336,791')&&sourceText(31).includes('consistent with that balance'));
+assert(!sourceText(31).includes('do not reconcile'));
+assert(sourceText(51).includes('December 31, 2027')&&sourceText(51).includes('no presentation dates or construction start date'));
+for(const [route,id] of [['who-said-what/','hawkesworth-bridge-funds'],['news-and-commentary/','pnow-2020-budget']]){
+  assert(notes.includes('href="../'+route+'#'+id+'"'));
+  target(route+'#'+id,'Direct source link');
+}
 for(const file of ['content.json','reader.css','sources.js','search-data.js'])assert(!fs.existsSync(path.join(root,'paper',file)));
 const code=new vm.Script(read('guide/legacy.js'));
 let tested=0;

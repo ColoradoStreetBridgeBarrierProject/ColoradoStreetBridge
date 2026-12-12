@@ -90,7 +90,11 @@ function citations(page, numbers, supplied=[]) {
   const rest=unique.slice(inlineCount).map(item=>link(...item)).join('');
   return `<div class="evidence-links">${primary}</div>${rest?`<details class="more-records"><summary>More supporting records</summary><div class="evidence-links">${rest}</div></details>`:''}`;
 }
-const head = (_n,title,description) => `<div class="section-head"><div><h2>${title}</h2>${description?'<p>'+description+'</p>':''}</div></div>`;
+const printOptions = `<div class="print-options" role="group" aria-label="Print options">
+  <button type="button" data-print="current"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/></svg>Print current view</button>
+  <button type="button" data-print="all">Print with all details</button>
+</div>`;
+const head = (_n,title,description,printable=false) => `<div class="section-head"><div><h2>${title}</h2>${description?'<p>'+description+'</p>':''}${printable?printOptions:''}</div></div>`;
 
 const topics = {
   netting: {
@@ -141,7 +145,7 @@ const topics = {
       {date:'Aug 2021',title:'Gordo suggests a role for guides',text:'Hampton asked what it would cost to have two people on duty around the clock. Mayor Victor Gordo suggested guides who could keep watch, report concerns and tell visitors about the bridge. He also asked staff to study how guides could work alongside a barrier.',
         groups:['guides-and-patrols-2021'],refs:'11',remarks:['hampton-24-hours','mermell-staffing','gordo-host-program','gordo-hybrid']},
       {date:'Nov 2023',title:'Gordo asks about different teams by day and night',text:'Gordo returned to his 2021 proposal. He asked about docents or volunteers during the day, Park Safety specialists in the evening and trained security at night. City Engineer Kris Markarian said covering the whole bridge would take several people.',
-        groups:['day-and-night-coverage-2023'],refs:'15',links:[['Recording · Shift options at 00:51:10',urls.v2023]],remarks:['markarian-staffing','gordo-staffing','madison-response','gordo-presence']},
+        groups:['day-and-night-coverage-2023'],refs:'15',links:[['Shift options · Open the recording, then skip to 00:51:10',urls.v2023]],remarks:['markarian-staffing','gordo-staffing','madison-response','gordo-presence']},
       {date:'Jul 2024',title:'Staff put a yearly cost on 24-hour patrols',text:'Staff estimated at least $600,000 a year for private security or about $1.16 million for law enforcement. Training and mental health support would cost extra.',
         note:'The Public Safety Committee requested this review in November 2023. Each estimate covered one type of patrol for all shifts.',refs:'16',links:[['Patrol cost estimates · slide 22',urls.p2024+'#page=22']]},
       {date:'Jul 2024',title:'Jones asks why staff ruled out patrols alone',text:'Councilmember Justin Jones asked whether staff were concerned about cost or effectiveness. Markarian said both. Hampton still wanted the committee to consider continuous patrols.',
@@ -245,8 +249,8 @@ const projectTimeline = [
       ['At the April 20, 2026 joint meeting of the Finance Committee and City Council, Councilmember Rick Cole asked whether the remaining money would pay for a finished barrier. City Engineer Brent Maue said it would cover the design. Construction would need separate funding.', ['the remaining money', 'cole-spending-and-completion'], ['cover the design', 'maue-design-not-construction']]
     ],
     result:'June 2028 was a design-phase target. It was not a funded construction-completion commitment.',page:19,refs:'26',links:[['Year-end project row · p. 184',urls.q426]]},
-  {id:'2026-11-10-finance',date:'Nov 2026',title:'The City revises the design target to December 2027',text:'The City moved its target for finishing the design phase from June 30, 2028, to December 31, 2027. The report posted for the November 10 Finance Committee meeting listed project 73324 under “Planning.” Staff still needed guidance on which design to pursue. The report gave no dates for presentations. The City gave no date to start building the barrier.',result:'The staff report left presentation dates and the design and construction schedule open.',links:[['First-quarter project row · PDF p. 77',urls.q127],['Earlier year-end project row · PDF p. 184',urls.q426]]},
-  {id:'9',date:'Reviewed record',title:'What still needs to happen?',text:'The City funded design work. The records I reviewed through November 6, 2026, give no date for the next decision. They show no final design approval, construction funding or construction contract.',result:'This describes the reviewed records. It is not a new live-status check.',page:20,refs:'26–28, 31, 34',links:[['City project page',urls.project],['April 2026 funding discussion',urls.v2026],['November 2023 presentation · PDF p. 34 · Design review',urls.p2023+'#page=34'],['August 2021 report · PDF p. 4 · Next steps',urls.r2021+'#page=4']]}
+  {id:'2026-11-10-finance',date:'Nov 2026',title:'The City revises the design target to December 2027',text:'The City moved its target for finishing the design phase from June 30, 2028, to December 31, 2027. The report posted for the November 10 Finance Committee meeting listed project 73324 under “Planning.” Staff still needed guidance on which design to pursue. The report gave no dates for presentations. The City gave no date to start building the barrier.',result:'The target covers design. The report gave no presentation dates or construction start date.',links:[['First-quarter project row · PDF p. 77',urls.q127],['Earlier year-end project row · PDF p. 184',urls.q426]]},
+  {id:'9',date:'As of Nov. 6, 2026',title:'What still needs to happen?',text:'The City funded design work. The records reviewed through November 6, 2026, give no date for the next decision. They show no final design approval, construction funding or construction contract.',result:'This describes the reviewed records. It is not a new live-status check.',page:20,refs:'26–28, 31, 34',links:[['City project page',urls.project],['April 2026 funding discussion',urls.v2026],['November 2023 presentation · PDF p. 34 · Design review',urls.p2023+'#page=34'],['August 2021 report · PDF p. 4 · Next steps',urls.r2021+'#page=4']]}
 ];
 
 // Explicit IDs keep every published numeric timeline URL stable after future insertions.
@@ -293,14 +297,15 @@ function guideEntry(entry) {
   if(!entry.text)return `<span ${attrs}>${anchors}</span>`;
   const text=esc(entry.text)+guideCites(entry);
   if(!entry.images)return `<p ${attrs}>${anchors}${text}</p>`;
-  return guideFigure(entry,attrs,anchors,text,'eager');
+  return guideFigure(entry,attrs,anchors,text);
 }
-function guideFigure(entry,attrs,anchors,text,loading) {
+// Load guide illustrations even inside closed disclosures so native print has the images ready.
+function guideFigure(entry,attrs,anchors,text) {
   const figure=[1,2,2,3,4,5,6,7,8,8][entry.images[0]-1];
   const illustrations=entry.images.map(n=>{
     const {file,alt,width,height}=GuideData.images[n-1];
     const image=esc(siteBase+'assets/paper/'+file);
-    return `<a href="${image}" target="_blank" rel="noopener noreferrer"><img src="${image}" width="${width}" height="${height}" loading="${loading}" decoding="async" alt="${esc(alt)}"><span>Open full image ↗</span></a>`;
+    return `<a href="${image}" target="_blank" rel="noopener noreferrer"><img src="${image}" width="${width}" height="${height}" loading="eager" decoding="async" alt="${esc(alt)}"><span>Open full image ↗</span></a>`;
   }).join('');
   const details=figure===6?mockupDetails(esc(siteBase+'assets/paper/image-07.webp')):'';
   return `<figure ${attrs}>${anchors}${illustrations}<figcaption>${text} <a href="${esc(siteBase)}sources/#figure-${figure}">Figure ${figure} credit</a></figcaption></figure>${details}`;
@@ -324,6 +329,7 @@ const sourceHelp='Follow a link to read the original record or listen to a meeti
 function sourceView(){
   const {groups,sources,intro,credits}=GuideData;
   const local=html=>html.replaceAll('href="#csb-source-',`href="${esc(siteBase)}sources/#csb-source-`)
+    .replaceAll('href="https://coloradostreetbridgeproject.com/who-said-what/',`href="${esc(siteBase)}who-said-what/`)
     .replaceAll('href="https://coloradostreetbridgeproject.com/preserved-records/',`href="${esc(siteBase)}preserved-records/`);
   const citeMap=new Map();
   for(const group of groups)for(const entry of group.entries){
@@ -335,6 +341,8 @@ function sourceView(){
       citeMap.get(cite.number).push({id:cite.id,path:group.path,title:group.title,text:entry.text});
     }
   }
+  // The news directory links to this note outside the numbered guide passages.
+  citeMap.get(47).push({id:'pnow-2020-budget',path:'news-and-commentary/',title:'News & commentary',text:'April 20, 2020 · '+newsHeadings['pnow-2020-budget']});
   let from;
   try {from=sessionStorage.getItem('guide-citation');}catch{}
   const notes=sources.map(({number,title,html})=>{
@@ -342,8 +350,8 @@ function sourceView(){
     const previous=refs.find(ref=>ref.id===from);
     const back=previous?`<p class="source-back"><a href="${esc(siteBase+previous.path)}#${previous.id}">← Return to passage</a></p>`:'';
     const links=refs.map(ref=>`<li><a href="${esc(siteBase+ref.path)}#${ref.id}">${esc(ref.title)} · ${esc(ref.text.length>94?ref.text.slice(0,94).replace(/\s+\S*$/,'')+'…':ref.text)}</a></li>`).join('');
-    const passages=refs.length?`<details class="source-passages"><summary>Where this record is used (${refs.length})</summary><ul>${links}</ul></details>`:'';
-    return `<details id="csb-source-${number}" class="csb-source scroll-focus" tabindex="-1"><summary>${esc(title)}</summary>${back}${local(html)}${passages}</details>`;
+    const passages=refs.length?`<details class="source-passages"><summary>Selected passages (${refs.length})</summary><ul>${links}</ul></details>`:'';
+    return `<details id="csb-source-${number}" class="csb-source scroll-focus"><summary>${esc(title)}</summary>${back}${local(html)}${passages}</details>`;
   }).join('');
   let n=0;
   const illustrated=groups.flatMap(g=>g.entries.filter(e=>e.images).map(e=>({n:e.images[0],href:siteBase+g.path+'#'+e.ids[0]}))).sort((a,b)=>a.n-b.n);
@@ -351,21 +359,21 @@ function sourceView(){
     const item=illustrated[n++];
     return `<h3 id="figure-${number}" class="scroll-focus" tabindex="-1"><a href="${esc(item.href)}">Figure ${number}</a></h3>`;
   });
-  return head('','Sources','Choose a source to see the original record and where the guide uses it.')+
+  return head('','Sources','Choose a source to see the original record and where the guide uses it.',true)+
     `<div class="source-notes">
-    <details class="guide-detail" id="using-sources" tabindex="-1"><summary>How I checked these records and what I couldn’t verify</summary><p>${esc(sourceHelp)}</p><p>I reviewed the project records through ${formatDate(reviewDates.baseline)}. I’ve dated later additions and checks separately.</p>${local(intro)}</details>
+    <details class="guide-detail" id="using-sources"><summary>How to use the sources</summary><p>${esc(sourceHelp)}</p><p>The full review covers project records through ${formatDate(reviewDates.baseline)}. Later additions and checks carry their own dates.</p>${local(intro)}</details>
     <p class="quick-links"><a href="${esc(siteBase)}sources/#illustrations">Illustration sources</a></p>${notes}<section id="illustrations" class="scroll-focus" tabindex="-1">${figures}</section></div>`;
 }
 
 // Reuse the history images, captions and credits. Passage IDs stay on Bridge history.
 function timelineIllustration(id){
   const entry=GuideData.groups.find(g=>g.anchor==='earlier-fences').entries.find(e=>e.ids.includes(id));
-  return guideFigure(entry,'class="guide-passage"','',esc(entry.text),'lazy');
+  return guideFigure(entry,'class="guide-passage"','',esc(entry.text));
 }
 function timelineView(){
   const path=esc(routeHref('timeline'));
   const years=Array.from(firstByYear.keys(),year=>`<a href="${path}#year-${year}">${year}</a>`).join('');
-  return head('02','Project timeline',`Pasadena has debated how to protect people at the bridge since the 1930s. Ideas such as <a href="${esc(routeHref('alternatives/landscaping'))}" data-route="alternatives/landscaping">planting trees</a> and <a href="${esc(routeHref('alternatives/staffing'))}" data-route="alternatives/staffing">adding patrols</a> came up in both 2017 and 2024.`)+
+  return head('02','Project timeline',`Pasadena has debated how to protect people at the bridge since the 1930s. Officials discussed <a href="${esc(routeHref('alternatives/landscaping'))}" data-route="alternatives/landscaping">landscaping</a> and <a href="${esc(routeHref('alternatives/staffing'))}" data-route="alternatives/staffing">patrols</a> in both 2017 and 2024.`,true)+
     `<nav class="timeline-shortcuts" aria-label="Jump to a year or topic">
       <div class="timeline-years">${years}</div>
       <div class="timeline-topics"><a href="${path}#early-safety">Before 2017</a><a href="${path}#forecast-heading">Schedule changes</a><a href="${path}#project-delays">Delays</a></div>
@@ -424,7 +432,7 @@ function overview(){return `
       <h2>Why did the City extend the fence?</h2>
       <div>
         <p>In April 2018, the City Council voted unanimously to pursue a permanent barrier.</p>
-        <p>Four people died by suicide at the bridge in the first eight months of 2018. On September 2, first responders spent hours helping another person to safety. The City Manager then ordered emergency fencing for the rest of the bridge.</p>
+        <p>Four people died by suicide at the bridge in the first eight months of 2018. On August 27, Public Works asked for a bid to extend the fence. On September 2, first responders spent hours helping another person to safety. The City Manager then ordered emergency fencing for the rest of the bridge.</p>
         <div class="overview-links"><a href="${esc(routeHref('timeline/0'))}" data-route="timeline/0">The 2017 fence</a><a href="${esc(routeHref('timeline/2'))}" data-route="timeline/2">The emergency order</a><a href="${esc(routeHref('evidence/research'))}" data-route="evidence/research">How barriers can help</a></div>
       </div>
     </section>
@@ -540,13 +548,13 @@ function alternatives(key){
 function localCounts(){return `<section class="evidence-section" id="local-counts" tabindex="-1"><h2 id="counts-title">What do the Pasadena records show?</h2>
 <article data-evidence-id="9" data-search-title="Local death counts and gaps in the record" aria-labelledby="counts-title" class="feature-card wide">
 <p>The records do not give a complete total for deaths at the bridge since the temporary fence went up. Police recorded two deaths by suicide in 2016 and ten in 2017. Pasadena fenced the seating areas in 2017 and extended the fence in September 2018. The annual counts for 2017 and 2018 each include months before and after the work.</p>
-<p>The police table ends on June 13, 2021. Police Lieutenant Brad May later gave counts for 2022 and part of 2023. I found no counts for 2024 through 2026 in the records I reviewed.</p>
+<p>The police table ends on June 13, 2021. Police Lieutenant Brad May later gave counts for 2022 and part of 2023. The records reviewed give no counts for 2024 through 2026.</p>
 <table class="local-counts-table"><caption>Police Department table presented August 18, 2021</caption><thead><tr><th scope="col">Year or period</th><th scope="col">Deaths</th></tr></thead><tbody><tr><th scope="row">2015</th><td>4</td></tr><tr><th scope="row">2016</th><td>2</td></tr><tr><th scope="row">2017</th><td>10</td></tr><tr><th scope="row">2018</th><td>4</td></tr><tr><th scope="row">2019</th><td>1</td></tr><tr><th scope="row">2020</th><td>0</td></tr><tr><th scope="row">2021 through June 13 only</th><td>1</td></tr></tbody></table>
 <p class="quiet">The table covers January 1, 2015 through June 13, 2021. Its last row is not a full-year 2021 count.</p>
 <p>The ${link('September 2018 Public Works report',urls.fenceReport2018+'#page=1')} lists nine deaths in 2017. The later police table lists ten. The records don’t explain the difference. This guide uses the police count. <a href="${esc(siteBase)}sources/#csb-source-3">See both accounts in Source 3</a>.</p>
 <p>${link('2021 staff report · Police tables · p. 2',urls.r2021+'#page=2')} ${link('Transcribed death and incident tables',urls.transcriptions+'#police-2021')}</p>
 <table class="local-counts-table"><caption>Counts reported to the Public Safety Committee on November 15, 2023</caption><thead><tr><th scope="col">Year or period reported</th><th scope="col">Deaths reported</th></tr></thead><tbody><tr><th scope="row">2022</th><td>4</td></tr><tr><th scope="row">2023 as of the November 15 meeting</th><td>2</td></tr></tbody></table>
-<p>May distinguished deaths from attempts. Public Works Director Tony Olmos repeated the figures later in the meeting and confirmed they referred to the bridge.</p><p>${link('May’s oral update · go to 00:25:22',urls.v2023)} ${link('Olmos’s clarification · go to 00:56:12',urls.v2023)}</p>
+<p>May distinguished deaths from attempts. Public Works Director Tony Olmos repeated the figures later in the meeting and confirmed they referred to the bridge.</p><p>${link('May’s oral update · Open the recording, then skip to 00:25:22',urls.v2023)} ${link('Olmos’s clarification · Open the recording, then skip to 00:56:12',urls.v2023)}</p>
 <p class="quiet">The figures and approximate times were checked against the official recording. Adding the report’s separate incident categories to the death counts would give a misleading total.</p></article>${extras('local-counts')}</section>`;}
 
 function evidence(){return head('04','What does the evidence tell us?','Compare local records with research on how barriers can help.')+`
@@ -563,7 +571,7 @@ ${citations(18,'19, 29',[['Bennewith, Nowers & Gunnell · 2011 · European Journ
 ${citations(32,'30',[['Bloor Viaduct follow-up · 2025','https://pmc.ncbi.nlm.nih.gov/articles/PMC11562882/'],['2025 review',urls.too]])}</article>${extras('research')}</section>
 <section class="evidence-section" id="design-criteria" tabindex="-1"><h2 id="design-criteria-title">Can research tell Pasadena which design to choose?</h2>
 <article data-evidence-id="3" data-search-title="Choosing a design for Pasadena" aria-labelledby="design-criteria-title" class="feature-card">
-<p>The Swiss study the City cited in its early presentations grouped complete vertical barriers and nets together. It couldn’t tell us whether one worked better than the other.</p>
+<p>The Swiss study Pasadena cited found no statistically significant difference between nets and vertical barriers. That doesn’t prove they work equally well. The researchers found larger reductions in deaths where protection covered the entire site.</p>
 <p>Pasadena also considered how each design would look, how crews could build it and how it might affect emergency responders. In 2024, engineers still had questions about using netting at this bridge.</p>
 ${citations(26,'5, 16–17',[['Swiss study',urls.hemmer],['Preliminary assessment · p. 37',urls.p2024+'#page=37']])}</article>
 <article data-evidence-id="0" class="feature-card wide"><h3>Height depends on the measurement point</h3><p>In April 2018, the task force recommended a minimum height of 7 feet 6 inches above the highest foothold. The City FAQ, checked ${formatDate(reviewDates.heightFAQ)}, describes a range of 8 to 11 feet above the nearest toehold. It says the designs the City presented use 10 feet.</p>
@@ -571,12 +579,12 @@ ${citations(26,'5, 16–17',[['Swiss study',urls.hemmer],['Preliminary assessmen
 </div>`;}
 
 function surveysView(){
-  return head('','What did people say in the surveys?','Pasadena asked for feedback on barrier designs in 2021 and 2024.')+`
+  return head('','What did people say in the surveys?','Pasadena asked for feedback on barrier designs in 2021 and again in 2023–2024.')+`
 <div class="evidence-copy"><section class="evidence-section" id="surveys" aria-labelledby="view-heading">
 <p id="survey-limits">Both surveys were voluntary. The results reflect the views of those who replied. The questions changed between surveys, so the results can’t tell us whether public opinion changed.</p>
 <article data-evidence-id="8" data-search-title="2021 survey results" aria-labelledby="survey-2021-title" aria-describedby="survey-limits" class="feature-card wide">
 <h2 id="survey-2021-title"><span id="surveys/8" class="route-anchor">2021 survey results</span></h2>
-<p>The City received 2,268 responses. Of the 1,038 people who ranked the designs, 462 (44.5%) put Option B first. That design curved inward along the entire bridge.</p>
+<p>From March 4 to May 31, 2021, the City received 2,268 responses. Of the 1,038 people who ranked the designs, 462 (44.5%) put Option B first. That design curved inward along the entire bridge.</p>
 <div class="ranking-scroll" tabindex="0" role="region" aria-label="2021 design rankings">
 <table class="survey-table"><caption>Design rankings from 1,038 respondents</caption><thead><tr><th scope="col">Design</th><th scope="col">First choice</th><th scope="col">Share</th></tr></thead><tbody><tr><th scope="row">Curved-curved mesh (Option B)</th><td>462</td><td>44.5%</td></tr><tr><th scope="row">Pickets (Option C)</th><td>360</td><td>34.7%</td></tr><tr><th scope="row">Curved-straight mesh (Option A)</th><td>216</td><td>20.8%</td></tr></tbody></table>
 </div>
@@ -584,7 +592,7 @@ function surveysView(){
 <p>On April 20, 2021, the Historic Preservation Commission voted to recommend Option B with changes. Eight members voted in favor, none voted against and one was absent. The commission’s role was advisory.</p>
 ${citations(9,'9',[['Public Safety · August 18, 2021 · Survey · PDF p. 3',urls.r2021+'#page=3'],['Historic Preservation · April 20, 2021 · Minutes · PDF p. 2',urls.hpc2021],['Survey table',urls.transcriptions+'#survey-2021']])}${extras('surveys','rankings-and-comments-2021')}</article>
 <article data-evidence-id="4" data-search-title="2024 survey results" class="feature-card" aria-labelledby="survey-2024-title" aria-describedby="survey-limits"><h2 id="survey-2024-title"><span id="surveys/4" class="route-anchor">2024 survey results</span></h2>
-<p>The City received 678 responses. The records don’t say how many people answered each question.</p>
+<p>From October 27, 2023 to February 29, 2024, the City received 678 responses. The records don’t say how many people answered each question.</p>
 <p>Among those who answered whether the bridge needed a vertical barrier, 57% said no and 43% said yes. Asked whether one would help prevent suicides, 40% said yes, 33% said no and 27% were unsure.</p>
 <p>Some people skipped the design ranking. Metal pickets ranked first for material and design. The City reported 81% support for added lighting. Separately, the Historic Preservation Commission unanimously supported lighting under the bridge railing.</p>
 <p>${link('Public Safety · July 17, 2024 · Survey summary · PDF p. 18',urls.p2024+'#page=18')} ${link('Survey charts · PDF p. 19',urls.p2024+'#page=19')} ${link('Commission feedback · PDF p. 16',urls.p2024+'#page=16')}</p>${extras('surveys','survey-education-july-2024')}</article></section></div>`;
@@ -594,10 +602,10 @@ function budgetView(){
   return head('','Project budget','')+`
 <div class="evidence-copy"><section class="evidence-section" id="funding" tabindex="-1"><h2 id="funding-title"><span id="budget/6" class="route-anchor">What has Pasadena paid for?</span></h2>
 <article data-evidence-id="6" data-search-title="Project funding and the design schedule" aria-labelledby="funding-title" class="feature-card wide">
-<p>Pasadena’s capital plan lists an approved project budget of $2,874,000 for the design phase. I found no record that the City had secured funding to build the barrier.</p>
+<p>Pasadena’s capital plan lists an approved project budget of $2,874,000 for the design phase. The records reviewed show no funding commitment for construction.</p>
 <div class="stat-pair">
   <div><span class="context">Spending through ${formatDate(financePeriod)}</span> <b>$1,475,508</b> <span>The report through September 30, 2026, showed the same budget and spending totals for project 73324.</span></div>
-  <div><span class="context">Target for the design phase</span> <b>December 31, 2027</b> <span>The first-quarter report lists the project as “Planning.” It gives no construction start date.</span></div>
+  <div><span class="context">Target for the design phase</span> <b>December 31, 2027</b> <span>The November 10, 2026 Finance Committee packet lists the project as “Planning.” Staff still needed direction on a design. The report gives no presentation dates or construction start date.</span></div>
 </div>
 <p>Pasadena used part of the design budget for temporary fencing, full-size models and public outreach. The spending total alone doesn’t show how much of the remaining money the City has already committed.</p>
 <h2>How much would construction cost?</h2>
@@ -614,7 +622,7 @@ const views = ['overview','timeline','alternatives','evidence','surveys','budget
 const sectionPaths = Object.freeze({overview:'',timeline:'timeline',alternatives:'alternatives-studied',evidence:'evidence-and-limits',surveys:'surveys',budget:'budget',history:'bridge-history',speakers:'who-said-what',meetings:'meetings-and-documents',news:'news-and-commentary',search:'search',sources:'sources'});
 const sectionLabels = Object.freeze({overview:'Overview',timeline:'Timeline',alternatives:'Alternatives studied',evidence:'Evidence & limits',surveys:'Surveys',budget:'Budget',history:'Bridge history',speakers:'Who said what',meetings:'Meetings & documents',news:'News & commentary',search:'Search results',sources:'Sources'});
 const evidenceSections = Object.freeze(['local-counts','research','design-criteria']);
-const descriptions={sources:'Read the source notes, meeting references, research and image credits for the Colorado Street Bridge project guide.',overview:'An independent guide to Pasadena’s Colorado Street Bridge barrier project, with a decision timeline and links to City records and recordings.',timeline:'Trace Pasadena’s efforts to prevent suicide at the Colorado Street Bridge from the 1930s to the current barrier project, with records and meeting excerpts.',alternatives:'Read the local reviews of netting, landscaping, staffing, and cameras for the Colorado Street Bridge.',evidence:'Compare local records for the Colorado Street Bridge with research on suicide prevention barriers.',surveys:'See the results of Pasadena’s 2021 and 2024 surveys on barrier designs for the Colorado Street Bridge.',budget:'Compare the approved design budget, spending and construction estimates for Pasadena’s Colorado Street Bridge barrier.',history:'Explore the history of the Colorado Street Bridge, its restoration and Pasadena’s early prevention efforts before 2017.',meetings:'Find the Colorado Street Bridge project’s meeting records, presentations, minutes, recordings, and preserved City documents.',news:'Read historical reporting, project coverage, interviews, and commentary about the Colorado Street Bridge.',search:'Search the Colorado Street Bridge guide and its sources by name, date or topic. JavaScript is required for search.'};
+const descriptions={sources:'Read the source notes, meeting references, research and image credits for the Colorado Street Bridge project guide.',overview:'An independent guide to Pasadena’s Colorado Street Bridge barrier project, with a decision timeline and links to City records and recordings.',timeline:'Trace Pasadena’s efforts to prevent suicide at the Colorado Street Bridge from the 1930s to the current barrier project, with records and meeting excerpts.',alternatives:'Read the local reviews of netting, landscaping, staffing, and cameras for the Colorado Street Bridge.',evidence:'Compare local records for the Colorado Street Bridge with research on suicide prevention barriers.',surveys:'See the results of Pasadena’s 2021 and 2023–2024 surveys on barrier designs for the Colorado Street Bridge.',budget:'Compare the approved design budget, spending and construction estimates for Pasadena’s Colorado Street Bridge barrier.',history:'Explore the history of the Colorado Street Bridge, its restoration and Pasadena’s early prevention efforts before 2017.',meetings:'Find the Colorado Street Bridge project’s meeting records, presentations, minutes, recordings, and preserved City documents.',news:'Read historical reporting, project coverage, interviews, and commentary about the Colorado Street Bridge.',search:'Search the Colorado Street Bridge guide and its sources by name, date or topic. JavaScript is required for search.'};
 const topicDescriptions={netting:'Follow Pasadena’s reviews of horizontal netting, engineering feasibility, and rescue access for the Colorado Street Bridge.',landscaping:'Read the Colorado Street Bridge discussions of trees, cacti, and landscaping, including the local terrain and access limits.',staffing:'Compare the Colorado Street Bridge discussions of patrols, staffing costs, response time, and the limits of continuous coverage.',technology:'Read proposals for cameras, motion detection, and ways to speak remotely with someone in crisis as possible additions to a Colorado Street Bridge barrier.'};
 function pageMetadata({view,arg}) {
   const isTopic=view==='alternatives'&&Object.hasOwn(topics,arg);
@@ -674,6 +682,7 @@ if(mobileHeader && typeof ResizeObserver!=='undefined')new ResizeObserver(syncHe
 addEventListener('resize',()=>{
   syncHeaderHeight();
   if(menuOpen && mobileHeaderHeight===0)closeMenu();
+  checkFocus();
 });
 let menuOpen=false;
 function closeMenu(focus=false) {
@@ -689,13 +698,121 @@ menuToggle?.addEventListener('click',()=>{
   menuToggle.setAttribute('aria-expanded',String(menuOpen));
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menuOpen)closeMenu(true);});
-// The menu is a disclosure. Tabbing beyond it must reveal the next focused item.
+// Keep the browser's native summary controls in the tab order, including after
+// a deep link. Only non-interactive headings and passages need a tabindex.
+function focusDestination(target,query=''){
+  for(let el=target;el;el=el.parentElement)if(el.tagName==='DETAILS')el.open=true;
+  if(target.tagName==='DETAILS')target=target.querySelector('summary');
+  if(!target.matches?.('a[href],summary,input,select,button,[tabindex]'))target.tabIndex=-1;
+  target.focus({preventScroll:true});
+  target.scrollIntoView({block:'start',behavior:'instant'});
+  if(!target.getBoundingClientRect)return;
+  // On arrival the return bar may not yet be sticky. Reserve its full height
+  // and use the first line of a wrapping inline anchor as the destination.
+  const line=matchingLine(target,query);
+  const align=()=>{
+    if(!target.isConnected)return;
+    // Native fragment navigation may clear focus after the deferred script.
+    if(document.activeElement===document.body && target.tagName==='SUMMARY'
+      && target.parentElement.id && location.hash==='#'+target.parentElement.id){
+      target.focus({preventScroll:true});
+    }
+    if(document.activeElement!==target)return;
+    const top=(line||target).getBoundingClientRect().top;
+    const y=Math.max(0,scrollY+top-readingInset()-16);
+    if(Math.abs(scrollY-y)>1)scrollTo({top:y,behavior:'instant'});
+  };
+  align();
+  requestAnimationFrame(align);
+  if(document.readyState!=='complete'){
+    addEventListener('load',()=>requestAnimationFrame(align),{once:true});
+  }
+}
+function readingInset(){
+  const bar=content.querySelector('.return-search');
+  return (mobileHeaderHeight||0)+(bar?.getBoundingClientRect().height||0);
+}
+// Prefer a line containing the entire query. The search index also matches
+// aliases and record metadata, for which the record heading is the best target.
+function matchingLine(target,query){
+  if(!query||!target.matches||target.matches('summary,h1,h2,h3'))return null;
+  const words=SearchText.terms(query);
+  if(!words.length)return null;
+  const walker=document.createTreeWalker(target,NodeFilter.SHOW_TEXT);
+  for(let node=walker.nextNode();node;node=walker.nextNode()){
+    const text=node.data;
+    if(!text.trim()||node.parentElement.closest('.return-search')||!words.every(word=>SearchText.ranges(text,[word]).length))continue;
+    const hit=SearchText.ranges(text,words)[0];
+    if(!hit)continue;
+    const range=document.createRange();
+    range.setStart(node,hit.start);
+    range.setEnd(node,hit.end);
+    if(!range.getClientRects().length){
+      for(let el=node.parentElement;el&&el!==target;el=el.parentElement)if(el.tagName==='DETAILS')el.open=true;
+    }
+    if(range.getClientRects().length)return range;
+  }
+  return null;
+}
+function revealFocus(el){
+  if(!el?.closest?.('main,footer')||!el.matches('a,button,input,select,summary,[tabindex="0"]')||el.closest('.return-search')||el!==document.activeElement)return;
+  const {top,bottom}=el.getBoundingClientRect();
+  const min=readingInset()+9, max=innerHeight-9;
+  const dy=top<min?top-min:bottom>max&&bottom-top<=max-min?bottom-max:0;
+  if(Math.abs(dy)>1)scrollBy({top:dy,behavior:'instant'});
+}
+function checkFocus(){
+  if(typeof requestAnimationFrame==='function')requestAnimationFrame(()=>revealFocus(document.activeElement));
+}
 document.addEventListener('focusin',e=>{
-  if(!menuOpen || e.target===menuToggle || e.target.closest('#site-sidebar'))return;
-  closeMenu();
-  const rect=e.target.getBoundingClientRect();
-  if(rect.top<mobileHeaderHeight || rect.bottom>innerHeight)e.target.scrollIntoView({block:'center',behavior:'instant'});
+  if(menuOpen && e.target!==menuToggle && !e.target.closest('#site-sidebar')){
+    closeMenu();
+    const rect=e.target.getBoundingClientRect();
+    if(rect.top<mobileHeaderHeight || rect.bottom>innerHeight)e.target.scrollIntoView({block:'center',behavior:'instant'});
+  }
+  checkFocus();
 });
+
+// Store reading state per history entry, including pages visited more than once.
+// Filters and the submitted query live in the URL. Keep transient UI state out
+// of shared links. Element positions are relative to the rendered page.
+const readingControls='a[href],summary,button,input,select,[tabindex]';
+function rememberPage(active=document.activeElement){
+  if(!history.replaceState)return;
+  const controls=[...document.querySelectorAll(readingControls)];
+  const page={y:scrollY,control:controls.indexOf(active),
+    open:[...document.querySelectorAll('details')].map(el=>el.open),
+    rail:document.getElementById('site-sidebar').scrollTop};
+  history.replaceState({...history.state,page},'');
+  return page;
+}
+function restorePage(page){
+  document.querySelectorAll('details').forEach((el,i)=>{
+    if(i<page.open.length)el.open=page.open[i];
+  });
+  syncGroupToggle();
+  const rail=document.getElementById('site-sidebar');
+  rail.scrollTop=page.rail;
+  const selected=document.querySelectorAll(readingControls)[page.control];
+  const active=selected?.getClientRects().length?selected:content;
+  active.focus({preventScroll:true});
+  scrollTo({top:page.y,behavior:'instant'});
+  checkFocus();
+}
+function visit(next,focus=true,clicked){
+  const previous=readRoute();
+  const leavingResults=previous.view==='search' && !next.startsWith(siteBase+'search/');
+  const returning=next.startsWith(siteBase+'search/') && previous.view!=='search' && returnQuery
+    && next===routeHref('search?q='+encodeURIComponent(returnQuery));
+  const position=rememberPage(clicked);
+  const state=leavingResults?{query:previous.query,results:position,fromResult:true}:
+    returning?{page:history.state?.results}:
+    next.startsWith(siteBase+'search/')||next===siteBase?{}:
+    {query:returnQuery,results:history.state?.results};
+  returnQuery=state.query||'';
+  if((location.pathname||siteBase)+(location.search||'')+(location.hash||'')!==next)history.pushState(state,'',next);
+  render(focus,state.page);
+}
 
 // Document-specific destinations supplement the preserved source records.
 const preservedRemarkLinks = Object.freeze({
@@ -710,7 +827,7 @@ function remarkLinks(remark) {
   return remarkSourceLinks(remark).map(item => {
     let url = item.url || urls[item.source];
     if (item.page) url = url.split('#')[0] + '#page=' + item.page;
-    const label = item.label + (item.time ? ' · ' + item.time : item.page ? ' · p. ' + item.page : '');
+    const label = item.label + (item.time ? ' · Skip to ' + item.time : item.page ? ' · p. ' + item.page : '');
     return '<li>' + link(label,url) + '</li>';
   }).join('');
 }
@@ -744,7 +861,7 @@ const remarkCopyEdits=Object.freeze({
     "earlier": "Wilson had asked whether deaths would move to another location. Gordo followed with a question about deaths across the region at 01:31:15."
   },
   "gordo-2018-regional": {
-    "earlier": "Earlier in the same discussion, Wilson had asked whether deaths would move to another location. Public Health Director Michael Johnson had begun explaining the research."
+    "earlier": "Public Health Director Michael Johnson had begun explaining the research in response to Wilson."
   },
   "wilson-timetable": {
     "context": "Wilson called attention to the project’s length, even after staff shortened the proposed design schedule.",
@@ -775,7 +892,11 @@ const remarkCopyEdits=Object.freeze({
     "response": "He also said the work remained incomplete."
   },
   "gordo-staffing": {
+    "earlier": "Gordo had proposed a guide or host program in August 2021.",
     "response": "Gordo asked if having someone on the bridge could help prevent a crisis, even when there was little time to respond."
+  },
+  "madison-response": {
+    "earlier": "In August 2021, Madison had asked how staff could respond quickly given the bridge’s length and curve."
   },
   "markarian-staffing": {
     "response": "Gordo asked about docents or volunteers during the day, Park Safety specialists in the evening and trained security at night."
@@ -977,6 +1098,18 @@ function remarkExcerpt(remark) {
   const text=`“${esc(remark.quote)}”`;
   return (verified?`<blockquote><p>${text}</p></blockquote>`:`<p class="remark-excerpt">${text}</p>`)+(verification?`<p class="excerpt-verification">${esc(verification)}</p>`:'');
 }
+// These exchanges begin before the individual question or cost estimate.
+const exchangeStarts={
+  'gordo-staffing':['00:51:10','Staffing discussion. Gordo discusses cost at 00:51:52.'],
+  'madison-ground-cover':['01:06:16','Ground cover discussion. Madison asks about feasible options at 01:06:35.'],
+  'madison-layered-nets':['01:11:27','Discussion of net layers. Madison adds dense ground cover at 01:12:04.']
+};
+function recordingLink(remark){
+  if(!remark.meeting)return '<p class="recording-link">Written source. Open the supporting records below.</p>';
+  const [start,note]=exchangeStarts[remark.id]||[remark.time,''];
+  const label=remark.recordingLabel||'Open the recording, then skip to '+start;
+  return `<div class="recording-link">${link(label,urls[remark.meeting])}${note?`<span class="approx-label">${esc(note)}</span>`:''}</div>`;
+}
 function remarkCard(key, person, remark) {
   remark=readableRemark(remark);
   const outcome=outcomeParts(remark), sourceNote=readableSourceNote(remark.basis,remark);
@@ -987,7 +1120,7 @@ function remarkCard(key, person, remark) {
     <div class="remark-labels"><p class="remark-kind">${esc(sourceType(remark))}</p><span class="remark-topic">${esc(speakerTopicLabel(remark.topic))}</span></div>
     ${remarkExcerpt(remark)}
     <p>${esc(remark.context)}</p>
-    ${remark.meeting ? `<div class="recording-link">${link(remark.recordingLabel||'Open recording · go to '+remark.time,urls[remark.meeting])}${remark.recordingLabel?'':'<span class="approx-label">Approximate start time</span>'}</div>` : '<p class="recording-link">Written source. Open the supporting records below.</p>'}
+    ${recordingLink(remark)}
     ${remark.response?`<p class="remark-response">${esc(remark.response)}</p>`:''}
     ${outcome.event?`<p class="remark-followup"><strong>Later</strong> ${esc(outcome.event)}</p>`:''}
     <details class="exchange-records">
@@ -1021,6 +1154,28 @@ function meetingExchangesLink(record){
   const route='speakers/all/'+entries[0].remark.id;
   return `<p class="record-related"><a href="${esc(routeHref('speakers')+'#'+entries[0].remark.id)}" data-route="${esc(route)}">Jump to ${countLabel(entries.length,'selected exchange','selected exchanges')} from this meeting →</a></p>`;
 }
+const dateTopics={
+  '2018-04-23':'The task force, temporary fencing and alternatives',
+  '2018-06-18':'An interview about preserving the bridge',
+  '2019-04-17':'The urgency of a permanent solution',
+  '2019-05-20':'How long design and construction might take',
+  '2020-02-03':'Enclosing the bridge',
+  '2021-08-18':'Design choices, patrols and a host program',
+  '2023-11-15':'Landscaping, staffing and public health advice',
+  '2023-12-05':'When staff expected to return to Public Safety',
+  '2024-01-09':'The three designs and alternatives below the bridge',
+  '2024-07-17':'Netting, rescue access, patrols and the two remaining designs',
+  '2026-04-20':'Money for design and the risk of losing matching funds'
+};
+function syncGroupToggle(){
+  const button=content.querySelector('#toggle-dates');
+  if(!button||!button.matches?.('button'))return;
+  button.textContent=content.querySelector('.meeting-group:not([open])')?'Expand all dates':'Collapse all dates';
+}
+document.addEventListener('toggle',e=>{
+  if(e.target.matches?.('.meeting-group'))syncGroupToggle();
+},true);
+
 function speakerView(key='all', topic='all', year='all') {
   const entries=speakerEntries(key,topic,year);
   const name=key==='all'?'All speakers':key==='other'?'Other speakers':speakerDirectory[key].name;
@@ -1032,8 +1187,8 @@ function speakerView(key='all', topic='all', year='all') {
     if(!group||group.date!==item.remark.date||group.body!==item.remark.body){group={date:item.remark.date,body:item.remark.body,items:[]};groups.push(group);}
     group.items.push(item);
   }
-  return head('05','Questions, answers, and decisions','Follow questions about the bridge through meeting recordings, minutes and interviews.')+`
-    <details class="speaker-controls scroll-focus" id="speaker-controls" tabindex="-1"${activeFilters.length?' open':''}>
+  return head('05','Questions, answers, and decisions','Follow questions about the bridge through meeting recordings, minutes and interviews.',true)+`
+    <details class="speaker-controls scroll-focus" id="speaker-controls"${activeFilters.length?' open':''}>
     <summary>Filter by speaker, topic or year</summary>
     <div class="filter-bar">
     <div class="speaker-filter speaker-filter-person"><label for="speaker-person">Choose a speaker</label><select id="speaker-person"><option value="all">All ${Object.keys(speakerDirectory).length} speakers</option>${key==='other'?'<option value="other" selected>Other speakers (legacy selection)</option>':''}${Object.entries(speakerDirectory).sort((a,b)=>a[1].name.localeCompare(b[1].name)).map(([id,p])=>`<option value="${id}" ${id===key?'selected':''}>${esc(p.name)} · ${esc(speakerRole(p))}</option>`).join('')}</select></div>
@@ -1041,12 +1196,15 @@ function speakerView(key='all', topic='all', year='all') {
     <div class="speaker-filter speaker-filter-year"><label for="speaker-year">Choose a year</label><select id="speaker-year"><option value="all">All years</option>${years.map(y=>`<option value="${y}" ${year===y?'selected':''}>${y}</option>`).join('')}</select></div></div>
     </details>
     <p class="filter-actions">${activeFilters.length?`<span class="active-filter-summary">Showing: ${esc(activeFilters.join(' · '))}</span><a href="${esc(routeHref('speakers'))}" data-route="speakers">Clear filters</a>`:''}${Object.hasOwn(topics,topic)?`<a href="${esc(routeHref('alternatives/'+topic))}" data-route="alternatives/${esc(topic)}">Read the ${esc(topics[topic].name.toLowerCase())} overview →</a>`:''}</p>
-    ${groups.length>1?`<details class="meeting-jumps scroll-focus" id="meeting-index" tabindex="-1"><summary>Jump to a date (${groups.length})</summary><nav aria-label="Selected dates">${groups.map(g=>{const entry=g.items[0];const params=new URLSearchParams();if(topic!=='all')params.set('topic',topic);if(year!=='all')params.set('year',year);const route='speakers/'+key+'/'+entry.remark.id+(params.toString()?'?'+params:'');return `<a href="${esc(routeHref('speakers')+'#'+entry.remark.id)}" data-route="${esc(route)}">${esc(g.date)} · ${esc(g.body)} (${g.items.length})</a>`;}).join('')}</nav></details>`:''}
+    ${groups.length>1?`<details class="meeting-jumps scroll-focus" id="meeting-index"><summary>Jump to a date (${groups.length})</summary><nav aria-label="Selected dates">${groups.map(g=>{const entry=g.items[0];const params=new URLSearchParams();if(topic!=='all')params.set('topic',topic);if(year!=='all')params.set('year',year);const route='speakers/'+key+'/'+entry.remark.id+(params.toString()?'?'+params:'');return `<a href="${esc(routeHref('speakers')+'#'+entry.remark.id)}" data-route="${esc(route)}">${esc(g.date)} · ${esc(g.body)} (${g.items.length})</a>`;}).join('')}</nav></details>`:''}
     ${activeFilters.length?'':`<a class="questions-link" href="${esc(routeHref('speakers'))}#questions-across-meetings">Compare recurring questions across meetings</a>`}
     ${sourceLegend()}
     <div class="speaker-heading"><h2>${esc(name)}</h2><p role="status">${countLabel(entries.length)} · oldest first</p></div>
     ${key==='other'?'<p class="locator-note">35 entries from 15 people in the former “Other speakers” group.</p>':''}
-    ${groups.length?groups.map(g=>`<section class="meeting-group" aria-label="${esc(g.date+' '+g.body)}"><div class="meeting-heading"><h3>${esc(g.date)}</h3><p>${esc(g.body)}</p>${meetingDocumentsLink(g.items[0].remark)}</div><div class="remarks">${g.items.map(({id,person,remark})=>remarkCard(id,person,remark)).join('')}</div><nav class="meeting-tools" aria-label="Continue after ${esc(g.date+' '+g.body)}"><a href="${esc(routeHref('speakers'))}#speaker-controls" data-scroll-target="speaker-controls">↑ Back to filters</a>${groups.length>1?`<a href="${esc(routeHref('speakers'))}#meeting-index" data-scroll-target="meeting-index">Choose another date</a>`:''}</nav></section>`).join(''):'<p class="search-empty">No selected entries for these filters. Choose another speaker, topic, or year.</p>'}
+    ${groups.length>1?'<button type="button" class="date-toggle" id="toggle-dates">Expand all dates</button>':''}
+    ${groups.length?groups.map(g=>`<details class="meeting-group"${groups.length===1?' open':''}>
+      <summary class="meeting-heading"><h3><span class="group-date">${esc(g.date)} · ${countLabel(g.items.length)}</span><span class="group-body">${esc(g.body)}</span><span class="group-topic">${esc(activeFilters.length?g.items[0].remark.title:dateTopics[g.items[0].remark.sortDate])}</span></h3></summary>
+      ${meetingDocumentsLink(g.items[0].remark)}<div class="remarks">${g.items.map(({id,person,remark})=>remarkCard(id,person,remark)).join('')}</div><nav class="meeting-tools" aria-label="Continue after ${esc(g.date+' '+g.body)}"><a href="${esc(routeHref('speakers'))}#speaker-controls" data-scroll-target="speaker-controls">↑ Back to filters</a>${groups.length>1?`<a href="${esc(routeHref('speakers'))}#meeting-index" data-scroll-target="meeting-index">Choose another date</a>`:''}</nav></details>`).join(''):'<p class="search-empty">No selected entries for these filters. Choose another speaker, topic, or year.</p>'}
     ${activeFilters.length?'':extras('questions')+extras('exchanges')+extras('members')}`;
 }
 
@@ -1086,7 +1244,7 @@ function meetingsView(year='all', order='oldest') {
     `    <h2 id="meeting-directory-title">Meeting directory</h2>
     <div class="meeting-filters speaker-filter" role="group" aria-label="Meeting directory filters"><label for="meeting-year">Meeting year</label><select id="meeting-year"><option value="all">All years</option>${years.map(y=>`<option value="${y}" ${year===y?'selected':''}>${y}</option>`).join('')}</select><label for="meeting-order">Sort by date</label><select id="meeting-order"><option value="oldest" ${order==='oldest'?'selected':''}>Oldest first</option><option value="newest" ${order==='newest'?'selected':''}>Newest first</option></select><span role="status">${countLabel(selected.length,'meeting or related record','meeting and related records')}</span></div>
 ${year!=='all'||order!=='oldest'?`<p class="filter-actions"><a href="${esc(routeHref('meetings'))}" data-route="meetings">Reset filters</a></p>`:''}
-    <details class="directory-notes"><summary>About the directory and preserved records</summary><aside id="source-folder" class="source-folder" tabindex="-1"><div><h3>Preserved City records</h3><p>This guide includes five sets of Public Safety Committee minutes and one agenda packet. These are copies of the City’s original PDFs. On September 13, 2026, I checked the tables against the original reports. You can also read searchable copies of two scanned reports and a page showing the project’s finances.</p>${link('Read the tables and preservation notes',urls.transcriptions)}</div>${link('Browse the preserved City PDFs',urls.dropbox)}</aside>
+    <details class="directory-notes"><summary>About the directory and preserved records</summary><aside id="source-folder" class="source-folder" tabindex="-1"><div><h3>Preserved City records</h3><p>This guide includes five sets of Public Safety Committee minutes and one agenda packet. These are copies of the City’s original PDFs. The September 13, 2026 review checked the tables against the original reports. You can also read searchable copies of two scanned reports and a page showing the project’s finances.</p>${link('Read the tables and preservation notes',urls.transcriptions)}</div>${link('Browse the preserved City PDFs',urls.dropbox)}</aside>
     <p class="locator-note">The City’s project page lists the original documents. Its “upcoming” meeting list still shows Summer 2024 (checked ${formatDate(reviewDates.projectPage)}). Use the ${link('Public Safety agenda archive','https://www.cityofpasadena.net/commissions/city-council-public-safety-committee/past-agendas/')} for current meeting dates.</p>
     </details>
     <div class="directory-grid">${selected.map(m=>`<article class="directory-card" id="${esc(m.id)}" tabindex="-1"><p class="eyebrow">${esc(m.kind)}</p><p class="directory-date">${esc(m.body)}</p><h3><time class="meeting-heading-date" datetime="${esc(m.date)}">${esc(formatDate(m.date))}</time>${esc(m.title)}</h3>${m.note?'<p>'+esc(m.note)+'</p>':''}${directoryLinks(m.links,m.id)}${meetingExchangesLink(m)}</article>`).join('')}</div>
@@ -1094,18 +1252,25 @@ ${year!=='all'||order!=='oldest'?`<p class="filter-actions"><a href="${esc(route
       <h2 id="record-checks-title">Recent record checks</h2>
       <details class="record-check scroll-focus" id="record-check-2026-11-06">
         <summary id="finance-record-check-heading">November 6, 2026 record check</summary>
-        <p>The Finance Committee’s November 10 agenda listed the quarterly report for information. Staff said they needed guidance on which design to pursue. The report gave no dates for presentations.</p>
+        <p>The Finance Committee’s November 10 agenda listed the quarterly report for information. Staff said they needed guidance on which design to pursue. The target for finishing design was December 31, 2027. The report gave no presentation dates or construction start date.</p>
         <p class="record-sources">${link('November 10 Finance agenda · Item 5',urls.q127.split('#')[0])} ${link('Bridge project row · PDF p. 77',urls.q127)}</p>
       </details>
       <details class="record-check scroll-focus" id="record-check-2026-11-05">
         <summary id="record-check-heading">November 5, 2026 record check</summary>
-        <p>The October 13 budget amendment left bridge funding intact. The City canceled the October 21 Public Safety Committee meeting. The notice gave no reason. As of November 5, I found no bridge item posted for the November 9 special meeting.</p>
+        <p>The October 13 budget amendment left bridge funding intact. The City canceled the October 21 Public Safety Committee meeting. The notice gave no reason. As of November 5, the posted materials for the November 9 special meeting showed no bridge item.</p>
         <p class="record-sources">${link('October 13 Council recap · item 8','https://ww2.cityofpasadena.net/2026%20Agendas/Oct_13_26/Agendarecap.asp')} ${link('October 21 cancellation notice','https://www.cityofpasadena.net/commissions/wp-content/uploads/sites/31/2026-10-21-Public-Safety-Committee-Meeting-Cancellation.pdf')} ${link('Public Safety meeting calendar','https://www.cityofpasadena.net/series/public-safety-committee/')} ${link('Adopted capital plan · project 73324',urls.cip2027)}</p>
       </details>
     </aside>
     <p class="directory-tail">${link('City project page and meeting list',urls.project)} · ${link('Public Safety agenda archive','https://www.cityofpasadena.net/commissions/city-council-public-safety-committee/past-agendas/')}</p>`;
 }
-// Neutral headings for the guide. Each link keeps the published headline.
+// Keep the exact published titles in the citations, including for sensitive headlines.
+const newsLinkLabels = Object.freeze({
+  'lat-1992':'Read the Los Angeles Times account of 1937',
+  'cbs-2017-community':'Read the CBS report on the community meeting',
+  'lat-2017':'Read Steve Lopez’s column on prevention',
+  'psn-2019-designs':'Read the report on the design review',
+  'pnow-2024-testimony':'Read the report on Bonnie Tang’s testimony'
+});
 const newsHeadings = Object.freeze({
   'lat-1989':'Plans to restore the bridge',
   'lat-1992':'A personal account from 1937',
@@ -1178,7 +1343,10 @@ function newsView(year='all',order='oldest'){
     groups.map(([id,title,records])=>`<section class="news-section scroll-focus" id="${id}" tabindex="-1"><h2>${title}</h2><div class="directory-grid">${records.map(n=>{
       let description=esc(newsRelevance[n.id]||'');
       if(n.id==='pnow-2020-budget')description=description.replace('Source 47',`<a href="${esc(siteBase+'sources/#csb-source-47')}">Source 47</a>`);
-      return `<article class="directory-card news-card" id="${esc(n.id)}" tabindex="-1"><p class="eyebrow">${esc(n.publisher)}</p><p class="directory-date">${esc(formatDate(n.date))} · ${esc(n.kind)}</p><h3>${esc(newsHeadings[n.id]||n.title)}</h3>${description?'<p>'+description+'</p>':''}<p class="news-source">${link(n.title,n.url)}</p>${n.note&&n.id!=='pnow-2020-mockups'?'<details class="source-detail"><summary>Source and access note</summary><p>'+esc(n.note)+'</p></details>':''}</article>`;
+      const neutral=newsLinkLabels[n.id];
+      const note=n.id==='pnow-2020-mockups'?'':n.note;
+      const citation=neutral||note?`<details class="source-detail"><summary>${neutral?'Original headline':'Source and access note'}</summary>${neutral?`<p><cite>${esc(n.title)}</cite></p>`:''}${note?`<p>${esc(note)}</p>`:''}</details>`:'';
+      return `<article class="directory-card news-card" id="${esc(n.id)}" tabindex="-1"><p class="eyebrow">${esc(n.publisher)}</p><p class="directory-date">${esc(formatDate(n.date))} · ${esc(n.kind)}</p><h3>${esc(newsHeadings[n.id]||n.title)}</h3>${description?'<p>'+description+'</p>':''}<p class="news-source">${link(neutral||n.title,n.url)}</p>${citation}</article>`;
     }).join('')}</div></section>`).join('');
 }
 
@@ -1188,7 +1356,13 @@ function searchDateAliases(value) {
   const match=/^(\d{4})-(\d{2})-(\d{2})$/.exec(value||'');
   if(!match)return [];
   const [,year,month,day]=match;
-  return [value,Number(month)+'/'+Number(day)+'/'+year,month+'/'+day+'/'+year];
+  const aliases=[value];
+  for(const separator of ['/','-']){
+    for(const y of [year,year.slice(-2)]){
+      aliases.push([Number(month),Number(day),y].join(separator),[month,day,y].join(separator));
+    }
+  }
+  return [...new Set(aliases)];
 }
 function meetingSearchMetadata(meeting) {
   const kinds=new Set();
@@ -1225,7 +1399,7 @@ function searchIndex() {
   timeline.forEach((t,i)=>result.push({type:'Timeline',title:t.date+' · '+t.title,aliases:searchDateAliases(t.id),text:[t.text,t.note,...(t.discussion||[]).map(([text])=>text),t.id==='9'?designReview:''].filter(Boolean).join(' '),route:'timeline/'+(t.id??i)}));
   for (const [key,person] of Object.entries(speakerDirectory)) person.remarks.map(readableRemark).forEach(r=>result.push({type:'Selected remark',title:person.name+' · '+r.title,aliases:[...(speakerNameAliases[key]||[]),...searchDateAliases(r.sortDate)],text:[r.date,r.time,r.body,speakerTopicLabel(r.topic),r.quote,r.context,r.earlier,r.response,outcomeParts(r).event,...remarkSourceLinks(r).flatMap(l=>[l.label,l.time]),readableSourceNote(r.basis,r)].join(' '),metadata:[r.date+(r.time?' · '+r.time:''),r.body,speakerTopicLabel(r.topic)],previewFields:[{label:'Summary',text:r.context},{label:sourceType(r),text:r.quote},{label:'Background',text:r.earlier},{label:'Response',text:r.response},{label:'Later',text:outcomeParts(r).event},{label:'Supporting record',text:remarkSourceLinks(r).flatMap(l=>[l.label,l.time]).filter(Boolean).join(' · ')},{label:'Source note',text:readableSourceNote(r.basis,r)}],route:'speakers/'+key+'/'+r.id}));
   meetingRecords.forEach(m=>result.push({type:'Meeting & documents',title:formatDate(m.date)+' · '+m.body,aliases:searchDateAliases(m.date),text:[m.title,m.kind,m.note,...m.links.flatMap(l=>[l.label,...(preservedFileNames[l.source]||[])])].filter(Boolean).join(' · '),summary:[m.title,m.kind,m.note].filter(Boolean).map(text=>/[.!?]$/.test(text)?text:text+'.').join(' '),metadata:meetingSearchMetadata(m),route:'meetings/'+m.id}));
-  newsRecords.forEach(n=>result.push({type:'News & commentary',title:n.publisher+' · '+n.title,aliases:searchDateAliases(n.date),text:[formatDate(n.date),n.kind,newsHeadings[n.id],newsRelevance[n.id],n.note].filter(Boolean).join(' '),route:'news/'+n.id}));
+  newsRecords.forEach(n=>result.push({type:'News & commentary',title:n.publisher+' · '+(newsHeadings[n.id]||n.title),aliases:[...searchDateAliases(n.date),n.title],text:[formatDate(n.date),n.kind,newsRelevance[n.id],n.note].filter(Boolean).join(' '),route:'news/'+n.id}));
   result.push({type:'Guide',title:'How to use the sources',text:sourceHelp,route:sourceHelpPath,href:sourceHelpPath});
   result.push({type:'Source collection',title:'Preserved City records',text:'Agendas, minutes, and preserved official records supporting the project history.',route:'meetings/source-folder'});
   for (const [view,html] of [['evidence',evidence()],['surveys',surveysView()],['budget',budgetView()],['overview',overview()]]) {
@@ -1238,7 +1412,9 @@ function searchIndex() {
       const sectionHeading=a.closest('section')?.querySelector(':scope > h2')?.textContent;
       const route=view+'/'+(a.dataset?.evidenceId??i);
       const metadata={'surveys/8':['2021 survey'],'surveys/4':['2024 survey'],'budget/6':['Spending through '+formatDate(financePeriod)]}[route];
-      result.push({type:sectionLabels[view],title:view==='overview'&&i===0?pageHeading:a.dataset?.searchTitle||(h?h.textContent:'Project overview'),aliases:[i===0?pageHeading:null,sectionHeading].filter(Boolean),text:a.textContent,summary:[...a.querySelectorAll('p')].map(p=>p.textContent).join(' '),metadata,route});
+      const paragraphs=[...a.querySelectorAll('p')].map(p=>p.textContent);
+      const status=view==='overview'?paragraphs.at(-1):undefined;
+      result.push({type:sectionLabels[view],title:view==='overview'&&i===0?pageHeading:a.dataset?.searchTitle||(h?h.textContent:'Project overview'),aliases:[i===0?pageHeading:null,sectionHeading].filter(Boolean),text:a.textContent,summary:paragraphs.join(' '),status,metadata,route});
     });
   }
   for (const {anchor:key,path,label,title,entries} of GuideData.groups) {
@@ -1251,13 +1427,22 @@ function searchIndex() {
     const href='sources/#csb-source-'+number;
     result.push({type:'Sources',title,text,sourceNumber:number,route:href,href});
   }
+  // The history and meeting introductions already point to their page roots.
+  // Keep a single result per URL, even for exact navigation-label searches.
+  for(const [route,title] of Object.entries(sectionLabels)){
+    if(route==='search'||result.some(item=>item.route===route))continue;
+    result.push({type:'Guide page',title,text:pageMetadata({view:route}).description,route,pageOnly:true});
+  }
   indexCache=result;return result;
 }
 function highlight(text, words) {
-  if (!words.length) return esc(text);
-  const escaped=words.map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).sort((a,b)=>b.length-a.length);
-  const re=new RegExp('('+escaped.join('|')+')','gi');
-  return String(text).split(re).map((part,i)=>i%2?'<mark>'+esc(part)+'</mark>':esc(part)).join('');
+  const value=String(text);
+  let html='',offset=0;
+  for(const {start,end} of SearchText.ranges(value,words)){
+    html+=esc(value.slice(offset,start))+'<mark>'+esc(value.slice(start,end))+'</mark>';
+    offset=end;
+  }
+  return html+esc(value.slice(offset));
 }
 // Only these complete broad-topic queries prefer their explanatory destination,
 // and only when relevance scores tie. Names, phrases, and dates keep score order.
@@ -1266,14 +1451,14 @@ const searchSummaryRoutes = Object.freeze({funding:'budget/6',netting:'alternati
 // substring triggers: a speaker name, date or quotation added to a query keeps
 // the ordinary relevance rules. No claims or keywords are added to source text.
 const searchQuestions = Object.freeze([
-  {queries:['why the fence','why did they put up the fence','why did they put the fence up','why did pasadena put up the fence','why was the fence installed','why was the fence put up','why was the fence built'],routes:['timeline/0','timeline/2']},
+  {queries:['why the fence','why did they put up the fence','why did they put the fence up','why did pasadena put up the fence','why was the fence installed','why was the fence put up','why was the fence built','why did they install the fence','why is there a fence'],routes:['timeline/0','timeline/2']},
   {queries:['why did they extend the fence','why did the city extend the fence','emergency order'],routes:['timeline/2']},
   {queries:['delay','delays','project delays','why so long','why is it taking so long','why has it taken so long','why is the temporary fence still up','why is the fence still there','why is the temporary fence still there',"why haven't they finished",'why have they not finished',"why isn't it finished",'why is it not finished'],routes:['overview/0','timeline/#delays-design-and-funding']},
   {queries:['displacement','displacement effect','move elsewhere','would deaths move elsewhere','do deaths move elsewhere','will people just go somewhere else','they will go somewhere else','substitution'],routes:['evidence/2'],relatedQuery:'displacement'},
   {queries:['do barriers work','do suicide barriers work','does a barrier work','do fences work','barrier effectiveness','barriers effectiveness','why would a barrier help','means restriction','does fencing save lives'],routes:['evidence/1','evidence/2','evidence/3']},
-  {queries:['where did the money go','money spent','how much has been spent','who is paying','how much did this cost','how much does it cost','how much will it cost','what is the cost','how much has it cost','who is paying for this','who is paying for it','who pays for this','where is the money coming from'],routes:['budget/6'],relatedQuery:'funding'},
-  {queries:['current status','what happens next','when will it be finished','when will the fence come down','when are they taking the fence down','when is the fence coming down','when will the project be finished','when will it be done','what is the current status','what is next','when will construction start'],routes:['overview/0','timeline/#schedule-forecasts']},
-  {queries:['who decides','who decides what','who approves the design','who is responsible'],routes:['timeline/who-decides']},
+  {queries:['where did the money go','money spent','how much has been spent','who is paying','how much did this cost','how much does it cost','how much will it cost','what is the cost','how much has it cost','who is paying for this','who is paying for it','who pays for this','where is the money coming from','how much money','how much has pasadena spent'],routes:['budget/6'],relatedQuery:'funding'},
+  {queries:['current status','what happens next','when will it be finished','when will the fence come down','when are they taking the fence down','when is the fence coming down','when will the project be finished','when will it be done','what is the current status','what is next','when will construction start','when will construction begin','when does construction begin','when does construction start','when will the construction start','when will the barrier be built','when will the next meeting be','when is the next meeting','what is the schedule'],routes:['overview/0','timeline/#schedule-forecasts'],showStatus:true},
+  {queries:['who decides','who decides what','who approves the design','who is responsible','who is in charge'],routes:['timeline/who-decides']},
   {queries:['net','nets','why not a net','why not netting'],routes:['alternatives/netting'],relatedQuery:'netting'},
   {queries:['guard','guards','security guard','security guards'],routes:['alternatives/staffing'],relatedQuery:'patrols'},
   {queries:['statistics','suicide statistics','how many deaths','death count','death counts'],routes:['evidence/9']},
@@ -1294,19 +1479,32 @@ function searchQuestionGroup(query) {
   return searchQuestions.find(group=>group.queries.some(candidate=>searchQuestionKey(candidate)===key));
 }
 function searchQuestionRoutes(query) {return searchQuestionGroup(query)?.routes||[];}
+function pageSearchKey(query) {
+  return searchQuestionKey(query).replace(/\s*&\s*/g,' and ');
+}
 function rankedSearchResults(query) {
+  const pageKey=pageSearchKey(query);
+  const page=Object.keys(sectionLabels).find(view=>view!=='search'&&pageSearchKey(sectionLabels[view])===pageKey);
   const preferred=searchSummaryRoutes[searchQuestionKey(query)];
   const literalQuery=preferred?searchQuestionKey(query):query;
   const words=SearchText.terms(literalQuery);
   const group=searchQuestionGroup(query);
   const explanations=group?.routes||[];
   const relatedQuery=group?.relatedQuery;
+  const relatedWords=relatedQuery?SearchText.terms(relatedQuery):[];
   return searchIndex().map(item=>{
+    if(item.route===page)return {item:{...item,title:sectionLabels[page],explanationMatch:true},score:10000};
     const position=explanations.indexOf(item.route);
-    const relatedScore=relatedQuery?SearchText.score(item,SearchText.terms(relatedQuery),relatedQuery):0;
+    const relatedScore=relatedQuery?SearchText.score(item,relatedWords,relatedQuery):0;
     const score=Math.max(SearchText.score(item,words,literalQuery),relatedScore)+(position<0?0:(explanations.length-position)*1000);
     const result=score>0 && item.entries && position<0 ? SearchText.guideResult(item,words,literalQuery) : {...item};
     if(position>=0)result.explanationMatch=true;
+    // The opening paragraphs explain 2017. Status questions belong at the
+    // current funding and construction paragraph near the end of Overview.
+    if(group?.showStatus && item.route==='overview/0'){
+      result.href='#who-decides';
+      result.summary=item.status;
+    }
     return {item:result,score};
   }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score || (preferred ? Number(b.item.route===preferred)-Number(a.item.route===preferred) : 0));
 }
@@ -1335,9 +1533,7 @@ content.addEventListener('click',event=>{
   const link=event.target.closest('a[data-guide-result]');
   if(!link)return;
   event.preventDefault();
-  returnQuery=readRoute().query;
-  history.pushState(null,'',link.getAttribute('href'));
-  render(true);
+  visit(link.getAttribute('href'),true,link);
 });
 function readRoute() {
   const relative=(location.pathname||siteBase).slice(siteBase.length).replace(/index\.html$/,'').replace(/\/$/,'');
@@ -1358,7 +1554,7 @@ function readRoute() {
 }
 const aboutContact='If I’ve missed a decision, misquoted someone, or overlooked a record, please contact me at';
 function contactView() {
-  return `<details id="corrections" class="scroll-focus" tabindex="-1">
+  return `<details id="corrections" class="scroll-focus">
           <summary>Questions or corrections</summary>
           <p>${aboutContact} <a href="mailto:contact@coloradostreetbridgeproject.com">contact@coloradostreetbridgeproject.com</a>.</p>
         </details>`;
@@ -1389,7 +1585,8 @@ function viewMarkup({view,arg,filter='all',year='all',order='oldest',query=''}) 
   if(view==='evidence')markup=markup.replace(/(<section\b[^>]*\bid="([^"]+)"[^>]*>[\s\S]*?<h2[^>]*>)([^<]+)(<\/h2>)/g,(whole,start,id,title,end)=>evidenceSections.includes(id)?`${start}<span id="evidence/${esc(id)}" class="route-anchor">${title}</span>${end}`:whole);
   return markup;
 }
-function render(focus=false) {
+function render(focus=false,page=null) {
+  renderedURL=location.href;
   const route=readRoute();
   const {view,arg,detail,query,filter,year,anchor}=route;
   if(view==='evidence' && (anchor==='sources'||arg==='sources'||arg==='7')){
@@ -1426,6 +1623,7 @@ function render(focus=false) {
   const heading=content.querySelector('h1,h2');if(heading)heading.id='view-heading';
   content.setAttribute('aria-labelledby','view-heading');
   updateMetadata(route);
+  if(page){restorePage(page);return;}
   let target=null;
   if(view==='timeline'&&arg==='forecast-heading')target=document.getElementById('forecast-heading');
   if(view==='evidence' && evidenceSections.includes(arg))target=document.getElementById(arg);
@@ -1439,19 +1637,28 @@ function render(focus=false) {
   if(view==='meetings'&&(arg==='source-folder'||meetingRecords.some(m=>m.id===arg)))target=document.getElementById(arg);
   if(view==='news'&&newsRecords.some(n=>n.id===arg))target=document.getElementById(arg);
   if(!target && anchor)target=anchor==='site-title'?content:document.getElementById(anchor);
-  if(target) {if(target.tagName==='DETAILS')target.open=true;let parent=target.parentElement;while(parent){if(parent.tagName==='DETAILS')parent.open=true;parent=parent.parentElement;}if(target.tagName!=='A')target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({block:'start'});}
-  else if(focus) {content.focus({preventScroll:true});content.scrollIntoView({block:'start'});}
+  const resultQuery=history.state?.fromResult?returnQuery:'';
+  // A topic page can be several screens long. Use the matching passage when
+  // a search result links to that page without a separate fragment.
+  if(!target && resultQuery && (view==='history'||view==='alternatives'&&arg)
+     && pageSearchKey(resultQuery)!==pageSearchKey(sectionLabels[view])){
+    const scope=content.querySelector('.topic-main')||content;
+    const range=matchingLine(scope,resultQuery);
+    target=range?.startContainer.parentElement.closest('p,h2,h3,li,summary');
+  }
+  if(target)focusDestination(target,resultQuery);
+  else if(focus) {content.focus({preventScroll:true});scrollToTop();}
 }
-let returnQuery='';
-function navigate(path,focus=true,keepMenu=false) {
-  const previous=readRoute();
-  if(previous.view==='search' && path.split(/[/?]/)[0]!=='search')returnQuery=previous.query;
-  if(['overview','search'].includes(path.split(/[/?]/)[0]))returnQuery='';
+function scrollToTop(){
+  content.scrollIntoView({block:'start',behavior:'instant'});
+  if(typeof scrollTo==='function')scrollTo({top:0,behavior:'instant'});
+}
+let renderedURL='';
+let returnQuery=history.state?.query||'';
+function navigate(path,focus=true,keepMenu=false,clicked) {
   if(menuOpen&&!keepMenu){closeMenu();focus=true;}
   if(menuOpen&&keepMenu)focus=false;
-  const next=routeHref(path);
-  if((location.pathname||siteBase)+(location.search||'')+(location.hash||'')!==next)history.pushState(null,'',next);
-  render(focus);
+  visit(routeHref(path),focus,clicked);
 }
 searchForm.addEventListener('submit',e=>{e.preventDefault();navigate('search?q='+encodeURIComponent(searchInput.value.trim()));});
 document.addEventListener('submit',e=>{
@@ -1460,6 +1667,12 @@ document.addEventListener('submit',e=>{
 });
 document.addEventListener('click',e=>{
   if(e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button>0)return;
+  if(e.target.id==='toggle-dates'){
+    const expand=!!content.querySelector('.meeting-group:not([open])');
+    content.querySelectorAll('.meeting-group').forEach(el=>{el.open=expand;});
+    syncGroupToggle();
+    return;
+  }
   const cite=e.target.closest('a.csb-cite');
   if(cite){try{sessionStorage.setItem('guide-citation',cite.id);}catch{}}
   const illustration=e.target.closest('[data-enlarge-image]');
@@ -1467,13 +1680,20 @@ document.addEventListener('click',e=>{
   const skip=e.target.closest('a.skip[href="#content"]');
   if(skip){e.preventDefault();if(menuOpen)closeMenu();content.focus({preventScroll:true});content.scrollIntoView({block:'start'});return;}
   const scrollLink=e.target.closest('[data-scroll-target]');
-  if(scrollLink){const target=document.getElementById(scrollLink.dataset.scrollTarget);if(target){e.preventDefault();if(target.tagName==='DETAILS')target.open=true;target.focus({preventScroll:true});target.scrollIntoView({block:'start'});}return;}
+  if(scrollLink){const target=document.getElementById(scrollLink.dataset.scrollTarget);if(target){e.preventDefault();focusDestination(target);}return;}
   const tab=e.target.closest('[data-view]');if(tab){e.preventDefault();navigate(tab.dataset.view,true);return;}
   const go=e.target.closest('[data-go]');if(go){e.preventDefault();navigate(go.dataset.go);return;}
   const topic=e.target.closest('[data-topic]');if(topic){e.preventDefault();navigate('alternatives/'+topic.dataset.topic);return;}
-  const routeLink=e.target.closest('[data-route]');if(routeLink){e.preventDefault();navigate(routeLink.dataset.route);return;}
+  const routeLink=e.target.closest('[data-route]');if(routeLink){e.preventDefault();navigate(routeLink.dataset.route,true,false,routeLink);return;}
   const person=e.target.closest('[data-speaker]');if(person){const filter=readRoute().filter;navigate('speakers/'+person.dataset.speaker+(filter==='all'?'':'?topic='+filter));return;}
   const query=e.target.closest('[data-query]');if(query){navigate('search?q='+encodeURIComponent(query.dataset.query));return;}
+  const nativeLink=e.target.closest('a[href]');
+  if(nativeLink && !nativeLink.target && nativeLink.origin===location.origin){
+    if(nativeLink.hash && nativeLink.pathname===location.pathname && nativeLink.search===location.search){
+      e.preventDefault();visit(nativeLink.pathname+nativeLink.search+nativeLink.hash,true,nativeLink);return;
+    }
+    rememberPage(nativeLink);
+  }
   const a=e.target.closest('a[href^="#"]');
   if(a && a.getAttribute('href')!=='#content' && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button===0){e.preventDefault();navigate(a.getAttribute('href').slice(1));}
 });
@@ -1503,8 +1723,14 @@ document.querySelector('.view-nav').addEventListener('keydown',e=>{
   selected.focus({preventScroll:true});
   selected.scrollIntoView({block:'nearest',inline:'nearest'});
 });
-addEventListener('hashchange',()=>render(true));
-addEventListener('popstate',()=>render(true));
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+function restoreVisit(){
+  returnQuery=history.state?.query||'';
+  if(menuOpen)closeMenu();
+  render(true,history.state?.page);
+}
+addEventListener('hashchange',()=>{if(location.href!==renderedURL)restoreVisit();});
+addEventListener('popstate',restoreVisit);
 // Pin persistent relative links before history navigation changes the document URL.
 document.querySelectorAll('a[href],img[src]').forEach(element=>{
   const attr=element.tagName==='IMG'?'src':'href';
@@ -1513,4 +1739,4 @@ document.querySelectorAll('a[href],img[src]').forEach(element=>{
     const url=new URL(value,location.href);element.setAttribute(attr,url.pathname+url.search+url.hash);
   }
 });
-render();
+render(false,history.state?.page);

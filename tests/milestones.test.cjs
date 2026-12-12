@@ -71,7 +71,7 @@ for(const html of [read('timeline/index.html'),nodes.content.innerHTML]){
     assert(details.startsWith('<details><summary>'+label+'</summary>'),'One clearly labeled disclosure for '+entry.id);
     const images=entry.id==='1930s'?['02','03']:entry.id==='1937'?['04']:[];
     if(earlyIds.includes(entry.id))assert.deepEqual([...article.matchAll(/<img src="[^"]*assets\/paper\/image-(\d+)\.webp"/g)].map(m=>m[1]),images);
-    for(const n of images)assert(details.includes('image-'+n+'.webp')&&details.includes('loading="lazy"'),'Keep images inside the disclosure');
+    for(const n of images)assert(details.includes('image-'+n+'.webp')&&details.includes('loading="eager"'),'Keep images inside the disclosure and ready to print');
     if(entry.id==='1930s'||entry.id==='by-1956'){
       const anchor=entry.id==='1930s'?'earlier-fences':'seating-alcoves';
       assert(details.includes('bridge-history/#'+anchor),'Link to the corresponding history section');

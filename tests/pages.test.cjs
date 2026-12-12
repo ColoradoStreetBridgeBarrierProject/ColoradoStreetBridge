@@ -201,7 +201,8 @@ for(const base of ['https://coloradostreetbridgeproject.com/','https://example.o
   assert(destination.nodes[id].focused&&destination.nodes[id].scrolled,route+': search focuses the destination heading');
   const direct=load(base+page+'#'+id,read(page+'index.html'));
   assert(direct.nodes[id].focused&&direct.nodes[id].scrolled,route+': direct link survives reload');
-  assert(read(page+'index.html').match(new RegExp('id="'+id+'" class="(?:[^"]+ )?scroll-focus" tabindex="-1"')),route+': static heading remains available without scripts');
+  if(id==='corrections')assert(read(page+'index.html').includes('<details id="corrections" class="scroll-focus">'));
+  else assert(read(page+'index.html').match(new RegExp('id="'+id+'" class="(?:[^"]+ )?scroll-focus" tabindex="-1"')),route+': static heading remains available without scripts');
  }
 }
 assert(read('preserved-records/tables.html').includes('href="../meetings-and-documents/#source-folder"'));
@@ -236,7 +237,7 @@ assert.equal(removedRoute.run('readRoute().view'),'overview','Old hash links mus
 assert.equal(removedRoute.run('Object.hasOwn(sectionPaths,"changes")'),false);
 assert.equal(removedRoute.run('typeof changesView'),'undefined');
 assert.equal((who.match(/class="remark-card"/g)||[]).length,76);
-assert.equal((read('meetings-and-documents/index.html').match(/class="directory-card"/g)||[]).length,34);
+assert.equal((read('meetings-and-documents/index.html').match(/class="directory-card"/g)||[]).length,38);
 assert.equal((read('news-and-commentary/index.html').match(/class="directory-card news-card"/g)||[]).length,28);
 for(const page of pages)assert(!/psn-2018-barriers|psn-2018-fence|psn-2020/i.test(read(page+'index.html')),page+': unreviewed news entry returned');
 assert(read('timeline/index.html').includes('committee received and filed'));
@@ -253,7 +254,7 @@ for(const html of [overview,evidenceEditorial,read('assets/guide.js')]){
  assert(!/Planning and building it would take time|These figures alone can’t tell us|We can’t count missing years as zero|What remains unresolved|Unresolved questions|What caused each delay, and how long it lasted|Complete year-by-year death counts for recent years/i.test(html));
 }
 assert(evidenceEditorial.includes('The police table ends on June 13, 2021.'));
-assert(evidenceEditorial.includes('I found no counts for 2024 through 2026'));
+assert(evidenceEditorial.includes('The records reviewed give no counts for 2024 through 2026'));
 assert(!/id="(?:surveys|funding|unresolved)"|id="evidence\/(?:surveys|funding|unresolved)"|survey-table|stat-pair|\$2,874,000/.test(evidenceEditorial));
 assert(budgetEditorial.includes('$1,475,508')&&budgetEditorial.includes('December 31, 2027'));
 assert(!budgetEditorial.includes('The $2,874,000 figure'));
