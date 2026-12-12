@@ -69,14 +69,21 @@
       {
         "ids": ["passage-70"],
         "text": "Councilmember John Kennedy asked whether the pandemic helped explain why the records showed no deaths at the bridge in 2020. The number had already fallen to one in 2019, before the pandemic."
-      },
+      }
+    ]
+  },
+  {
+    "anchor": "research-on-place",
+    "slot": "research",
+    "title": "Why study other bridges in the same city?",
+    "entries": [
       {
         "ids": ["passage-59"],
         "text": "Researchers use the term “suicide hotspot” for an accessible place that becomes known for repeated deaths by suicide. A Vancouver study found that some people went to well-known bridges even when other bridges were closer to home. The researchers suggested that a bridge’s reputation might help explain why."
       },
       {
         "ids": ["passage-bloor-follow-up"],
-        "text": "A later Toronto study used coroner’s records through 2020. Researchers linked the installation of the Bloor Viaduct barrier to a drop in deaths by suicide at bridges across Toronto in the following quarter. Over the next 17 years they found no clear rebound. They also found no clear change in suicide deaths by other methods. The Canadian Journal of Psychiatry published the study in its April 2025 issue."
+        "text": "In Toronto, researchers used coroner’s records through 2020 to check whether deaths shifted to other bridges. Researchers linked the installation of the Bloor Viaduct barrier to a drop in deaths by suicide at bridges across Toronto in the following quarter. Over the next 17 years they found no clear rebound. They also found no clear change in suicide deaths by other methods. The Canadian Journal of Psychiatry published the study in its April 2025 issue."
       }
     ]
   },
@@ -139,8 +146,8 @@
   },
   {
     "anchor": "district-three-2022",
-    "slot": "timeline-5",
-    "title": "Who represented District 3 as the project continued?",
+    "slot": "members",
+    "title": "When did Justin Jones succeed John Kennedy?",
     "entries": [
       {
         "ids": ["passage-72"],

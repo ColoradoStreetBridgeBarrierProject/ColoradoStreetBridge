@@ -161,12 +161,12 @@
   },
   {
     "anchor": "design-budget-and-spending",
-    "slot": "timeline-8",
+    "slot": "spending",
     "title": "How did the 2025 transfers affect the design budget?",
     "entries": [
       {
         "ids": ["passage-122"],
-        "text": "The City approved $3,050,000 for the project. The budget listed $950,000 from the General Fund, $100,000 in Gas Tax funds and $2 million under the American Rescue Plan Act (ARPA). In 2025, the Council moved $130,000 on June 9 and $46,000 on July 21 to the San Rafael Bridge Seismic Retrofit project. Staff said the remaining $2,874,000 would cover the design work without delaying it. The 2027–2031 capital plan added no money. It said design and environmental work would continue in fiscal year 2027."
+        "text": "Pasadena approved $3,050,000 for design. The budget included $950,000 from the General Fund, $100,000 in Gas Tax funds and $2 million under the federal American Rescue Plan Act (ARPA). In 2025, the Council transferred $176,000 to the San Rafael Bridge Seismic Retrofit project. It moved $130,000 on June 9 and $46,000 on July 21. Staff said enough remained to finish design without delaying the work."
       },
       {
         "ids": ["passage-124"],
@@ -210,12 +210,12 @@
   },
   {
     "anchor": "public-safety-members",
-    "slot": "timeline-9",
+    "slot": "members",
     "title": "Who serves on the Public Safety Committee?",
     "entries": [
       {
         "ids": ["passage-129"],
-        "text": "The City lists Councilmember Jess Rivas as chair. Councilmembers Tyron Hampton, Justin Jones and Steve Madison also serve on the committee. In the official records I reviewed, I found no final approval of a permanent design or award of a construction contract."
+        "text": "The City lists Councilmember Jess Rivas as chair. Councilmembers Tyron Hampton, Justin Jones and Steve Madison also serve on the committee."
       }
     ]
   }

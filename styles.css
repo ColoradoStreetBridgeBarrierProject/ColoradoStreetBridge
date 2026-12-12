@@ -175,37 +175,11 @@ details[open] > summary { margin-bottom: 7px; }
 .timeline-entry .outcome strong { color: var(--ink); }
 .timeline-entry details { margin-top: 10px; font-size: .8125rem; }
 .timeline-entry .evidence-links { border: 0; padding-top: 0; margin-top: 8px; }
-.timeline-key { color: var(--dim); font-size: .8125rem; margin-bottom: 20px; }
 .year-timeline { max-width: 950px; }
 .year-timeline .timeline-item { grid-template-columns: 120px minmax(0,1fr); }
 .year-timeline .timeline-entry { padding-bottom: 32px; }
 .bridge-history-note { max-width: 76ch; color: var(--muted); font-size: 1rem; margin: 0 0 24px; }
 .bridge-history-note > h2 { font-size: 1.25rem; margin-bottom: 8px; }
-.milestone-explorer { margin: 0 0 32px; }
-.milestone-explorer > h2 { font-size: 1.25rem; margin-bottom: 8px; }
-.milestone-intro { color: var(--muted); font-size: .9375rem; }
-.milestone-controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
-.milestone-button { flex: 1 1 100px; min-width: 0; min-height: 48px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font-size: .875rem; line-height: 1.4; }
-.milestone-button:hover { border-color: var(--accent); }
-.milestone-button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--button-ink); font-weight: 650; }
-.milestone-detail { padding: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
-.milestone-date { color: var(--accent); font-size: .875rem; font-weight: 650; margin-bottom: 6px; }
-.milestone-detail .milestone-title { font-size: 1.2rem; margin-bottom: 20px; }
-.milestone-tracks { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.4fr); gap: 24px; margin-bottom: 12px; }
-.milestone-tracks > div { min-width: 0; border-top: 2px solid var(--line); padding-top: 12px; }
-.milestone-tracks > div:first-child { border-top-color: var(--accent); }
-.milestone-tracks p { font-size: .9375rem; color: var(--muted); }
-.milestone-tracks .milestone-track-label { color: var(--ink); font-weight: 650; margin-bottom: 8px; }
-.milestone-record-link { display: flex; align-items: center; min-height: 44px; width: fit-content; max-width: 100%; padding: 6px 0; font-size: .875rem; }
-.milestone-scope { color: var(--dim); font-size: .8125rem; margin-top: 12px; }
-@media (max-width: 600px) {
-  .milestone-detail { padding: 18px 16px; }
-  .milestone-tracks { grid-template-columns: minmax(0,1fr); gap: 18px; }
-  .milestone-button { flex-basis: 92px; }
-}
-@media print {
-  .milestone-explorer { display: none; }
-}
 .evidence-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; }
 .evidence-grid .wide { grid-column: 1/-1; }
 .limit-list { list-style: none; margin: 0; padding: 0; }
@@ -304,7 +278,8 @@ details[open] > summary { margin-bottom: 7px; }
 mark { color: var(--mark-ink); background: var(--mark-bg); border-radius: 2px; padding: 0 2px; }
 .footer { padding: 26px 0 40px; border-top: 1px solid var(--line); color: var(--dim); font-size: .8125rem; line-height: 1.75; }
 .footer p { max-width: 890px; margin-bottom: 12px; }
-.footer .memorial { margin-top: 22px; font-size: .9375rem; color: var(--muted); }
+.footer .memorial { max-width: 68ch; margin-top: 22px; font-size: .9375rem; color: var(--muted); }
+.footer .memorial strong { display: block; color: var(--ink); }
 .footer-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: .875rem; }
 .info-copy { max-width: 68ch; padding-bottom: 32px; font-size: 1rem; line-height: 1.7; color: var(--muted); }
 .info-copy h2 { margin-top: 28px; font-size: 1.25rem; color: var(--ink); }
@@ -521,11 +496,6 @@ h1, h2, h3, h4 { overflow-wrap: anywhere; }
 .remark-sequence dt { text-transform: none; letter-spacing: normal; }
 .remark-date, .directory-card .eyebrow { font-size: .8125rem; }
 .funding-detail, .directory-notes { margin: 18px 0 28px; }
-.decision-process { margin: 18px 0 28px; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
-.decision-process > summary { font-size: 1rem; min-height: 44px; }
-.decision-process > div { max-width: 78ch; padding: 4px 0 8px; }
-.decision-process dt { font-weight: 700; margin-top: 14px; }
-.decision-process dd { margin: 4px 0 0; }
 .funding-detail > summary, .directory-notes > summary { font-size: 1rem; }
 .funding-detail > p:first-of-type { margin-top: 16px; }
 .meeting-filters { flex-wrap: wrap; }
@@ -621,6 +591,7 @@ main:has(.return-search) :is(.remark-card,.timeline-item,.feature-card,.director
   margin-bottom:16px;
   text-wrap:balance;
 }
+.overview-summary .large + .large { margin-top: .8em; }
 .overview-summary .large { max-width:50ch; font-size:1.1875rem; line-height:1.55; margin:0; }
 .bridge-image { display:block; margin:0; }
 .bridge-image > a { display:block; }
@@ -640,13 +611,10 @@ main:has(.return-search) :is(.remark-card,.timeline-item,.feature-card,.director
 .overview-row .source-link { display:inline; padding:0; border:0; font-weight:inherit; }
 .overview-row .source-link span { white-space:nowrap; }
 .overview-links { display:flex; gap:0 1.4rem; flex-wrap:wrap; align-items:center; font-size:.975rem; margin:8px 0 -10px; }
-.overview-links a, .about-links a { display:inline-flex; align-items:center; min-height:44px; font-weight:550; }
+.overview-links a { display:inline-flex; align-items:center; min-height:44px; font-weight:550; }
 #about { padding-bottom:0; }
 #about .info-copy { padding:0; }
-#about h3 { margin:24px 0 6px; font-size:1.125rem; color:var(--ink); }
-#about #corrections + p { margin-bottom:4px; }
-#about #in-memory p { font-size:1rem; margin:0; }
-.shell:has(#about) .footer .memorial { display:none; }
+#about .info-copy p { margin:0; overflow-wrap:anywhere; }
 @media screen and (max-width:1100px) {
   .intro { grid-template-columns:minmax(0,1fr) minmax(220px,37%); gap:24px; }
   .overview-summary .large { font-size:1.125rem; }
@@ -864,25 +832,34 @@ main :is(a,button,summary,input,select) { scroll-margin-block:1rem; }
   .evidence-section .survey-table {min-width:0;}
   .evidence-section table {break-inside:avoid;}
 }
-/* A single set of controls for the eight selected dates. */
-.timeline-shortcuts { gap: 0 18px; margin: 0 0 18px; }
-.milestone-controls { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); }
-.milestone-button { padding: 8px 6px; border-color: var(--input-border); overflow-wrap: anywhere; }
-.milestone-tracks p, .milestone-intro, .timeline-entry p, .forecast-table :is(th,td) { font-size: 1rem; }
-.timeline-date, .timeline-key, .milestone-scope, .timeline-entry details { font-size: .875rem; }
-.timeline-entry h3, .milestone-title { text-wrap: pretty; }
+/* The timeline and its native year links use the same dates. */
+.section-head:has(+ .timeline-shortcuts) { margin-bottom: 0; padding-bottom: 16px; }
+.timeline-shortcuts { padding-block: 10px; border-bottom: 1px solid var(--line); margin-bottom: 28px; }
+.timeline-years, .timeline-topics { display:flex; flex-wrap:wrap; align-items:center; gap:0 1.25rem; }
+.timeline-years { gap:0 clamp(4px,1.25vw,20px); }
+.timeline-years a { justify-content:center; min-width:44px; font-weight:650; font-variant-numeric:tabular-nums; }
+.timeline-shortcuts a, .questions-link { display:inline-flex; min-height:44px; align-items:center; }
+.timeline-topics a { font-size:.9375rem; }
+.timeline-entry p, .forecast-table :is(th,td) { font-size: 1rem; }
+.timeline-date, .timeline-entry details { font-size: .9375rem; }
+.timeline-entry :is(h3,h4) { text-wrap: pretty; }
 .timeline-entry p { overflow-wrap: anywhere; }
-.milestone-record-link { font-size: .9375rem; }
+.timeline-entry .guide-section { margin-top: 1.25rem; }
+.timeline-entry .guide-section h4 { font-size: 1.0625rem; margin-bottom:.6rem; }
+.timeline-entry details > summary { min-height:44px; }
+.timeline-entry details[open] > summary { color:var(--accent); }
+@media (max-width: 40rem) {
+  .timeline-years { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:0; }
+  .timeline-years a { min-width:0; }
+  .timeline-topics { gap:0 .875rem; }
+}
+@media (max-width: 19rem) {
+  .timeline-years { grid-template-columns:repeat(auto-fit,minmax(min(100%,3.5rem),1fr)); }
+}
+@media print { .timeline-shortcuts, .questions-link { display:none; } }
 .forecast-table th[scope="row"] { font-weight: 500; }
 .forecast-table .source-link { display: flex; width: fit-content; max-width: 100%; padding-inline: 0; }
 .bridge-history-note nav a { display: flex; align-items: center; min-height: 44px; width: fit-content; max-width: 100%; }
-@media(max-width: 33rem) {
-  .milestone-controls { grid-template-columns: repeat(2, minmax(0,1fr)); }
-  .timeline-shortcuts { font-size: .9375rem; }
-}
-@media (max-width: 20rem) {
-  .milestone-controls { grid-template-columns: repeat(auto-fit, minmax(min(100%,7.5rem),1fr)); }
-}
 
 /* Longer accounts belong beside the decision they explain. */
 .guide-detail, .timeline-entry .guide-detail {
@@ -897,7 +874,7 @@ main :is(a,button,summary,input,select) { scroll-margin-block:1rem; }
 }
 .guide-detail .guide-detail { margin-left: min(3vw,20px); }
 .guide-section h2, .source-notes h2 { font-size: 1.25rem; line-height: 1.45; margin: 20px 0 12px; text-wrap: pretty; }
-.question-list { max-width: 100%; }
+.questions-link { margin: 4px 0 8px; }
 #project-delays { margin-block: 36px; }
 .guide-alias { display: inline; }
 .guide-cites { line-height: 1; }
@@ -915,13 +892,16 @@ figure.guide-passage > a span { display: inline-block; padding: 5px 0; font-size
 figure.guide-passage figcaption { font-size: .945rem; line-height: 1.65; color: var(--muted); }
 .source-notes { max-width: 74ch; overflow-wrap: anywhere; }
 .source-notes em { font-style: normal; }
-.source-notes .csb-source, .source-notes #illustrations { padding: 12px 0 20px; border-top: 1px solid var(--line); }
+.source-notes .csb-source, .source-notes #illustrations { border-top: 1px solid var(--line); }
+.source-notes .csb-source[open], .source-notes #illustrations { padding-bottom: 20px; }
+.csb-source > summary { font-weight: 600; padding-block: 14px; line-height: 1.5; text-wrap: pretty; }
+.csb-source[open] > summary { margin-bottom: 8px; }
 .source-notes h3 { margin: 28px 0 8px; }
 .source-notes li { margin: 0 0 10px; }
 .source-notes ul { list-style: none; padding: 0; }
 .source-notes li a { display: inline-block; line-height: 1.55; padding-block: 6px; }
 .source-notes .source-back a { display: inline-block; padding-block: 6px; font-weight: 600; }
-.source-notes .csb-source:target h2 { color: var(--accent); }
+.source-notes .csb-source[open] > summary { color: var(--accent); }
 .guide-passage:target { border-left: 3px solid var(--accent); padding-left: 12px; }
 .guide-detail summary:focus-visible,.guide-cites .csb-cite:focus-visible { outline-offset: 2px; }
 .mockup-views { margin:0 0 24px; border-top:1px solid var(--line); font:1rem/1.5 var(--font); }
@@ -934,13 +914,11 @@ figure.guide-passage figcaption { font-size: .945rem; line-height: 1.65; color: 
 .mockup-B { aspect-ratio:310/403; object-position:52.31884% center; }
 .mockup-C { aspect-ratio:313/403; object-position:right; }
 @media print {
-  .skip,.source-back,.source-passages,.mockup-views,.source-notes > details:first-of-type,
+  .skip,.source-back,.source-passages,.mockup-views,
   figure.guide-passage > a span { display: none !important; }
   .guide-detail, .csb-source { break-inside: auto; }
-  .guide-detail summary, .csb-source h2 { break-after: avoid; }
+  .guide-detail summary, .csb-source > summary { break-after: avoid; }
   figure.guide-passage { break-inside: avoid; }
   figure.guide-passage img { max-width: 100%; max-height: 30vh; object-fit: contain; }
   .guide-cites .csb-cite { min-width: 0; min-height: 0; padding: 0; font-size: .8em; vertical-align: super; }
 }
-/* About already carries the full dedication immediately above the footer. */
-.shell:has(#in-memory) .footer .memorial { display: none; }

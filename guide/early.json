@@ -1,5 +1,17 @@
 [
   {
+    "anchor": "bridge-photograph",
+    "slot": "photograph",
+    "title": "The bridge after restoration",
+    "entries": [
+      {
+        "ids": ["passage-4"],
+        "images": [1],
+        "text": "The bridge after its 1993 restoration. The concrete arches follow the curve across the Arroyo Seco. Photograph by BCA Associates."
+      }
+    ]
+  },
+  {
     "anchor": "bridge-history",
     "slot": "history",
     "title": "How the bridge changed the crossing",
@@ -11,11 +23,6 @@
       {
         "ids": ["passage-history-construction"],
         "text": "Builder John Drake Mercereau adapted engineer John Alexander Low Waddell’s design. Construction began in July 1912. Residents celebrated the opening with a parade of decorated cars."
-      },
-      {
-        "ids": ["passage-4"],
-        "images": [1],
-        "text": "The bridge after its 1993 restoration. The concrete arches follow the curve across the Arroyo Seco. Photograph by BCA Associates."
       },
       {
         "ids": ["passage-6"],
@@ -78,7 +85,7 @@
     "entries": [
       {
         "ids": ["passage-8", "passage-9"],
-        "text": "Pasadena recorded 28 deaths by suicide at the bridge from 2006 through 2016. On July 19, 2017, City staff told the Public Safety Committee that deaths and attempts had increased. They described several ways to prevent deaths."
+        "text": "Pasadena recorded 28 deaths by suicide at the bridge from 2006 through 2016. On July 19, 2017, City staff told the Public Safety Committee that incidents had risen in the first six months of the year. Staff cited an increase in deaths by suicide and suicide attempts when they explained the emergency fencing."
       },
       {
         "ids": ["passage-21", "passage-24"],
@@ -163,7 +170,7 @@
     "entries": [
       {
         "ids": ["passage-31", "passage-36"],
-        "text": "After a prolonged intervention on September 2, the City ordered a ten-foot fence. Crews installed it that month. It stayed in place while Pasadena reviewed permanent designs."
+        "text": "The City ordered a ten-foot fence to connect the sections around the seating areas on both sides of the bridge. The contractor began fabricating the fence on September 4. It stayed in place while Pasadena reviewed permanent designs."
       },
       {
         "ids": ["passage-33"],
@@ -172,7 +179,7 @@
       },
       {
         "ids": ["passage-34"],
-        "text": "A police table presented in 2021 lists ten deaths in 2017. In September 2018, Pasadena Now quoted then-City Manager Steve Mermell as saying nine. Police listed four deaths for all of 2018, one in 2019, none in 2020 and one through June 13, 2021. The 2018 count spans the months before and after installation. The records do not cover every recent year or tell us how much of the change was due to the fence."
+        "text": "The police table covers all of 2018. The September emergency order helps put that annual count in context. Public Works had already reported all four deaths by the time the City ordered the extension."
       }
     ]
   },

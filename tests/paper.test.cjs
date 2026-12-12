@@ -54,7 +54,11 @@ for(const group of guideData.groups){
     for(const n of entry.images||[]){
       const img=guideData.images[n-1];
       assert(img.alt.length>15&&img.width>0&&img.height>0);
-      assert(html.includes('assets/paper/'+img.file));
+      if(n===1){
+        assert.equal(group.path,'');
+        assert(html.includes('id="passage-4"')&&html.includes('bridge-preview.webp'));
+        assert(notes.includes('href="../#passage-4"'),'Credit links to the photograph on Overview');
+      }else assert(html.includes('assets/paper/'+img.file));
       assert(fs.statSync(path.join(root,'assets/paper',img.file)).size>1000);
     }
   }
@@ -68,6 +72,8 @@ for(let n=1;n<=51;n++){
   assert.equal(legacy.sources[anchor],'sources/#'+anchor);
   assert.equal(legacy.all[anchor],legacy.sources[anchor]);
   target(legacy.sources[anchor],anchor);
+  assert(notes.includes('<details id="'+anchor+'" class="csb-source scroll-focus" tabindex="-1"><summary>'));
+  assert.equal(notes.split('Source '+n+' · ').length-1,1,'One title for source '+n);
 }
 for(let n=1;n<=8;n++)assert(notes.includes('id="figure-'+n+'"'));
 for(const panel of ['A','B','C'])assert(page('alternatives-studied/').includes('class="mockup-'+panel+'"'));
