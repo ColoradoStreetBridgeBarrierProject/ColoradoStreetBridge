@@ -5,11 +5,13 @@ const noop=()=>{},nodes={},events={};
 const node=id=>nodes[id]??={innerHTML:'',value:'',dataset:{},setAttribute:noop,addEventListener:noop,querySelector:()=>node('heading'),querySelectorAll:()=>[],focus(){this.focused=true;},scrollIntoView(){this.scrolled=true;}};
 const context={document:{getElementById:node,querySelector:node,querySelectorAll:()=>[],addEventListener:(type,fn)=>events[type]=fn,documentElement:{dataset:{siteRoot:'./'},style:{setProperty:noop},classList:{add:noop,remove:noop,toggle:noop}}},location:new URL('https://coloradostreetbridgeproject.com/'),URL,URLSearchParams,addEventListener:noop,history:{pushState(_,__,href){context.location=new URL(href,context.location);}}};
 vm.createContext(context);
-for(const file of process.argv.includes('--bundle')?['assets/guide.js']:['search.js','speakers.js','other-speakers.js','resources.js','app.js'])vm.runInContext(read(file),context,{filename:file});
+for(const file of process.argv.includes('--bundle')?['assets/guide.js']:['search.js','guide/data.js','speakers.js','other-speakers.js','resources.js','app.js'])vm.runInContext(read(file),context,{filename:file});
 const run=code=>vm.runInContext(code,context),json=code=>JSON.parse(run('JSON.stringify('+code+')'));
 for(const topic of ['netting','landscaping','staffing','technology']){
   const html=run('alternatives('+JSON.stringify(topic)+')');
   assert(html.includes('data-route="speakers/all?topic='+topic+'"'));
+  const firstEntry=run('speakerEntries("all",'+JSON.stringify(topic)+')[0].remark.id');
+  assert(html.includes('/who-said-what/?topic='+topic+'#'+firstEntry),'Static topic links lead to the first matching exchange');
   assert(html.indexOf('class="related-reading"')>html.indexOf('Findings and limits'),'Keep the qualification before the onward link');
   const filtered=run('speakerView("all",'+JSON.stringify(topic)+')');
   assert(filtered.includes('data-route="alternatives/'+topic+'"'));
@@ -51,6 +53,17 @@ assert(!who.includes('Choose another meeting'));
 assert.equal((who.match(/class="meeting-record-link"/g)||[]).length,10);
 assert.equal((read('meetings-and-documents/index.html').match(/class="record-related"/g)||[]).length,10);
 for(const topic of ['netting','landscaping','staffing','technology'])assert(read('alternatives-studied/'+topic+'/index.html').includes('data-route="speakers/all?topic='+topic+'"'));
+// A reader who follows a numbered source should arrive at the same record
+// from the static guide and after in-page navigation.
+const sources=read('sources/index.html');
+const sourceNumbers=markup=>[...markup.matchAll(/\bid="csb-source-(\d+)"/g)].map(m=>Number(m[1]));
+assert.deepEqual(sourceNumbers(sources),Array.from({length:51},(_,i)=>i+1),'Retain every numbered source in order');
+assert.deepEqual(sourceNumbers(run('viewMarkup({view:"sources"})')),sourceNumbers(sources));
+for(const [page,view,number] of [['evidence-and-limits','evidence',30],['news-and-commentary','news',47]]){
+  const destination='sources/#csb-source-'+number;
+  assert(read(page+'/index.html').includes('href="../'+destination+'"'),page+': link directly to the source');
+  assert(run('viewMarkup({view:'+JSON.stringify(view)+'})').includes('href="/'+destination+'"'),view+': keep the same source after navigation');
+}
 const css=read('styles.css');
 assert(/\.related-reading a, \.meeting-record-link, \.record-related a\s*\{[^}]*min-height:\s*44px/.test(css));
 assert(/\.filter-actions\s*\{[^}]*flex-wrap:\s*wrap/.test(css));

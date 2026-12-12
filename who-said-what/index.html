@@ -25,9 +25,9 @@
   <title>Who said what | Colorado Street Bridge Project Guide</title>
   <link rel="canonical" href="https://coloradostreetbridgeproject.com/who-said-what/">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23132135'/%3E%3Cpath d='M7 6v20M16 6v20M25 6v20M5 12h22M5 21h22' stroke='%237edce0' stroke-width='2'/%3E%3C/svg%3E">
-  <script src="../theme.js?v=8ebb4214984d"></script>
-  <link rel="stylesheet" href="../styles.css?v=8d8ff05f1129">
-  <script src="../assets/guide.js?v=b3d2a4bf5a12" defer></script>
+  <script src="../theme.js?v=a5bb5b1f5776"></script>
+  <link rel="stylesheet" href="../styles.css?v=401575cd58a7">
+  <script src="../assets/guide.js?v=85e252906e3e" defer></script>
   <noscript><link rel="stylesheet" href="../noscript.css"></noscript>
 </head>
 <body>
@@ -51,37 +51,31 @@
       <a id="tab-speakers" href="../who-said-what/" data-view="speakers" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m1-15a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 4v2"/></svg><span>Who said what</span></a>
       <a id="tab-meetings" href="../meetings-and-documents/" data-view="meetings" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4m8-4v4M4 11h16m-12 4h3m2 0h3m-8 3h3"/></svg><span>Meetings &amp; documents</span></a>
       <a id="tab-news" href="../news-and-commentary/" data-view="news" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h13v16H5a2 2 0 0 1-2-2V7m14 1h4v10a2 2 0 0 1-4 0M7 8h6m-6 4h6m-6 4h6"/></svg><span>News &amp; commentary</span></a>
-      <a id="nav-paper" href="../paper/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6l2 2 2-2h6v16h-6l-2 1-2-1H4zM12 6v15"/></svg><span>Read the paper</span></a>
+      <a id="tab-about" href="../about/" data-view="about" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v1"/></svg><span>About this guide</span></a>
+      <a id="nav-sources" href="../sources/" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6l2 2 2-2h6v16h-6l-2 1-2-1H4zM12 6v15"/></svg><span>Sources</span></a>
     </nav>
-    <button class="theme-toggle" type="button" aria-label="Light mode" data-theme-toggle aria-pressed="false" hidden>Light mode</button>
+    <button class="theme-toggle" type="button" data-theme-toggle hidden>Use light mode</button>
     <div class="sidebar-bottom"><span class="independent-badge"><i aria-hidden="true"></i>Independent guide</span><a href="../preserved-records/">Preserved City records</a></div>
   </aside>
-  <div class="shell">
-    <section class="intro" aria-labelledby="site-title" hidden>
-      <div class="intro-copy">
-        <p class="eyebrow">INDEPENDENT PROJECT GUIDE</p>
-        <h1 id="site-title">Colorado Street Bridge<br>Barrier Enhancements Project</h1>
-        <p class="dek">Follow Pasadena’s work on a permanent suicide prevention barrier. The guide draws on City reports, meeting minutes, and recordings dating back to 2017.</p>
-      </div>
-      <div class="bridge-figure-group">
-        <figure class="bridge-image"><a href="../bridge.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Open the larger bridge photograph"><img src="../bridge-preview.webp" alt="The Colorado Street Bridge after its 1993 restoration, with concrete arches following the curve across the Arroyo Seco." width="620" height="250"></a><figcaption>After the 1993 restoration. BCA Associates.</figcaption></figure>
-        <div class="figure-links"><a href="../bridge.jpeg" target="_blank" rel="noopener noreferrer">Enlarge photograph</a><a href="https://www.cityofpasadena.net/commissions/wp-content/uploads/sites/31/HRTR-Colorado-Street-Bridge_11072019.pdf#page=20" target="_blank" rel="noopener noreferrer">Image source</a></div>
-      </div>
-    </section>
-    <main id="content" aria-labelledby="view-heading" tabindex="-1"><div class="section-head"><div><h1 id="view-heading">Questions, answers, and decisions</h1><p>Read selected exchanges in date order, with their background, responses, and supporting records.</p></div></div>
-    <div class="filter-bar scroll-focus" id="speaker-controls" tabindex="-1" aria-label="Speaker filters">
+  <div class="shell" id="site-title">
+    <main id="content" aria-labelledby="view-heading" tabindex="-1"><div class="section-head"><div><h1 id="view-heading">Questions, answers, and decisions</h1><p>Follow questions about the bridge through meeting recordings, minutes and interviews.</p></div></div>
+    <details class="speaker-controls scroll-focus" id="speaker-controls" tabindex="-1">
+    <summary>Filter by speaker, topic or year</summary>
+    <div class="filter-bar">
     <div class="speaker-filter speaker-filter-person"><label for="speaker-person">Choose a speaker</label><select id="speaker-person"><option value="all">All 24 speakers</option><option value="wilson" >Andy Wilson · Councilmember</option><option value="maloyan" >Ara Maloyan · Public Works director</option><option value="maue" >Brent Maue · City engineer</option><option value="augustin" >Chad Augustin · Fire chief</option><option value="masuda" >Gene Masuda · Councilmember</option><option value="devinck" >Greg de Vinck · Public Works director</option><option value="melbourn" >Hayden Melbourn · Principal engineer, Public Works</option><option value="kennedy" >John J. Kennedy · Councilmember</option><option value="delgado" >Julianna Delgado · Design Commission chair</option><option value="jones" >Justin Jones · Councilmember</option><option value="markarian" >Kris Markarian · Public Works</option><option value="mcaustin" >Margaret McAustin · Councilmember</option><option value="hawkesworth" >Matt Hawkesworth · Acting city manager</option><option value="johnson" >Michael Johnson · Public Health director</option><option value="cole" >Rick Cole · Councilmember</option><option value="kramer" >Sandri Kramer · Suicide prevention specialist</option><option value="line" >Steve Line · Design consultant</option><option value="madison" >Steve Madison · Councilmember</option><option value="mermell" >Steve Mermell · City manager</option><option value="mossman" >Sue Mossman · Pasadena Heritage</option><option value="tornek" >Terry Tornek · Mayor</option><option value="olmos" >Tony Olmos · Public Works director</option><option value="hampton" >Tyron Hampton · Councilmember</option><option value="gordo" >Victor Gordo · Councilmember / mayor</option></select></div>
     <div class="speaker-filter speaker-filter-topic"><label for="speaker-topic">Follow a topic</label><select id="speaker-topic"><option value="all" selected>All topics</option><option value="design" >Design and direction</option><option value="staffing" >Staffing and patrol</option><option value="landscaping" >Landscaping</option><option value="netting" >Netting and rescue</option><option value="technology" >Technology</option><option value="effectiveness" >Effectiveness and whether deaths move elsewhere</option><option value="funding" >Funding and project costs</option></select></div>
     <div class="speaker-filter speaker-filter-year"><label for="speaker-year">Choose a year</label><select id="speaker-year"><option value="all">All years</option><option value="2018" >2018</option><option value="2019" >2019</option><option value="2020" >2020</option><option value="2021" >2021</option><option value="2023" >2023</option><option value="2024" >2024</option><option value="2026" >2026</option></select></div></div>
+    </details>
     <p class="filter-actions"></p>
     <details class="meeting-jumps scroll-focus" id="meeting-index" tabindex="-1"><summary>Jump to a date (11)</summary><nav aria-label="Selected dates"><a href="../who-said-what/#maloyan-review" data-route="speakers/all/maloyan-review">April 23, 2018 · City Council (11)</a><a href="../who-said-what/#mossman-preservation" data-route="speakers/all/mossman-preservation">June 18, 2018 · Published interview (1)</a><a href="../who-said-what/#tornek-urgency" data-route="speakers/all/tornek-urgency">April 17, 2019 · Public Safety Committee (1)</a><a href="../who-said-what/#wilson-timetable" data-route="speakers/all/wilson-timetable">May 20, 2019 · City Council (1)</a><a href="../who-said-what/#kennedy-enclosure" data-route="speakers/all/kennedy-enclosure">February 3, 2020 · Public Safety Committee (1)</a><a href="../who-said-what/#mermell-opening" data-route="speakers/all/mermell-opening">August 18, 2021 · Public Safety Committee (16)</a><a href="../who-said-what/#madison-safety" data-route="speakers/all/madison-safety">November 15, 2023 · Public Safety Committee (15)</a><a href="../who-said-what/#melbourn-committee-forecast" data-route="speakers/all/melbourn-committee-forecast">December 5, 2023 · Historic Preservation Commission (1)</a><a href="../who-said-what/#delgado-alternatives" data-route="speakers/all/delgado-alternatives">January 9, 2024 · Design Commission (4)</a><a href="../who-said-what/#markarian-structural" data-route="speakers/all/markarian-structural">July 17, 2024 · Public Safety Committee (21)</a><a href="../who-said-what/#hawkesworth-bridge-funds" data-route="speakers/all/hawkesworth-bridge-funds">April 20, 2026 · Finance Committee / City Council (4)</a></nav></details>
-    <p class="source-legend">Each role is the one the speaker held at that meeting. To hear a passage, open the recording and go to the time shown. Recording times are approximate.</p>
+    <details class="guide-detail question-list"><summary>Five questions that came up at more than one meeting</summary><!--guide-extra--><section id="questions-across-meetings" class="guide-section scroll-focus"><h2>What changed when the same questions came up again?</h2><p id="passage-questions-1" class="guide-passage scroll-focus"><span class="guide-alias scroll-focus" id="passage-questions-2"></span><span class="guide-alias scroll-focus" id="passage-questions-3"></span><span class="guide-alias scroll-focus" id="csb-questions-note"></span>I followed five questions through the July 2024 review. Sometimes staff repeated an earlier finding. Other times, they came back with cost estimates or explained what engineers and rescue crews had learned about this bridge. The dates below show when I found each question in the records. Someone may have asked it earlier.</p></section><details id="questions-other-locations" class="guide-detail scroll-focus"><summary>Would deaths move elsewhere?</summary><p id="passage-questions-4" class="guide-passage scroll-focus"><span class="guide-alias scroll-focus" id="passage-questions-5"></span>In April 2018, Councilmembers Andy Wilson and Victor Gordo asked whether a barrier would simply move deaths to other places. Public Health Director Michael Johnson said the research showed an overall decline after barriers went up. <span class="guide-cites"><a class="csb-cite" id="ref-questions-citation-1" href="../sources/#csb-source-7" aria-label="Source 7">7</a></span></p><p id="passage-questions-6" class="guide-passage scroll-focus">In November 2023, Councilmember Justin Jones asked a similar question about attempts. Staff said people generally didn’t go to the next bridge. They agreed to bring health professionals to the next review. <span class="guide-cites"><a class="csb-cite" id="ref-questions-citation-2" href="../sources/#csb-source-14" aria-label="Source 14">14</a></span></p><p id="passage-questions-7" class="guide-passage scroll-focus">In July 2024, suicide prevention specialist Sandri Kramer explained why time matters. Restricting access can give a crisis time to ease or someone else a chance to help. <span class="guide-cites"><a class="csb-cite" id="ref-questions-citation-3" href="../sources/#csb-source-19" aria-label="Source 19">19</a></span></p></details><details id="questions-horizontal-net" class="guide-detail scroll-focus"><summary>Why did staff advise against a net?</summary><p id="passage-questions-8" class="guide-passage scroll-focus"><span class="guide-alias scroll-focus" id="passage-questions-9"></span>In April 2018, the task force gave horizontal netting a relatively high rating for effectiveness. It gave low ratings for appearance and the effect on emergency services. <span class="guide-cites"><a class="csb-cite" id="ref-questions-citation-4" href="../sources/#csb-source-17" aria-label="Source 17">17</a></span></p><p id="passage-questions-10" class="guide-passage scroll-focus">Councilmember Steve Madison raised netting again in November 2023. Design Commission Chair Julianna Delgado asked about it in January 2024. The Public Safety Committee took it up again in July. <span class="guide-cites"><a class="csb-cite" id="ref-questions-citation-5" href="../sources/#csb-source-14" aria-label="Source 14">14</a> <a class="csb-cite" id="ref-questions-citation-6" href="../sources/#csb-source-33" aria-label="Source 33">33</a> <a class="csb-cite" id="ref-questions-citation-7" href="../sources/#csb-source-18" aria-label="Source 18">18</a></span></p><p id="passage-questions-11" class="guide-passage scroll-focus">By July 2024, engineers had studied this bridge, staff had consulted Golden Gate Bridge officials and the Pasadena Fire Department had reviewed how crews would handle rescues. Staff said all the reviewers advised against a net here. The engineering work was still preliminary. <span class="guide-cites"><a class="csb-cite" id="ref-questions-citation-8" href="../sources/#csb-source-16" aria-label="Source 16">16</a> <a class="csb-cite" id="ref-questions-citation-9" href="../sources/#csb-source-18" aria-label="Source 18">18</a></span></p></details><details id="questions-planting" class="guide-detail scroll-focus"><summary>Could trees or ground cover replace a barrier?</summary><p id="passage-questions-12" class="guide-passage scroll-focus"><span class="guide-alias scroll-focus" id="passage-questions-13"></span>In April 2018, the task force reported that it found no scientific evidence that planting would cushion a fall or discourage an attempt. It considered trees only as an addition to a barrier. <span class="guide-cites"><a class="csb-cite" id="ref-questions-citation-10" href="../sources/#csb-source-5" aria-label="Source 5">5</a></span></p><p id="passage-questions-14" class="guide-passage scroll-focus">In November 2023, Councilmember Steve Madison asked about trees and shrubs. In January 2024, Design Commission Chair Julianna Delgado asked about other uses for the land below the bridge. <span class="guide-cites"><a class="csb-cite" id="ref-questions-citation-11" href="../sources/#csb-source-14" aria-label="Source 14">14</a> <a class="csb-cite" id="ref-questions-citation-12" href="../sources/#csb-source-33" aria-label="Source 33">33</a> <a class="csb-cite" id="ref-questions-citation-13" href="../sources/#csb-source-18" aria-label="Source 18">18</a></span></p><p id="passage-questions-15" class="guide-passage scroll-focus">In July 2024, Madison asked about ground cover, obstacles and layers of netting. Staff and consultants explained how the distance of a fall, the bridge’s structure, cost and appearance limited those options. <span class="guide-cites"><a class="csb-cite" id="ref-questions-citation-14" href="../sources/#csb-source-18" aria-label="Source 18">18</a></span></p></details><details id="questions-round-the-clock-patrols" class="guide-detail scroll-focus"><summary>Could patrols take the place of a barrier?</summary><p id="passage-questions-16" class="guide-passage scroll-focus"><span class="guide-alias scroll-focus" id="passage-questions-17"></span>In 2018, the task force considered patrols as extra protection alongside a barrier. <span class="guide-cites"><a class="csb-cite" id="ref-questions-citation-15" href="../sources/#csb-source-5" aria-label="Source 5">5</a></span></p><p id="passage-questions-18" class="guide-passage scroll-focus">In August 2021, the Public Safety Committee discussed whether staff on the bridge could replace a barrier or work alongside one. In November 2023, members asked about coverage and cost. Mayor Victor Gordo also asked whether seeing someone on duty could deter an attempt. <span class="guide-cites"><a class="csb-cite" id="ref-questions-citation-16" href="../sources/#csb-source-15" aria-label="Source 15">15</a></span></p><p id="passage-questions-19" class="guide-passage scroll-focus">In July 2024, staff estimated that 24-hour patrols would cost at least about $600,000 a year for private security or $1.16 million for law enforcement. Training and mental health support would cost extra. When Councilmember Justin Jones asked why staff ruled out patrols alone, they cited both cost and effectiveness. <span class="guide-cites"><a class="csb-cite" id="ref-questions-citation-17" href="../sources/#csb-source-16" aria-label="Source 16">16</a> <a class="csb-cite" id="ref-questions-citation-18" href="../sources/#csb-source-18" aria-label="Source 18">18</a></span></p></details><details id="questions-camera-response" class="guide-detail scroll-focus"><summary>Could someone offer help through a camera system?</summary><p id="passage-questions-20" class="guide-passage scroll-focus"><span class="guide-alias scroll-focus" id="passage-questions-21"></span>In 2018, the task force considered cameras and motion sensors as additions to a physical barrier. <span class="guide-cites"><a class="csb-cite" id="ref-questions-citation-19" href="../sources/#csb-source-5" aria-label="Source 5">5</a></span></p><p id="passage-questions-22" class="guide-passage scroll-focus"><span class="guide-alias scroll-focus" id="passage-questions-23"></span>In July 2024, Councilmember Tyron Hampton proposed cameras and motion detectors. Mayor Victor Gordo asked if someone watching the video could speak to a person on the bridge during a crisis. The discussion left open how that would work and gave no evidence that it could replace a barrier. <span class="guide-cites"><a class="csb-cite" id="ref-questions-citation-20" href="../sources/#csb-source-18" aria-label="Source 18">18</a> <a class="csb-cite" id="ref-questions-citation-21" href="../sources/#csb-source-20" aria-label="Source 20">20</a>  </span></p></details><!--/guide-extra--><!--guide-extra--><details id="madison-feasible-options" class="guide-detail scroll-focus"><summary>Had Pasadena considered every practical option by July 2024?</summary><p id="passage-116" class="guide-passage scroll-focus">Eight months after he asked about netting and landscaping in November 2023, Councilmember Steve Madison again called for an engineering solution. He asked about dense ground cover, physical obstacles and layers of netting. Staff and consultants discussed the distance of a fall, the bridge’s structure, the cost and how these measures would look. Madison repeated that human life and safety had to come before objects. <span class="guide-cites"><a class="csb-cite" id="ref-2024-citation-24" href="../sources/#csb-source-18" aria-label="Source 18">18</a> <a class="csb-cite" id="ref-2024-citation-25" href="../sources/#csb-source-22" aria-label="Source 22">22</a></span></p><p id="passage-117" class="guide-passage scroll-focus">Madison said leaders sometimes had to act even when none of the choices seemed good. He asked Kris Markarian, then acting director of Public Works, “Do you feel like we’ve really done our level best to exhaust all the feasible options?” Markarian described more than seven years of work with experts who brought different perspectives. She said, “we have truly exhausted looking at various mitigation measures,” then discussed the Golden Gate Bridge. <span class="guide-cites"><a class="csb-cite" id="ref-2024-citation-26" href="../sources/#csb-source-18" aria-label="Source 18">18</a></span></p></details><!--/guide-extra--></details>
+    <p class="source-legend">Each title reflects the speaker’s role at the time. Recording times are approximate.</p>
     <div class="speaker-heading"><h2>All speakers</h2><p role="status">76 entries · oldest first</p></div>
     
     <section class="meeting-group" aria-label="April 23, 2018 City Council"><div class="meeting-heading"><h3>April 23, 2018</h3><p>City Council</p><a class="meeting-record-link" href="../meetings-and-documents/#meeting-2018-04-23" data-route="meetings/meeting-2018-04-23" aria-label="Meeting documents for April 23, 2018 · City Council">Meeting documents →</a></div><div class="remarks"><article class="remark-card" id="maloyan-review" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Ara Maloyan<span class="speaker-role">Public Works director</span></p><time class="remark-date" datetime="2018-04-23">April 23, 2018</time><span class="remark-topic">Design and direction</span></div>
+    <div class="remark-top"><p class="remark-person">Ara Maloyan<span class="speaker-role">Public Works director</span></p><time class="remark-date" datetime="2018-04-23">April 23, 2018</time></div>
     <h4>Presenting the task-force alternatives review</h4>
-    <p class="remark-kind">Discussion summary</p>
+    <div class="remark-labels"><p class="remark-kind">Discussion summary</p><span class="remark-topic">Design and direction</span></div>
 
     <p>Maloyan presented the task-force recommendations following its comparison of physical barriers, netting, planting, patrols, technology, and self-help measures.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=25&amp;clip_id=4287" target="_blank" rel="noopener noreferrer">Open recording · go to 01:01:16 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -90,9 +84,9 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://ww2.cityofpasadena.net/2018%20Agendas/Apr_23_18/AR%208.pdf" target="_blank" rel="noopener noreferrer">Task-force report <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://www.cityofpasadena.net/public-works/wp-content/uploads/sites/29/2018-04-18-Colorado-Bridge-Safety-Comm.pdf" target="_blank" rel="noopener noreferrer">Alternatives presentation <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://ww2.cityofpasadena.net/2018%20Agendas/May_07_18/2018%2004%2023%20CC%20MIN.pdf#page=5" target="_blank" rel="noopener noreferrer">Adopted motion · p. 5 <span aria-hidden="true">↗</span></a></li></ul></details>
   </article><article class="remark-card" id="maloyan-landscape" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Ara Maloyan<span class="speaker-role">Public Works director</span></p><time class="remark-date" datetime="2018-04-23">April 23, 2018</time><span class="remark-topic">Landscaping</span></div>
+    <div class="remark-top"><p class="remark-person">Ara Maloyan<span class="speaker-role">Public Works director</span></p><time class="remark-date" datetime="2018-04-23">April 23, 2018</time></div>
     <h4>Explaining the limits on planting below the bridge</h4>
-    <p class="remark-kind">Discussion summary</p>
+    <div class="remark-labels"><p class="remark-kind">Discussion summary</p><span class="remark-topic">Landscaping</span></div>
 
     <p>The Public Works presentation identified roughly 20 percent of the span where trees could not be planted.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=25&amp;clip_id=4287" target="_blank" rel="noopener noreferrer">Open recording · go to 01:04:17 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -101,20 +95,20 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://ww2.cityofpasadena.net/2018%20Agendas/Apr_23_18/AR%208.pdf#page=3" target="_blank" rel="noopener noreferrer">Landscaping findings · p. 3 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7033" target="_blank" rel="noopener noreferrer">Later Madison question · 00:33:24 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7088" target="_blank" rel="noopener noreferrer">Later Delgado suggestions · 00:47:03 <span aria-hidden="true">↗</span></a></li></ul></details>
   </article><article class="remark-card" id="masuda-access" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Gene Masuda<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2018-04-23">April 23, 2018</time><span class="remark-topic">Design and direction</span></div>
-    <h4>Asking whether pedestrian access could be prohibited</h4>
-    <p class="remark-kind">Discussion summary</p>
+    <div class="remark-top"><p class="remark-person">Gene Masuda<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2018-04-23">April 23, 2018</time></div>
+    <h4>Could the City close the bridge to pedestrians?</h4>
+    <div class="remark-labels"><p class="remark-kind">Discussion summary</p><span class="remark-topic">Design and direction</span></div>
 
-    <p>Masuda asked whether pedestrians could simply be prohibited from the bridge.</p>
+    <p>Councilmember Gene Masuda raised the question. Public Works Director Ara Maloyan said the City would also have to close the bridge to vehicles to keep people off it. He called that impossible.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=25&amp;clip_id=4287" target="_blank" rel="noopener noreferrer">Open recording · go to 01:14:36 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
-    <p class="remark-response">Maloyan answered that a pedestrian ban would not prevent access without closing the bridge to vehicle traffic as well, which he called impossible.</p>
+
 
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://ww2.cityofpasadena.net/2018%20Agendas/Apr_23_18/AR%208.pdf" target="_blank" rel="noopener noreferrer">Task-force report <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://ww2.cityofpasadena.net/2018%20Agendas/May_07_18/2018%2004%2023%20CC%20MIN.pdf" target="_blank" rel="noopener noreferrer">Council minutes <span aria-hidden="true">↗</span></a></li></ul></details>
   </article><article class="remark-card" id="mcaustin-scope" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Margaret McAustin<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2018-04-23">April 23, 2018</time><span class="remark-topic">Design and direction</span></div>
+    <div class="remark-top"><p class="remark-person">Margaret McAustin<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2018-04-23">April 23, 2018</time></div>
     <h4>Asking what the consultant would actually study</h4>
-    <p class="remark-kind">Discussion summary</p>
+    <div class="remark-labels"><p class="remark-kind">Discussion summary</p><span class="remark-topic">Design and direction</span></div>
 
     <p>McAustin asked what work the design consultant would undertake, then asked at 01:22:55 whether a range of options would be developed.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=25&amp;clip_id=4287" target="_blank" rel="noopener noreferrer">Open recording · go to 01:20:21 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -123,9 +117,9 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=25&amp;clip_id=4287" target="_blank" rel="noopener noreferrer">Maloyan’s scope answer · 01:20:58 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=25&amp;clip_id=4287" target="_blank" rel="noopener noreferrer">McAustin’s options follow-up · 01:22:55 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=25&amp;clip_id=4287" target="_blank" rel="noopener noreferrer">Maloyan’s options answer · 01:23:11 <span aria-hidden="true">↗</span></a></li></ul></details>
   </article><article class="remark-card" id="maloyan-consultant-scope" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Ara Maloyan<span class="speaker-role">Public Works director</span></p><time class="remark-date" datetime="2018-04-23">April 23, 2018</time><span class="remark-topic">Design and direction</span></div>
+    <div class="remark-top"><p class="remark-person">Ara Maloyan<span class="speaker-role">Public Works director</span></p><time class="remark-date" datetime="2018-04-23">April 23, 2018</time></div>
     <h4>Explaining what the next consultant would design</h4>
-    <p class="remark-kind">Discussion summary</p>
+    <div class="remark-labels"><p class="remark-kind">Discussion summary</p><span class="remark-topic">Design and direction</span></div>
 
     <p>In response to McAustin, Maloyan said the next phase would develop vertical-barrier options.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=25&amp;clip_id=4287" target="_blank" rel="noopener noreferrer">Open recording · go to 01:20:58 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -134,9 +128,9 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=25&amp;clip_id=4287" target="_blank" rel="noopener noreferrer">McAustin’s scope question · 01:20:21 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=25&amp;clip_id=4287" target="_blank" rel="noopener noreferrer">Range-of-options answer · 01:23:11 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://ww2.cityofpasadena.net/2018%20Agendas/Apr_23_18/AR%208.pdf#page=3" target="_blank" rel="noopener noreferrer">Next-phase tasks · p. 3 <span aria-hidden="true">↗</span></a></li></ul></details>
   </article><article class="remark-card" id="wilson-substitution" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Andy Wilson<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2018-04-23">April 23, 2018</time><span class="remark-topic">Effectiveness and whether deaths move elsewhere</span></div>
+    <div class="remark-top"><p class="remark-person">Andy Wilson<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2018-04-23">April 23, 2018</time></div>
     <h4>Asking whether deaths would move elsewhere</h4>
-    <p class="remark-kind">Discussion summary</p>
+    <div class="remark-labels"><p class="remark-kind">Discussion summary</p><span class="remark-topic">Effectiveness and whether deaths move elsewhere</span></div>
 
     <p>Wilson asked whether restricting access at this bridge would simply move the problem to another location.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=25&amp;clip_id=4287" target="_blank" rel="noopener noreferrer">Open recording · go to 01:24:11 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -145,9 +139,9 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=25&amp;clip_id=4287" target="_blank" rel="noopener noreferrer">Public Health answer · 01:27:14 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=25&amp;clip_id=4287" target="_blank" rel="noopener noreferrer">Gordo’s regional follow-up · 01:31:15 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=25&amp;clip_id=4287" target="_blank" rel="noopener noreferrer">Johnson’s Toronto reference · 01:32:15 <span aria-hidden="true">↗</span></a></li></ul></details>
   </article><article class="remark-card" id="johnson-regional" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Michael Johnson<span class="speaker-role">Public Health director</span></p><time class="remark-date" datetime="2018-04-23">April 23, 2018</time><span class="remark-topic">Effectiveness and whether deaths move elsewhere</span></div>
+    <div class="remark-top"><p class="remark-person">Michael Johnson<span class="speaker-role">Public Health director</span></p><time class="remark-date" datetime="2018-04-23">April 23, 2018</time></div>
     <h4>Would deaths fall overall or move elsewhere?</h4>
-    <p class="remark-kind">Discussion summary</p>
+    <div class="remark-labels"><p class="remark-kind">Discussion summary</p><span class="remark-topic">Effectiveness and whether deaths move elsewhere</span></div>
 
     <p>Johnson described research suggesting that barriers at bridges known for suicide could reduce broader deaths rather than merely shift them elsewhere.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=25&amp;clip_id=4287" target="_blank" rel="noopener noreferrer">Open recording · go to 01:27:14 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -156,9 +150,9 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=25&amp;clip_id=4287" target="_blank" rel="noopener noreferrer">Wilson’s question · 01:24:11 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=25&amp;clip_id=4287" target="_blank" rel="noopener noreferrer">Gordo’s follow-up · 01:31:15 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=25&amp;clip_id=4287" target="_blank" rel="noopener noreferrer">Johnson’s study reference · 01:32:15 <span aria-hidden="true">↗</span></a></li></ul></details>
   </article><article class="remark-card" id="gordo-2018-regional" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Victor Gordo<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2018-04-23">April 23, 2018</time><span class="remark-topic">Effectiveness and whether deaths move elsewhere</span></div>
+    <div class="remark-top"><p class="remark-person">Victor Gordo<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2018-04-23">April 23, 2018</time></div>
     <h4>Would deaths fall across the region or move elsewhere?</h4>
-    <p class="remark-kind">Discussion summary</p>
+    <div class="remark-labels"><p class="remark-kind">Discussion summary</p><span class="remark-topic">Effectiveness and whether deaths move elsewhere</span></div>
 
     <p>Gordo asked whether a bridge barrier would reduce deaths across the region or simply change where they occurred. He then asked about the supporting study.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=25&amp;clip_id=4287" target="_blank" rel="noopener noreferrer">Open recording · go to 01:31:15 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -167,9 +161,9 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=25&amp;clip_id=4287" target="_blank" rel="noopener noreferrer">Earlier Public Health answer · 01:27:14 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=25&amp;clip_id=4287" target="_blank" rel="noopener noreferrer">Johnson answers Gordo · 01:31:51 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=25&amp;clip_id=4287" target="_blank" rel="noopener noreferrer">Gordo asks about the study · 01:32:08 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=25&amp;clip_id=4287" target="_blank" rel="noopener noreferrer">Johnson resumes · 01:32:15 <span aria-hidden="true">↗</span></a></li></ul></details>
   </article><article class="remark-card" id="tornek-consensus" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Terry Tornek<span class="speaker-role">Mayor</span></p><time class="remark-date" datetime="2018-04-23">April 23, 2018</time><span class="remark-topic">Design and direction</span></div>
+    <div class="remark-top"><p class="remark-person">Terry Tornek<span class="speaker-role">Mayor</span></p><time class="remark-date" datetime="2018-04-23">April 23, 2018</time></div>
     <h4>Anticipating a harder design debate</h4>
-    <p class="remark-kind">Working-transcript excerpt</p>
+    <div class="remark-labels"><p class="remark-kind">Working-transcript excerpt</p><span class="remark-topic">Design and direction</span></div>
     <p class="remark-excerpt">“This is probably the highest level of consensus we’ll achieve in this process, I predict.”</p>
     <p>Tornek predicted that agreement would become more difficult once specific designs were presented.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=25&amp;clip_id=4287" target="_blank" rel="noopener noreferrer">Open recording · go to 01:36:06 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -178,9 +172,9 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://ww2.cityofpasadena.net/2018%20Agendas/May_07_18/2018%2004%2023%20CC%20MIN.pdf#page=5" target="_blank" rel="noopener noreferrer">Council minutes · p. 5 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=25&amp;clip_id=4287" target="_blank" rel="noopener noreferrer">Later “harbinger” remark · 01:39:13 <span aria-hidden="true">↗</span></a></li></ul><p class="source-note">April 2018 working transcript.</p></details>
   </article><article class="remark-card" id="madison-2018-motion" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Steve Madison<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2018-04-23">April 23, 2018</time><span class="remark-topic">Design and direction</span></div>
+    <div class="remark-top"><p class="remark-person">Steve Madison<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2018-04-23">April 23, 2018</time></div>
     <h4>Moving the permanent-barrier recommendation</h4>
-    <p class="remark-kind">Discussion summary</p>
+    <div class="remark-labels"><p class="remark-kind">Discussion summary</p><span class="remark-topic">Design and direction</span></div>
 
     <p>Madison moved approval of the task-force recommendation. Hampton seconded it, and the Council approved it unanimously.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=25&amp;clip_id=4287" target="_blank" rel="noopener noreferrer">Open recording · go to 01:39:51 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -189,9 +183,9 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://ww2.cityofpasadena.net/2018%20Agendas/May_07_18/2018%2004%2023%20CC%20MIN.pdf#page=5" target="_blank" rel="noopener noreferrer">Adopted motion · p. 5 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://ww2.cityofpasadena.net/2018%20Agendas/Apr_23_18/AR%208.pdf" target="_blank" rel="noopener noreferrer">Task-force recommendation <span aria-hidden="true">↗</span></a></li></ul><p class="source-note">Council minutes, page 5. The recording time locates the motion and approval.</p></details>
   </article><article class="remark-card" id="hampton-2018-action" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Tyron Hampton<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2018-04-23">April 23, 2018</time><span class="remark-topic">Design and direction</span></div>
+    <div class="remark-top"><p class="remark-person">Tyron Hampton<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2018-04-23">April 23, 2018</time></div>
     <h4>Supporting the barrier direction and interim fencing</h4>
-    <p class="remark-kind">Discussion summary</p>
+    <div class="remark-labels"><p class="remark-kind">Discussion summary</p><span class="remark-topic">Design and direction</span></div>
 
     <p>The official minutes record Hampton’s request to consider temporary fencing at the bridge’s ends and approaches until an approved design could be built. He also seconded the staff recommendation.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=25&amp;clip_id=4287" target="_blank" rel="noopener noreferrer">Open recording · go to 01:39:51 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -200,9 +194,9 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://ww2.cityofpasadena.net/2018%20Agendas/May_07_18/2018%2004%2023%20CC%20MIN.pdf#page=5" target="_blank" rel="noopener noreferrer">Hampton’s request and the Council action · p. 5 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://ww2.cityofpasadena.net/2018%20Agendas/Apr_23_18/AR%208.pdf" target="_blank" rel="noopener noreferrer">Task-force recommendation <span aria-hidden="true">↗</span></a></li></ul><p class="source-note">Council minutes, page 5, document the request and second. The recording time locates the motion and approval. Hampton’s temporary-fencing request is documented in the minutes.</p></details>
   </article></div><nav class="meeting-tools" aria-label="Continue after April 23, 2018 City Council"><a href="../who-said-what/#speaker-controls" data-scroll-target="speaker-controls">↑ Back to filters</a><a href="../who-said-what/#meeting-index" data-scroll-target="meeting-index">Choose another date</a></nav></section><section class="meeting-group" aria-label="June 18, 2018 Published interview"><div class="meeting-heading"><h3>June 18, 2018</h3><p>Published interview</p></div><div class="remarks"><article class="remark-card" id="mossman-preservation" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Sue Mossman<span class="speaker-role">Pasadena Heritage</span></p><time class="remark-date" datetime="2018-06-18">June 18, 2018</time><span class="remark-topic">Design and direction</span></div>
+    <div class="remark-top"><p class="remark-person">Sue Mossman<span class="speaker-role">Pasadena Heritage</span></p><time class="remark-date" datetime="2018-06-18">June 18, 2018</time></div>
     <h4>Describing the preservation and safety tradeoff</h4>
-    <p class="remark-kind">Written-record summary</p>
+    <div class="remark-labels"><p class="remark-kind">Written-record summary</p><span class="remark-topic">Design and direction</span></div>
 
     <p>In a 2018 interview, Mossman discussed the difficulty of protecting people while respecting the bridge’s historic design.</p>
     <p class="recording-link">Written source. Open the supporting records below.</p>
@@ -211,9 +205,9 @@
     <p class="remark-followup"><strong>Later</strong> The 2021 committee minutes later record her appreciation for the staff and design team, the lack of task-force consensus on the designs, and her call for further exploration.</p>
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://lamag.com/architecture/colorado-street-bridge/" target="_blank" rel="noopener noreferrer">Los Angeles magazine interview <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://www.cityofpasadena.net/public-works/wp-content/uploads/sites/29/2021-08-18-Public-Safety-Committee-Minutes.pdf#page=2" target="_blank" rel="noopener noreferrer">August 2021 minutes · p. 2 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://wpra.net/wp-content/uploads/2025/12/2026-A-Winter-newsletter.pdf#page=8" target="_blank" rel="noopener noreferrer">Winter 2026 preservation commentary · p. 8 <span aria-hidden="true">↗</span></a></li></ul><p class="source-note">June 18, 2018 Los Angeles magazine interview. The August 2021 minutes and Winter 2026 column provide later context.</p></details>
   </article></div><nav class="meeting-tools" aria-label="Continue after June 18, 2018 Published interview"><a href="../who-said-what/#speaker-controls" data-scroll-target="speaker-controls">↑ Back to filters</a><a href="../who-said-what/#meeting-index" data-scroll-target="meeting-index">Choose another date</a></nav></section><section class="meeting-group" aria-label="April 17, 2019 Public Safety Committee"><div class="meeting-heading"><h3>April 17, 2019</h3><p>Public Safety Committee</p><a class="meeting-record-link" href="../meetings-and-documents/#meeting-2019-04-17" data-route="meetings/meeting-2019-04-17" aria-label="Meeting documents for April 17, 2019 · Public Safety Committee">Meeting documents →</a></div><div class="remarks"><article class="remark-card" id="tornek-urgency" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Terry Tornek<span class="speaker-role">Mayor</span></p><time class="remark-date" datetime="2019-04-17">April 17, 2019</time><span class="remark-topic">Design and direction</span></div>
+    <div class="remark-top"><p class="remark-person">Terry Tornek<span class="speaker-role">Mayor</span></p><time class="remark-date" datetime="2019-04-17">April 17, 2019</time></div>
     <h4>Asking for a shorter consultant schedule</h4>
-    <p class="remark-kind">Written-record summary</p>
+    <div class="remark-labels"><p class="remark-kind">Written-record summary</p><span class="remark-topic">Design and direction</span></div>
 
     <p>The April 2019 minutes record Tornek’s concern that the proposed schedule was too slow given the urgency of the issue.</p>
     <p class="recording-link">Written source. Open the supporting records below.</p>
@@ -222,20 +216,20 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://coloradostreetbridgeproject.com/preserved-records/2019-04-17_Public_Safety_Committee_Minutes.pdf" target="_blank" rel="noopener noreferrer">Preserved April 2019 minutes · pp. 2–3</a></li><li><a class="source-link" href="https://coloradostreetbridgeproject.com/preserved-records/2019-05-15_Public_Safety_Committee_Minutes.pdf" target="_blank" rel="noopener noreferrer">Preserved May 2019 minutes · pp. 2–3</a></li><li><a class="source-link" href="https://ww2.cityofpasadena.net/2019%20Agendas/May_20_19/AR%207.pdf#page=2" target="_blank" rel="noopener noreferrer">Revised contract report · p. 2 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?clip_id=4580&amp;view_id=25" target="_blank" rel="noopener noreferrer">Revised schedule presentation · 00:50:01 <span aria-hidden="true">↗</span></a></li></ul><p class="source-note">April 17 and May 15, 2019 committee minutes. Recordings were unavailable for review.</p></details>
   </article></div><nav class="meeting-tools" aria-label="Continue after April 17, 2019 Public Safety Committee"><a href="../who-said-what/#speaker-controls" data-scroll-target="speaker-controls">↑ Back to filters</a><a href="../who-said-what/#meeting-index" data-scroll-target="meeting-index">Choose another date</a></nav></section><section class="meeting-group" aria-label="May 20, 2019 City Council"><div class="meeting-heading"><h3>May 20, 2019</h3><p>City Council</p><a class="meeting-record-link" href="../meetings-and-documents/#meeting-2019-05-20" data-route="meetings/meeting-2019-05-20" aria-label="Meeting documents for May 20, 2019 · City Council">Meeting documents →</a></div><div class="remarks"><article class="remark-card" id="wilson-timetable" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Andy Wilson<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2019-05-20">May 20, 2019</time><span class="remark-topic">Design and direction</span></div>
+    <div class="remark-top"><p class="remark-person">Andy Wilson<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2019-05-20">May 20, 2019</time></div>
     <h4>Calling attention to the length of the project</h4>
-    <p class="remark-kind">Quotation</p>
+    <div class="remark-labels"><p class="remark-kind">Quotation</p><span class="remark-topic">Design and direction</span></div>
     <p class="remark-excerpt">“almost a four or five year project”</p>
     <p>Wilson called attention to the project’s length, even after staff shortened the proposed design schedule.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?clip_id=4580&amp;view_id=25" target="_blank" rel="noopener noreferrer">Open recording · go to 00:51:54 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
-    <p class="remark-response">Staff moved its design completion target from February 2021 to April 2020 and reduced the proposed contract from $700,000 to $500,000. Construction was expected around August 2020, provided the City approved additional construction funding.</p>
+    <p class="remark-response">Staff moved its design completion target from February 2021 to April 2020 and reduced the proposed contract from $700,000 to $500,000. Construction could begin in August 2020 if the City approved additional funding.</p>
     <details class="earlier-work"><summary>Background</summary><p>The April committee had asked staff to revisit the schedule and budget.</p></details>
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://ww2.cityofpasadena.net/2019%20Agendas/May_20_19/AR%207.pdf#page=2" target="_blank" rel="noopener noreferrer">Staff report · p. 2 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?clip_id=4580&amp;view_id=25" target="_blank" rel="noopener noreferrer">Schedule and contract changes · 00:50:01 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?clip_id=4580&amp;view_id=25" target="_blank" rel="noopener noreferrer">Construction forecast · 00:51:05 <span aria-hidden="true">↗</span></a></li></ul><p class="source-note">The Council report supplies the schedule and contract changes.</p></details>
   </article></div><nav class="meeting-tools" aria-label="Continue after May 20, 2019 City Council"><a href="../who-said-what/#speaker-controls" data-scroll-target="speaker-controls">↑ Back to filters</a><a href="../who-said-what/#meeting-index" data-scroll-target="meeting-index">Choose another date</a></nav></section><section class="meeting-group" aria-label="February 3, 2020 Public Safety Committee"><div class="meeting-heading"><h3>February 3, 2020</h3><p>Public Safety Committee</p><a class="meeting-record-link" href="../meetings-and-documents/#meeting-2020-02-03" data-route="meetings/meeting-2020-02-03" aria-label="Meeting documents for February 3, 2020 · Public Safety Committee">Meeting documents →</a></div><div class="remarks"><article class="remark-card" id="kennedy-enclosure" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">John J. Kennedy<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2020-02-03">February 3, 2020</time><span class="remark-topic">Design and direction</span></div>
+    <div class="remark-top"><p class="remark-person">John J. Kennedy<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2020-02-03">February 3, 2020</time></div>
     <h4>Requesting a fuller enclosure comparison</h4>
-    <p class="remark-kind">Written-record summary</p>
+    <div class="remark-labels"><p class="remark-kind">Written-record summary</p><span class="remark-topic">Design and direction</span></div>
 
     <p>The February 2020 minutes record Kennedy’s request for cost information on an enclosure option.</p>
     <p class="recording-link">Written source. Open the supporting records below.</p>
@@ -244,9 +238,9 @@
     <p class="remark-followup"><strong>Later</strong> The August 2021 presentation included a refined enclosure concept and a design-goal comparison.</p>
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://coloradostreetbridgeproject.com/preserved-records/2020-02-03_Public_Safety_Committee_Minutes.pdf" target="_blank" rel="noopener noreferrer">Preserved February 2020 minutes · pp. 2–3</a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=5742" target="_blank" rel="noopener noreferrer">Later design-goal comparison · 00:48:33 <span aria-hidden="true">↗</span></a></li></ul><p class="source-note">City Clerk-supplied minutes, pages 2–3. The City Clerk’s Department reported that it did not have a recording.</p></details>
   </article></div><nav class="meeting-tools" aria-label="Continue after February 3, 2020 Public Safety Committee"><a href="../who-said-what/#speaker-controls" data-scroll-target="speaker-controls">↑ Back to filters</a><a href="../who-said-what/#meeting-index" data-scroll-target="meeting-index">Choose another date</a></nav></section><section class="meeting-group" aria-label="August 18, 2021 Public Safety Committee"><div class="meeting-heading"><h3>August 18, 2021</h3><p>Public Safety Committee</p><a class="meeting-record-link" href="../meetings-and-documents/#meeting-2021-08-18" data-route="meetings/meeting-2021-08-18" aria-label="Meeting documents for August 18, 2021 · Public Safety Committee">Meeting documents →</a></div><div class="remarks"><article class="remark-card" id="mermell-opening" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Steve Mermell<span class="speaker-role">City manager</span></p><time class="remark-date" datetime="2021-08-18">August 18, 2021</time><span class="remark-topic">Design and direction</span></div>
+    <div class="remark-top"><p class="remark-person">Steve Mermell<span class="speaker-role">City manager</span></p><time class="remark-date" datetime="2021-08-18">August 18, 2021</time></div>
     <h4>Requesting discussion and direction on the designs</h4>
-    <p class="remark-kind">Quotation</p>
+    <div class="remark-labels"><p class="remark-kind">Quotation</p><span class="remark-topic">Design and direction</span></div>
     <p class="remark-excerpt">“get it right”</p>
     <p>Mermell opened the item by seeking committee discussion and direction on the permanent designs.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=5742" target="_blank" rel="noopener noreferrer">Open recording · go to 00:07:39 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -255,9 +249,9 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://www.cityofpasadena.net/public-works/wp-content/uploads/sites/29/2021-08-18-Public-Safety-Committee-Agenda.pdf" target="_blank" rel="noopener noreferrer">Staff report and alternatives <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=5742" target="_blank" rel="noopener noreferrer">Closing summary · 01:43:48 <span aria-hidden="true">↗</span></a></li></ul><p class="source-note">The opening phrase also appears in the City-hosted captions.</p></details>
   </article><article class="remark-card" id="markarian-procurement" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Kris Markarian<span class="speaker-role">Public Works</span></p><time class="remark-date" datetime="2021-08-18">August 18, 2021</time><span class="remark-topic">Design and direction</span></div>
+    <div class="remark-top"><p class="remark-person">Kris Markarian<span class="speaker-role">Public Works</span></p><time class="remark-date" datetime="2021-08-18">August 18, 2021</time></div>
     <h4>Explaining a pandemic procurement and fabrication delay</h4>
-    <p class="remark-kind">Discussion summary</p>
+    <div class="remark-labels"><p class="remark-kind">Discussion summary</p><span class="remark-topic">Design and direction</span></div>
 
     <p>Markarian described delays obtaining materials and fabricating the mockups during the pandemic.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=5742" target="_blank" rel="noopener noreferrer">Open recording · go to 00:14:14 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -266,9 +260,9 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://www.cityofpasadena.net/public-works/wp-content/uploads/sites/29/2021-08-18-Public-Safety-Committee-Agenda.pdf" target="_blank" rel="noopener noreferrer">August 2021 staff report <span aria-hidden="true">↗</span></a></li></ul><p class="source-note">Checked against the recording at 00:14:14–00:14:32.</p></details>
   </article><article class="remark-card" id="line-comparison" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Steve Line<span class="speaker-role">Design consultant</span></p><time class="remark-date" datetime="2021-08-18">August 18, 2021</time><span class="remark-topic">Design and direction</span></div>
+    <div class="remark-top"><p class="remark-person">Steve Line<span class="speaker-role">Design consultant</span></p><time class="remark-date" datetime="2021-08-18">August 18, 2021</time></div>
     <h4>Comparing the refined enclosure against design goals</h4>
-    <p class="remark-kind">Discussion summary</p>
+    <div class="remark-labels"><p class="remark-kind">Discussion summary</p><span class="remark-topic">Design and direction</span></div>
 
     <p>Line compared the developed concepts, including a refined enclosure, against the project’s design goals.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=5742" target="_blank" rel="noopener noreferrer">Open recording · go to 00:48:33 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -277,9 +271,9 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://coloradostreetbridgeproject.com/preserved-records/2020-02-03_Public_Safety_Committee_Minutes.pdf" target="_blank" rel="noopener noreferrer">Preserved February 2020 minutes</a></li><li><a class="source-link" href="https://www.cityofpasadena.net/public-works/wp-content/uploads/sites/29/2021-08-18-Public-Safety-Committee-Agenda.pdf" target="_blank" rel="noopener noreferrer">August 2021 report <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=5742" target="_blank" rel="noopener noreferrer">Kennedy on narrowing · 01:16:41 <span aria-hidden="true">↗</span></a></li></ul></details>
   </article><article class="remark-card" id="madison-coupling" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Steve Madison<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2021-08-18">August 18, 2021</time><span class="remark-topic">Effectiveness and whether deaths move elsewhere</span></div>
+    <div class="remark-top"><p class="remark-person">Steve Madison<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2021-08-18">August 18, 2021</time></div>
     <h4>Explaining why interrupting access can matter</h4>
-    <p class="remark-kind">Caption excerpt</p>
+    <div class="remark-labels"><p class="remark-kind">Caption excerpt</p><span class="remark-topic">Effectiveness and whether deaths move elsewhere</span></div>
     <p class="remark-excerpt">“really disruptive action is required to be able to prevent the suicide”</p>
     <p>Madison discussed Malcolm Gladwell’s account of coupling between a place and a method and explained why disrupting that relationship mattered to the bridge.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=5742" target="_blank" rel="noopener noreferrer">Open recording · go to 01:03:49 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -288,20 +282,20 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=25&amp;clip_id=4287" target="_blank" rel="noopener noreferrer">Earlier Public Health discussion · 01:27:14 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=5742" target="_blank" rel="noopener noreferrer">Madison on narrowing the options · 01:08:35 <span aria-hidden="true">↗</span></a></li></ul></details>
   </article><article class="remark-card" id="madison-two-options" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Steve Madison<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2021-08-18">August 18, 2021</time><span class="remark-topic">Design and direction</span></div>
-    <h4>Narrow to two choices, then seek more input</h4>
-    <p class="remark-kind">Caption excerpt</p>
+    <div class="remark-top"><p class="remark-person">Steve Madison<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2021-08-18">August 18, 2021</time></div>
+    <h4>What did Madison want the committee to do?</h4>
+    <div class="remark-labels"><p class="remark-kind">Caption excerpt</p><span class="remark-topic">Design and direction</span></div>
     <p class="remark-excerpt">“what we should try to do is get down to two choices”</p>
-    <p>Madison said the City had either not found the right solution or had not had enough process to identify it. He proposed narrowing the alternatives before returning to the community.</p>
+    <p>Madison was not ready to recommend a single design. He proposed choosing two options and asking the community for another round of feedback.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=5742" target="_blank" rel="noopener noreferrer">Open recording · go to 01:08:35 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
-    <p class="remark-response">Gordo later said he was not ready even to narrow the process and asked for more options.</p>
+    <p class="remark-response">Gordo wanted to see more options before narrowing the choices.</p>
 
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://www.cityofpasadena.net/public-works/wp-content/uploads/sites/29/2021-08-18-Public-Safety-Committee-Agenda.pdf" target="_blank" rel="noopener noreferrer">Staff report and advisory feedback <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=5742" target="_blank" rel="noopener noreferrer">Temporary-fence comment · 01:08:59 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=5742" target="_blank" rel="noopener noreferrer">Gordo’s response on narrowing · 01:21:36 <span aria-hidden="true">↗</span></a></li></ul></details>
   </article><article class="remark-card" id="kennedy-review" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">John J. Kennedy<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2021-08-18">August 18, 2021</time><span class="remark-topic">Design and direction</span></div>
+    <div class="remark-top"><p class="remark-person">John J. Kennedy<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2021-08-18">August 18, 2021</time></div>
     <h4>Narrowing the options and seeking local expertise</h4>
-    <p class="remark-kind">Quotation</p>
+    <div class="remark-labels"><p class="remark-kind">Quotation</p><span class="remark-topic">Design and direction</span></div>
     <p class="remark-excerpt">“one last time out”</p>
     <p>Kennedy supported narrowing the options and placing the project on a timetable. He also supported another opportunity for local expertise to contribute to the two-option approach Madison had discussed.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=5742" target="_blank" rel="noopener noreferrer">Open recording · go to 01:16:41 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -310,9 +304,9 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://www.cityofpasadena.net/public-works/wp-content/uploads/sites/29/2021-08-18-Public-Safety-Committee-Agenda.pdf" target="_blank" rel="noopener noreferrer">Staff report and advisory feedback <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=5742" target="_blank" rel="noopener noreferrer">Madison on narrowing · 01:08:35 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=5742" target="_blank" rel="noopener noreferrer">Mermell on staffing · 01:27:11 <span aria-hidden="true">↗</span></a></li></ul></details>
   </article><article class="remark-card" id="gordo-decoupling" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Victor Gordo<span class="speaker-role">Mayor</span></p><time class="remark-date" datetime="2021-08-18">August 18, 2021</time><span class="remark-topic">Effectiveness and whether deaths move elsewhere</span></div>
+    <div class="remark-top"><p class="remark-person">Victor Gordo<span class="speaker-role">Mayor</span></p><time class="remark-date" datetime="2021-08-18">August 18, 2021</time></div>
     <h4>The temporary fence and the bridge’s reputation</h4>
-    <p class="remark-kind">Quotation</p>
+    <div class="remark-labels"><p class="remark-kind">Quotation</p><span class="remark-topic">Effectiveness and whether deaths move elsewhere</span></div>
     <p class="remark-excerpt">“the decoupling, if you will, has started”</p>
     <p>Gordo picked up Madison’s discussion of place and method. He said the temporary structure appeared to be discouraging people from using the bridge to harm themselves.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=5742" target="_blank" rel="noopener noreferrer">Open recording · go to 01:21:22 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -321,9 +315,9 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=5742" target="_blank" rel="noopener noreferrer">Madison’s earlier discussion · 01:03:49 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=5742" target="_blank" rel="noopener noreferrer">Gordo on narrowing the designs · 01:21:36 <span aria-hidden="true">↗</span></a></li></ul></details>
   </article><article class="remark-card" id="gordo-more-options" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Victor Gordo<span class="speaker-role">Mayor</span></p><time class="remark-date" datetime="2021-08-18">August 18, 2021</time><span class="remark-topic">Design and direction</span></div>
+    <div class="remark-top"><p class="remark-person">Victor Gordo<span class="speaker-role">Mayor</span></p><time class="remark-date" datetime="2021-08-18">August 18, 2021</time></div>
     <h4>More options and another round of public input</h4>
-    <p class="remark-kind">Caption excerpt</p>
+    <div class="remark-labels"><p class="remark-kind">Caption excerpt</p><span class="remark-topic">Design and direction</span></div>
     <p class="remark-excerpt">“we ought to send this back for more community input”</p>
     <p>Gordo said he was not ready to narrow the permanent designs. He discussed different materials and further consideration of the enclosure concept.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=5742" target="_blank" rel="noopener noreferrer">Open recording · go to 01:21:36 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -332,9 +326,9 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=5742" target="_blank" rel="noopener noreferrer">Earlier design comparison · 00:48:33 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=5742" target="_blank" rel="noopener noreferrer">More-options request · 01:22:23 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=5742" target="_blank" rel="noopener noreferrer">Later community-input passage · 01:23:41 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=5742" target="_blank" rel="noopener noreferrer">Staff’s closing response · 01:43:48 <span aria-hidden="true">↗</span></a></li></ul></details>
   </article><article class="remark-card" id="hampton-right" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Tyron Hampton<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2021-08-18">August 18, 2021</time><span class="remark-topic">Design and direction</span></div>
+    <div class="remark-top"><p class="remark-person">Tyron Hampton<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2021-08-18">August 18, 2021</time></div>
     <h4>Further consideration in 2021</h4>
-    <p class="remark-kind">Quotation</p>
+    <div class="remark-labels"><p class="remark-kind">Quotation</p><span class="remark-topic">Design and direction</span></div>
     <p class="remark-excerpt">“get this right”</p>
     <p>Hampton said the temporary structure was working and continued considering alternatives for a permanent approach. His proposal for around-the-clock staffing followed at 01:26:44.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=5742" target="_blank" rel="noopener noreferrer">Open recording · go to 01:26:03 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -343,9 +337,9 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=5742" target="_blank" rel="noopener noreferrer">Refined design-goal comparison · 00:48:33 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=5742" target="_blank" rel="noopener noreferrer">Staff’s closing summary · 01:43:48 <span aria-hidden="true">↗</span></a></li></ul></details>
   </article><article class="remark-card" id="hampton-24-hours" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Tyron Hampton<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2021-08-18">August 18, 2021</time><span class="remark-topic">Staffing and patrol</span></div>
+    <div class="remark-top"><p class="remark-person">Tyron Hampton<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2021-08-18">August 18, 2021</time></div>
     <h4>Asking whether the bridge could be staffed around the clock</h4>
-    <p class="remark-kind">Caption excerpt</p>
+    <div class="remark-labels"><p class="remark-kind">Caption excerpt</p><span class="remark-topic">Staffing and patrol</span></div>
     <p class="remark-excerpt">“Has that ever even come up?”</p>
     <p>Hampton asked whether staffing the bridge for 24 hours had been considered and what two-person coverage would cost.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=5742" target="_blank" rel="noopener noreferrer">Open recording · go to 01:26:44 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -354,9 +348,9 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=5742" target="_blank" rel="noopener noreferrer">Mermell’s response · 01:27:11 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=5742" target="_blank" rel="noopener noreferrer">Gordo’s guide proposal · 01:31:59 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=5742" target="_blank" rel="noopener noreferrer">Madison’s practical concerns · 01:36:11 <span aria-hidden="true">↗</span></a></li></ul></details>
   </article><article class="remark-card" id="mermell-staffing" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Steve Mermell<span class="speaker-role">City manager</span></p><time class="remark-date" datetime="2021-08-18">August 18, 2021</time><span class="remark-topic">Staffing and patrol</span></div>
+    <div class="remark-top"><p class="remark-person">Steve Mermell<span class="speaker-role">City manager</span></p><time class="remark-date" datetime="2021-08-18">August 18, 2021</time></div>
     <h4>Responding to the proposal for around-the-clock staffing</h4>
-    <p class="remark-kind">Discussion summary</p>
+    <div class="remark-labels"><p class="remark-kind">Discussion summary</p><span class="remark-topic">Staffing and patrol</span></div>
 
     <p>Mermell said staffing had been suggested before, would likely cost several hundred thousand dollars annually, and was not feasible as a replacement for physical protection.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=5742" target="_blank" rel="noopener noreferrer">Open recording · go to 01:27:11 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -365,9 +359,9 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=5742" target="_blank" rel="noopener noreferrer">Hampton’s proposal · 01:26:44 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7033" target="_blank" rel="noopener noreferrer">Later coverage explanation · 00:47:01 <span aria-hidden="true">↗</span></a></li></ul></details>
   </article><article class="remark-card" id="gordo-host-program" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Victor Gordo<span class="speaker-role">Mayor</span></p><time class="remark-date" datetime="2021-08-18">August 18, 2021</time><span class="remark-topic">Staffing and patrol</span></div>
+    <div class="remark-top"><p class="remark-person">Victor Gordo<span class="speaker-role">Mayor</span></p><time class="remark-date" datetime="2021-08-18">August 18, 2021</time></div>
     <h4>A host or guide model for the bridge</h4>
-    <p class="remark-kind">Caption excerpt</p>
+    <div class="remark-labels"><p class="remark-kind">Caption excerpt</p><span class="remark-topic">Staffing and patrol</span></div>
     <p class="remark-excerpt">“I don’t think we should dismiss outright the concept of achieving our goal of suicide prevention by manning the bridge”</p>
     <p>Gordo drew on the Old Pasadena host or guide program and suggested personnel who could observe, report, and offer historical information.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=5742" target="_blank" rel="noopener noreferrer">Open recording · go to 01:31:59 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -376,9 +370,9 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=5742" target="_blank" rel="noopener noreferrer">Mermell’s preceding answer · 01:27:11 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=5742" target="_blank" rel="noopener noreferrer">Madison’s response · 01:36:11 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=5742" target="_blank" rel="noopener noreferrer">Gordo’s hybrid clarification · 01:45:08 <span aria-hidden="true">↗</span></a></li></ul></details>
   </article><article class="remark-card" id="madison-staffing-2021" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Steve Madison<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2021-08-18">August 18, 2021</time><span class="remark-topic">Staffing and patrol</span></div>
+    <div class="remark-top"><p class="remark-person">Steve Madison<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2021-08-18">August 18, 2021</time></div>
     <h4>The practical limits of intervention by personnel</h4>
-    <p class="remark-kind">Caption excerpt</p>
+    <div class="remark-labels"><p class="remark-kind">Caption excerpt</p><span class="remark-topic">Staffing and patrol</span></div>
     <p class="remark-excerpt">“the efficacy of it is really hard to to predict”</p>
     <p>Madison said he had discussed staffing with residents and staff. He questioned whether personnel would be in the right place and able to act when needed.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=5742" target="_blank" rel="noopener noreferrer">Open recording · go to 01:36:11 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -387,9 +381,9 @@
     <p class="remark-followup"><strong>Later</strong> The same practical issue returned when Madison described rapidly unfolding incidents in November 2023.</p>
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=5742" target="_blank" rel="noopener noreferrer">Gordo’s preceding proposal · 01:31:59 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7033" target="_blank" rel="noopener noreferrer">Later response-time discussion · 00:52:29 <span aria-hidden="true">↗</span></a></li></ul></details>
   </article><article class="remark-card" id="kennedy-staffing" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">John J. Kennedy<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2021-08-18">August 18, 2021</time><span class="remark-topic">Staffing and patrol</span></div>
+    <div class="remark-top"><p class="remark-person">John J. Kennedy<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2021-08-18">August 18, 2021</time></div>
     <h4>Staffing, liability, and further review</h4>
-    <p class="remark-kind">Quotation</p>
+    <div class="remark-labels"><p class="remark-kind">Quotation</p><span class="remark-topic">Staffing and patrol</span></div>
     <p class="remark-excerpt">“get it right”</p>
     <p>Kennedy’s preceding discussion, beginning at 01:39:01, raised liability and intervention concerns about staffing. He acknowledged the effort to save lives while questioning how personnel could safely intervene.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=5742" target="_blank" rel="noopener noreferrer">Open recording · go to 01:41:11 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -398,9 +392,9 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://www.cityofpasadena.net/public-works/wp-content/uploads/sites/29/2021-08-18-Public-Safety-Committee-Agenda.pdf" target="_blank" rel="noopener noreferrer">Staff report and advisory feedback <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=5742" target="_blank" rel="noopener noreferrer">Madison on narrowing · 01:08:35 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=5742" target="_blank" rel="noopener noreferrer">Mermell on staffing · 01:27:11 <span aria-hidden="true">↗</span></a></li></ul></details>
   </article><article class="remark-card" id="mermell-return" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Steve Mermell<span class="speaker-role">City manager</span></p><time class="remark-date" datetime="2021-08-18">August 18, 2021</time><span class="remark-topic">Design and direction</span></div>
+    <div class="remark-top"><p class="remark-person">Steve Mermell<span class="speaker-role">City manager</span></p><time class="remark-date" datetime="2021-08-18">August 18, 2021</time></div>
     <h4>Explaining why a three-month return was too aggressive</h4>
-    <p class="remark-kind">Caption excerpt</p>
+    <div class="remark-labels"><p class="remark-kind">Caption excerpt</p><span class="remark-topic">Design and direction</span></div>
     <p class="remark-excerpt">“I do think three months is probably too aggressive.”</p>
     <p>In his closing summary, Mermell described the further work needed before the project could return to the committee.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=5742" target="_blank" rel="noopener noreferrer">Open recording · go to 01:43:48 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -409,9 +403,9 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://www.cityofpasadena.net/public-works/wp-content/uploads/sites/29/2021-08-18-Public-Safety-Committee-Minutes.pdf" target="_blank" rel="noopener noreferrer">Committee record <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://www.cityofpasadena.net/public-works/wp-content/uploads/sites/29/2021-08-18-Public-Safety-Committee-Agenda.pdf" target="_blank" rel="noopener noreferrer">August staff report <span aria-hidden="true">↗</span></a></li></ul></details>
   </article><article class="remark-card" id="gordo-hybrid" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Victor Gordo<span class="speaker-role">Mayor</span></p><time class="remark-date" datetime="2021-08-18">August 18, 2021</time><span class="remark-topic">Staffing and patrol</span></div>
+    <div class="remark-top"><p class="remark-person">Victor Gordo<span class="speaker-role">Mayor</span></p><time class="remark-date" datetime="2021-08-18">August 18, 2021</time></div>
     <h4>Clarifying a combined physical and staffing approach</h4>
-    <p class="remark-kind">Caption excerpt</p>
+    <div class="remark-labels"><p class="remark-kind">Caption excerpt</p><span class="remark-topic">Staffing and patrol</span></div>
     <p class="remark-excerpt">“maybe it’s a hybrid”</p>
     <p>Gordo clarified that his interest in staffing could involve combining it with a physical design and the more transparent material shown that evening.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=5742" target="_blank" rel="noopener noreferrer">Open recording · go to 01:45:08 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -420,9 +414,9 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=5742" target="_blank" rel="noopener noreferrer">Staff’s timetable response · 01:43:48 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=5742" target="_blank" rel="noopener noreferrer">Earlier staffing discussion · 01:31:59 <span aria-hidden="true">↗</span></a></li></ul></details>
   </article></div><nav class="meeting-tools" aria-label="Continue after August 18, 2021 Public Safety Committee"><a href="../who-said-what/#speaker-controls" data-scroll-target="speaker-controls">↑ Back to filters</a><a href="../who-said-what/#meeting-index" data-scroll-target="meeting-index">Choose another date</a></nav></section><section class="meeting-group" aria-label="November 15, 2023 Public Safety Committee"><div class="meeting-heading"><h3>November 15, 2023</h3><p>Public Safety Committee</p><a class="meeting-record-link" href="../meetings-and-documents/#meeting-2023-11-15" data-route="meetings/meeting-2023-11-15" aria-label="Meeting documents for November 15, 2023 · Public Safety Committee">Meeting documents →</a></div><div class="remarks"><article class="remark-card" id="madison-safety" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Steve Madison<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2023-11-15">November 15, 2023</time><span class="remark-topic">Design and direction</span></div>
+    <div class="remark-top"><p class="remark-person">Steve Madison<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2023-11-15">November 15, 2023</time></div>
     <h4>Safety and the bridge’s appearance</h4>
-    <p class="remark-kind">Quotation</p>
+    <div class="remark-labels"><p class="remark-kind">Quotation</p><span class="remark-topic">Design and direction</span></div>
     <p class="remark-excerpt">“elevate human safety over aesthetics and objects”</p>
     <p>Madison said the proposed designs would change the bridge’s appearance. He also said that a solution achieving both safety and preservation goals would be more successful.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7033" target="_blank" rel="noopener noreferrer">Open recording · go to 00:29:07 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -431,9 +425,9 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://ww2.cityofpasadena.net/2018%20Agendas/May_07_18/2018%2004%2023%20CC%20MIN.pdf#page=5" target="_blank" rel="noopener noreferrer">Earlier Council decision · p. 5 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7033" target="_blank" rel="noopener noreferrer">Staff and consultant responses · 00:29:29 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://www.cityofpasadena.net/public-works/wp-content/uploads/sites/29/2023-11-15-Public-Safety-Committee-Presentation.pdf" target="_blank" rel="noopener noreferrer">Three proposed concepts <span aria-hidden="true">↗</span></a></li></ul></details>
   </article><article class="remark-card" id="madison-trees" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Steve Madison<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2023-11-15">November 15, 2023</time><span class="remark-topic">Landscaping</span></div>
+    <div class="remark-top"><p class="remark-person">Steve Madison<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2023-11-15">November 15, 2023</time></div>
     <h4>Returning to trees and shrubs below the bridge</h4>
-    <p class="remark-kind">Caption excerpt</p>
+    <div class="remark-labels"><p class="remark-kind">Caption excerpt</p><span class="remark-topic">Landscaping</span></div>
     <p class="remark-excerpt">“have we looked at even solutions as simple as, you know, thick trees and shrubs and bushes that would then break a fall?”</p>
     <p>Madison asked about landscaping as a cushioning or deterrent measure while exploring a combination of approaches.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7033" target="_blank" rel="noopener noreferrer">Open recording · go to 00:33:24 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -442,9 +436,9 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://ww2.cityofpasadena.net/2018%20Agendas/Apr_23_18/AR%208.pdf#page=3" target="_blank" rel="noopener noreferrer">Earlier landscaping finding · p. 3 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=25&amp;clip_id=4287" target="_blank" rel="noopener noreferrer">2018 presentation of planting limits · 01:04:17 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7033" target="_blank" rel="noopener noreferrer">Staff’s response · 00:33:47 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7033" target="_blank" rel="noopener noreferrer">Later position on the designs · 00:40:13 <span aria-hidden="true">↗</span></a></li></ul></details>
   </article><article class="remark-card" id="madison-not-ready" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Steve Madison<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2023-11-15">November 15, 2023</time><span class="remark-topic">Design and direction</span></div>
+    <div class="remark-top"><p class="remark-person">Steve Madison<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2023-11-15">November 15, 2023</time></div>
     <h4>Declining to support the three proposed designs</h4>
-    <p class="remark-kind">Caption excerpt</p>
+    <div class="remark-labels"><p class="remark-kind">Caption excerpt</p><span class="remark-topic">Design and direction</span></div>
     <p class="remark-excerpt">“I don’t think I could support any of these options”</p>
     <p>After the discussion of netting and landscaping, Madison said a substantial change in community sentiment would be needed for him to support one of the designs. He had suggested the temporary fence might be preferable.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7033" target="_blank" rel="noopener noreferrer">Open recording · go to 00:40:13 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -453,9 +447,9 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7033" target="_blank" rel="noopener noreferrer">Preceding alternatives exchange · 00:33:24 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7033" target="_blank" rel="noopener noreferrer">Jones on continuing the process · 00:55:35 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7033" target="_blank" rel="noopener noreferrer">Staff’s closing proposal · 01:02:09 <span aria-hidden="true">↗</span></a></li></ul></details>
   </article><article class="remark-card" id="jones-other-options" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Justin Jones<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2023-11-15">November 15, 2023</time><span class="remark-topic">Design and direction</span></div>
+    <div class="remark-top"><p class="remark-person">Justin Jones<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2023-11-15">November 15, 2023</time></div>
     <h4>Asking what other options had been considered</h4>
-    <p class="remark-kind">Caption excerpt</p>
+    <div class="remark-labels"><p class="remark-kind">Caption excerpt</p><span class="remark-topic">Design and direction</span></div>
     <p class="remark-excerpt">“Are there any other options that the working group looked into that you could share with us?”</p>
     <p>Jones relayed residents’ concerns about both the existing fence and the proposed permanent designs and asked about other options.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7033" target="_blank" rel="noopener noreferrer">Open recording · go to 00:41:34 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -464,9 +458,9 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://ww2.cityofpasadena.net/2018%20Agendas/May_07_18/2018%2004%2023%20CC%20MIN.pdf#page=5" target="_blank" rel="noopener noreferrer">Earlier Council direction · p. 5 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7033" target="_blank" rel="noopener noreferrer">Olmos’s response · 00:41:40 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7033" target="_blank" rel="noopener noreferrer">Jones on the next steps · 00:55:35 <span aria-hidden="true">↗</span></a></li></ul></details>
   </article><article class="remark-card" id="markarian-staffing" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Kris Markarian<span class="speaker-role">Public Works</span></p><time class="remark-date" datetime="2023-11-15">November 15, 2023</time><span class="remark-topic">Staffing and patrol</span></div>
+    <div class="remark-top"><p class="remark-person">Kris Markarian<span class="speaker-role">Public Works</span></p><time class="remark-date" datetime="2023-11-15">November 15, 2023</time></div>
     <h4>Explaining why staffing had not been recommended as a replacement</h4>
-    <p class="remark-kind">Discussion summary</p>
+    <div class="remark-labels"><p class="remark-kind">Discussion summary</p><span class="remark-topic">Staffing and patrol</span></div>
 
     <p>Markarian said the task force had considered staffing and described the problem of continuous coverage, the bridge’s curve, multiple personnel, liability, and incidents outside ordinary hours.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7033" target="_blank" rel="noopener noreferrer">Open recording · go to 00:47:01 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -475,9 +469,9 @@
     <p class="remark-followup"><strong>Later</strong> The committee requested more staffing analysis. Staff presented annual cost estimates in July 2024.</p>
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=5742" target="_blank" rel="noopener noreferrer">Earlier Mermell response · 01:27:11 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7033" target="_blank" rel="noopener noreferrer">Gordo’s further question · 00:51:52 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://www.cityofpasadena.net/public-works/wp-content/uploads/sites/29/2024-07-17-Public-Safety-Committee-Presentation.pdf" target="_blank" rel="noopener noreferrer">July 2024 presentation <span aria-hidden="true">↗</span></a></li></ul></details>
   </article><article class="remark-card" id="gordo-staffing" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Victor Gordo<span class="speaker-role">Mayor</span></p><time class="remark-date" datetime="2023-11-15">November 15, 2023</time><span class="remark-topic">Staffing and patrol</span></div>
+    <div class="remark-top"><p class="remark-person">Victor Gordo<span class="speaker-role">Mayor</span></p><time class="remark-date" datetime="2023-11-15">November 15, 2023</time></div>
     <h4>Revisiting a staffing model</h4>
-    <p class="remark-kind">Quotation</p>
+    <div class="remark-labels"><p class="remark-kind">Quotation</p><span class="remark-topic">Staffing and patrol</span></div>
     <p class="remark-excerpt">“money well spent”</p><p class="excerpt-verification">Speaker and passage checked against the recording.</p>
     <p>Gordo suggested that people affected by suicidal crises might view a staffing expense of “a couple hundred thousand dollars” this way. He asked staff to revisit the model and return with recommendations.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7033" target="_blank" rel="noopener noreferrer">Open recording · go to 00:51:52 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -486,9 +480,9 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=5742" target="_blank" rel="noopener noreferrer">Gordo’s 2021 proposal · 01:31:59 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7033" target="_blank" rel="noopener noreferrer">Markarian’s earlier answer that evening · 00:47:01 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7033" target="_blank" rel="noopener noreferrer">Follow-up about mental-health advice · 00:53:38 <span aria-hidden="true">↗</span></a></li></ul><p class="source-note">The speaker and timing check covered the handoffs in this exchange.</p></details>
   </article><article class="remark-card" id="madison-response" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Steve Madison<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2023-11-15">November 15, 2023</time><span class="remark-topic">Staffing and patrol</span></div>
+    <div class="remark-top"><p class="remark-person">Steve Madison<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2023-11-15">November 15, 2023</time></div>
     <h4>Could stationed personnel respond in time?</h4>
-    <p class="remark-kind">Quotation</p>
+    <div class="remark-labels"><p class="remark-kind">Quotation</p><span class="remark-topic">Staffing and patrol</span></div>
     <p class="remark-excerpt">“unfold in five minutes”</p><p class="excerpt-verification">Speaker and passage checked against the recording.</p>
     <p>Madison used this phrase while questioning whether personnel stationed along the bridge could reach an incident quickly enough. He had also discussed how capital funds might support an ongoing staffing expense.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7033" target="_blank" rel="noopener noreferrer">Open recording · go to 00:52:29 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -497,9 +491,9 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=5742" target="_blank" rel="noopener noreferrer">Madison’s earlier practical concerns · 01:36:11 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7033" target="_blank" rel="noopener noreferrer">Markarian’s staffing response · 00:47:01 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7033" target="_blank" rel="noopener noreferrer">Gordo follows up · 00:53:38 <span aria-hidden="true">↗</span></a></li></ul><p class="source-note">The displayed time starts Madison’s passage. The speaker and timing check covered the handoffs in this exchange.</p></details>
   </article><article class="remark-card" id="gordo-presence" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Victor Gordo<span class="speaker-role">Mayor</span></p><time class="remark-date" datetime="2023-11-15">November 15, 2023</time><span class="remark-topic">Staffing and patrol</span></div>
+    <div class="remark-top"><p class="remark-person">Victor Gordo<span class="speaker-role">Mayor</span></p><time class="remark-date" datetime="2023-11-15">November 15, 2023</time></div>
     <h4>Requesting expert advice on the deterrent effect of human presence</h4>
-    <p class="remark-kind">Caption excerpt</p>
+    <div class="remark-labels"><p class="remark-kind">Caption excerpt</p><span class="remark-topic">Staffing and patrol</span></div>
     <p class="remark-excerpt">“I would ask that staff talk with professionals, psychologists and psychiatrists to see if in fact that might make a difference”</p>
     <p>Gordo distinguished an immediate response from the possibility that a visible human presence might prevent an impulsive attempt from beginning. He asked for professional advice.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7033" target="_blank" rel="noopener noreferrer">Open recording · go to 00:53:38 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -508,9 +502,9 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7033" target="_blank" rel="noopener noreferrer">Staff’s earlier staffing assessment · 00:47:01 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7033" target="_blank" rel="noopener noreferrer">Madison’s response-time concern · 00:52:29 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7033" target="_blank" rel="noopener noreferrer">Olmos asks for direction · 00:54:37 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7033" target="_blank" rel="noopener noreferrer">Next steps · 01:02:09 <span aria-hidden="true">↗</span></a></li></ul></details>
   </article><article class="remark-card" id="olmos-pause" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Tony Olmos<span class="speaker-role">Public Works director</span></p><time class="remark-date" datetime="2023-11-15">November 15, 2023</time><span class="remark-topic">Design and direction</span></div>
+    <div class="remark-top"><p class="remark-person">Tony Olmos<span class="speaker-role">Public Works director</span></p><time class="remark-date" datetime="2023-11-15">November 15, 2023</time></div>
     <h4>Asking whether staff should continue or pause</h4>
-    <p class="remark-kind">Discussion summary</p>
+    <div class="remark-labels"><p class="remark-kind">Discussion summary</p><span class="remark-topic">Design and direction</span></div>
 
     <p>Olmos asked whether staff should continue through the scheduled commission reviews and survey or pause the process.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7033" target="_blank" rel="noopener noreferrer">Open recording · go to 00:54:37 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -519,9 +513,9 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7033" target="_blank" rel="noopener noreferrer">Jones’s response · 00:55:35 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://www.cityofpasadena.net/public-works/wp-content/uploads/sites/29/2023-11-15-Public-Safety-Committee-Presentation.pdf" target="_blank" rel="noopener noreferrer">2023 presentation <span aria-hidden="true">↗</span></a></li></ul><p class="source-note">Speaker and passage checked against the recording.</p></details>
   </article><article class="remark-card" id="jones-continue" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Justin Jones<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2023-11-15">November 15, 2023</time><span class="remark-topic">Design and direction</span></div>
+    <div class="remark-top"><p class="remark-person">Justin Jones<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2023-11-15">November 15, 2023</time></div>
     <h4>Continuing commission review and the survey</h4>
-    <p class="remark-kind">Caption excerpt</p>
+    <div class="remark-labels"><p class="remark-kind">Caption excerpt</p><span class="remark-topic">Design and direction</span></div>
     <p class="remark-excerpt">“continue to go to the commissions and then get the results of the survey”</p><p class="excerpt-verification">Caption wording. Speaker and passage checked against the recording.</p>
     <p>After Olmos asked whether staff should continue or pause, Jones recommended proceeding with commission review and hearing the survey results.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7033" target="_blank" rel="noopener noreferrer">Open recording · go to 00:55:35 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -530,9 +524,9 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7033" target="_blank" rel="noopener noreferrer">Olmos asks for direction · 00:54:37 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7033" target="_blank" rel="noopener noreferrer">Olmos’s proposed next steps · 01:02:09 <span aria-hidden="true">↗</span></a></li></ul><p class="source-note">The recording check located the speaker and passage. Caption times differ slightly.</p></details>
   </article><article class="remark-card" id="jones-public-health" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Justin Jones<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2023-11-15">November 15, 2023</time><span class="remark-topic">Effectiveness and whether deaths move elsewhere</span></div>
+    <div class="remark-top"><p class="remark-person">Justin Jones<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2023-11-15">November 15, 2023</time></div>
     <h4>Public Health’s role and whether deaths would move elsewhere</h4>
-    <p class="remark-kind">Discussion summary</p>
+    <div class="remark-labels"><p class="remark-kind">Discussion summary</p><span class="remark-topic">Effectiveness and whether deaths move elsewhere</span></div>
 
     <p>Jones asked how Public Health had participated and whether blocking access at one bridge could shift attempts to another place. He also raised a broader citywide prevention approach.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7033" target="_blank" rel="noopener noreferrer">Open recording · go to 00:56:47 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -541,9 +535,9 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=25&amp;clip_id=4287" target="_blank" rel="noopener noreferrer">2018 Public Health discussion · 01:27:14 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=25&amp;clip_id=4287" target="_blank" rel="noopener noreferrer">Gordo’s 2018 follow-up · 01:31:15 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7033" target="_blank" rel="noopener noreferrer">Olmos’s answer to Jones · 00:57:36 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7033" target="_blank" rel="noopener noreferrer">Plan to bring health expertise · 01:02:09 <span aria-hidden="true">↗</span></a></li></ul></details>
   </article><article class="remark-card" id="olmos-health" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Tony Olmos<span class="speaker-role">Public Works director</span></p><time class="remark-date" datetime="2023-11-15">November 15, 2023</time><span class="remark-topic">Effectiveness and whether deaths move elsewhere</span></div>
+    <div class="remark-top"><p class="remark-person">Tony Olmos<span class="speaker-role">Public Works director</span></p><time class="remark-date" datetime="2023-11-15">November 15, 2023</time></div>
     <h4>Agreeing to bring Public Health into the next review</h4>
-    <p class="remark-kind">Discussion summary</p>
+    <div class="remark-labels"><p class="remark-kind">Discussion summary</p><span class="remark-topic">Effectiveness and whether deaths move elsewhere</span></div>
 
     <p>Olmos responded to questions about Public Health involvement and whether protection at one location moves deaths elsewhere.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7033" target="_blank" rel="noopener noreferrer">Open recording · go to 00:57:36 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -552,9 +546,9 @@
     <p class="remark-followup"><strong>Later</strong> A suicide prevention specialist participated in the July 2024 presentation.</p>
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=25&amp;clip_id=4287" target="_blank" rel="noopener noreferrer">2018 Public Health answer · 01:27:14 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7033" target="_blank" rel="noopener noreferrer">Jones’s question · 00:56:47 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">July education discussion · 00:42:41 <span aria-hidden="true">↗</span></a></li></ul><p class="source-note">Speaker and passage checked against the recording.</p></details>
   </article><article class="remark-card" id="markarian-buys-time" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Kris Markarian<span class="speaker-role">Public Works</span></p><time class="remark-date" datetime="2023-11-15">November 15, 2023</time><span class="remark-topic">Effectiveness and whether deaths move elsewhere</span></div>
+    <div class="remark-top"><p class="remark-person">Kris Markarian<span class="speaker-role">Public Works</span></p><time class="remark-date" datetime="2023-11-15">November 15, 2023</time></div>
     <h4>Confirming that a barrier creates time for intervention</h4>
-    <p class="remark-kind">Quotation</p>
+    <div class="remark-labels"><p class="remark-kind">Quotation</p><span class="remark-topic">Effectiveness and whether deaths move elsewhere</span></div>
     <blockquote><p>“Yes, it buys time”</p></blockquote><p class="excerpt-verification">Checked against the recording.</p>
     <p>Markarian agreed that a barrier buys time during an incident.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7033" target="_blank" rel="noopener noreferrer">Open recording · go to 01:01:26 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -563,9 +557,9 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7033" target="_blank" rel="noopener noreferrer">Madison’s preceding question · 00:52:29 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://www.cityofpasadena.net/public-works/wp-content/uploads/sites/29/2024-07-17-Public-Safety-Committee-Presentation.pdf" target="_blank" rel="noopener noreferrer">July 2024 staffing analysis <span aria-hidden="true">↗</span></a></li></ul></details>
   </article><article class="remark-card" id="madison-health-expertise" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Steve Madison<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2023-11-15">November 15, 2023</time><span class="remark-topic">Effectiveness and whether deaths move elsewhere</span></div>
+    <div class="remark-top"><p class="remark-person">Steve Madison<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2023-11-15">November 15, 2023</time></div>
     <h4>Asking for Public Health at the next discussion</h4>
-    <p class="remark-kind">Caption excerpt</p>
+    <div class="remark-labels"><p class="remark-kind">Caption excerpt</p><span class="remark-topic">Effectiveness and whether deaths move elsewhere</span></div>
     <p class="remark-excerpt">“public health needs to be involved in this discussion”</p>
     <p>Madison called for health expertise after Olmos and Markarian explained that a barrier can buy time for a crisis to ease or responders to arrive.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7033" target="_blank" rel="noopener noreferrer">Open recording · go to 01:01:34 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -574,9 +568,9 @@
     <p class="remark-followup"><strong>Later</strong> The July 2024 meeting included Sandri Kramer of Didi Hirsch, who explained means restriction and the importance of time for intervention.</p>
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7033" target="_blank" rel="noopener noreferrer">Jones’s preceding question · 00:56:47 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7033" target="_blank" rel="noopener noreferrer">Barrier buys time exchange · 01:00:41 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7033" target="_blank" rel="noopener noreferrer">Markarian on time for responders · 01:01:26 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Kramer’s July discussion · 00:42:08 <span aria-hidden="true">↗</span></a></li></ul></details>
   </article><article class="remark-card" id="olmos-next-steps" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Tony Olmos<span class="speaker-role">Public Works director</span></p><time class="remark-date" datetime="2023-11-15">November 15, 2023</time><span class="remark-topic">Design and direction</span></div>
+    <div class="remark-top"><p class="remark-person">Tony Olmos<span class="speaker-role">Public Works director</span></p><time class="remark-date" datetime="2023-11-15">November 15, 2023</time></div>
     <h4>Setting out the work for the next return</h4>
-    <p class="remark-kind">Discussion summary</p>
+    <div class="remark-labels"><p class="remark-kind">Discussion summary</p><span class="remark-topic">Design and direction</span></div>
 
     <p>Olmos proposed continuing the planned meetings and returning with survey results, responses to the committee’s questions, and Public Health and other expert input.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7033" target="_blank" rel="noopener noreferrer">Open recording · go to 01:02:09 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -585,9 +579,9 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7033" target="_blank" rel="noopener noreferrer">Question about continuing or pausing · 00:54:37 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7033" target="_blank" rel="noopener noreferrer">Jones’s response · 00:55:35 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://www.cityofpasadena.net/public-works/wp-content/uploads/sites/29/2023-11-15-Public-Safety-Committee-Presentation.pdf#page=34" target="_blank" rel="noopener noreferrer">Planned next steps · p. 34 <span aria-hidden="true">↗</span></a></li></ul><p class="source-note">Speaker and passage at 01:02:09 checked against the recording.</p></details>
   </article></div><nav class="meeting-tools" aria-label="Continue after November 15, 2023 Public Safety Committee"><a href="../who-said-what/#speaker-controls" data-scroll-target="speaker-controls">↑ Back to filters</a><a href="../who-said-what/#meeting-index" data-scroll-target="meeting-index">Choose another date</a></nav></section><section class="meeting-group" aria-label="December 5, 2023 Historic Preservation Commission"><div class="meeting-heading"><h3>December 5, 2023</h3><p>Historic Preservation Commission</p><a class="meeting-record-link" href="../meetings-and-documents/#meeting-2023-12-05" data-route="meetings/meeting-2023-12-05" aria-label="Meeting documents for December 5, 2023 · Historic Preservation Commission">Meeting documents →</a></div><div class="remarks"><article class="remark-card" id="melbourn-committee-forecast" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Hayden Melbourn<span class="speaker-role">Principal engineer, Public Works</span></p><time class="remark-date" datetime="2023-12-05">December 5, 2023</time><span class="remark-topic">Design and direction</span></div>
+    <div class="remark-top"><p class="remark-person">Hayden Melbourn<span class="speaker-role">Principal engineer, Public Works</span></p><time class="remark-date" datetime="2023-12-05">December 5, 2023</time></div>
     <h4>When staff expected to return to the Public Safety Committee</h4>
-    <p class="remark-kind">Discussion summary</p>
+    <div class="remark-labels"><p class="remark-kind">Discussion summary</p><span class="remark-topic">Design and direction</span></div>
 
     <p>Melbourn said staff would probably return to the Public Safety Committee in May or June 2024 with public comments.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=20&amp;clip_id=7050&amp;entrytime=1458" target="_blank" rel="noopener noreferrer">Open recording · Forecast starts at 24:21 <span aria-hidden="true">↗</span></a></div>
@@ -596,9 +590,9 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://www.cityofpasadena.net/public-works/wp-content/uploads/sites/29/2023-08-29-Community-Engagement-Presentation.pdf#page=42" target="_blank" rel="noopener noreferrer">August 29 presentation · Schedule on slide 42 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://www.cityofpasadena.net/commissions/wp-content/uploads/sites/31/2024-07-17-PSC-MIN.pdf" target="_blank" rel="noopener noreferrer">July 17, 2024 committee minutes <span aria-hidden="true">↗</span></a></li></ul><p class="source-note">The recording opens at 24:18. Melbourn begins the forecast at 24:21.</p></details>
   </article></div><nav class="meeting-tools" aria-label="Continue after December 5, 2023 Historic Preservation Commission"><a href="../who-said-what/#speaker-controls" data-scroll-target="speaker-controls">↑ Back to filters</a><a href="../who-said-what/#meeting-index" data-scroll-target="meeting-index">Choose another date</a></nav></section><section class="meeting-group" aria-label="January 9, 2024 Design Commission"><div class="meeting-heading"><h3>January 9, 2024</h3><p>Design Commission</p><a class="meeting-record-link" href="../meetings-and-documents/#meeting-2024-01-09" data-route="meetings/meeting-2024-01-09" aria-label="Meeting documents for January 9, 2024 · Design Commission">Meeting documents →</a></div><div class="remarks"><article class="remark-card" id="delgado-alternatives" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Julianna Delgado<span class="speaker-role">Design Commission chair</span></p><time class="remark-date" datetime="2024-01-09">January 9, 2024</time><span class="remark-topic">Netting and rescue</span></div>
+    <div class="remark-top"><p class="remark-person">Julianna Delgado<span class="speaker-role">Design Commission chair</span></p><time class="remark-date" datetime="2024-01-09">January 9, 2024</time></div>
     <h4>Asking about horizontal and landscape alternatives</h4>
-    <p class="remark-kind">Discussion summary</p>
+    <div class="remark-labels"><p class="remark-kind">Discussion summary</p><span class="remark-topic">Netting and rescue</span></div>
 
     <p>Delgado acknowledged the staff work and asked whether the team had considered horizontal protection or landscaping. She compared the discussion with the Golden Gate Bridge.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7088" target="_blank" rel="noopener noreferrer">Open recording · go to 00:41:27 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -607,9 +601,9 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://www.cityofpasadena.net/public-works/wp-content/uploads/sites/29/2018-04-18-Colorado-Bridge-Safety-Comm.pdf#page=29" target="_blank" rel="noopener noreferrer">Earlier alternatives comparison · p. 29 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7033" target="_blank" rel="noopener noreferrer">Earlier netting discussion · 00:33:24 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7088" target="_blank" rel="noopener noreferrer">Off-camera response · 00:42:33 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7088" target="_blank" rel="noopener noreferrer">Research-preference wording · 00:43:59 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://www.cityofpasadena.net/commissions/wp-content/uploads/sites/31/2024-01-09-Design-Commission-Minutes.pdf" target="_blank" rel="noopener noreferrer">Commission minutes <span aria-hidden="true">↗</span></a></li></ul><p class="source-note">The effectiveness wording at 00:43:59 was manually checked against the recording. The off-camera speaker remains unidentified.</p></details>
   </article><article class="remark-card" id="delgado-previous-council" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Julianna Delgado<span class="speaker-role">Design Commission chair</span></p><time class="remark-date" datetime="2024-01-09">January 9, 2024</time><span class="remark-topic">Design and direction</span></div>
+    <div class="remark-top"><p class="remark-person">Julianna Delgado<span class="speaker-role">Design Commission chair</span></p><time class="remark-date" datetime="2024-01-09">January 9, 2024</time></div>
     <h4>Questioning the earlier Council direction</h4>
-    <p class="remark-kind">Discussion summary</p>
+    <div class="remark-labels"><p class="remark-kind">Discussion summary</p><span class="remark-topic">Design and direction</span></div>
 
     <p>Delgado referred to the “previous City Council” while questioning the restriction of the current design work to vertical barriers.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7088" target="_blank" rel="noopener noreferrer">Open recording · go to 00:45:34 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -618,9 +612,9 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://ww2.cityofpasadena.net/2018%20Agendas/May_07_18/2018%2004%2023%20CC%20MIN.pdf#page=5" target="_blank" rel="noopener noreferrer">Adopted Council direction · p. 5 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://www.cityofpasadena.net/commissions/wp-content/uploads/sites/31/2024-01-09-Design-Commission-Minutes.pdf" target="_blank" rel="noopener noreferrer">Commission minutes <span aria-hidden="true">↗</span></a></li></ul></details>
   </article><article class="remark-card" id="delgado-cacti" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Julianna Delgado<span class="speaker-role">Design Commission chair</span></p><time class="remark-date" datetime="2024-01-09">January 9, 2024</time><span class="remark-topic">Landscaping</span></div>
+    <div class="remark-top"><p class="remark-person">Julianna Delgado<span class="speaker-role">Design Commission chair</span></p><time class="remark-date" datetime="2024-01-09">January 9, 2024</time></div>
     <h4>Suggesting cacti and relaying a housing suggestion</h4>
-    <p class="remark-kind">Working-transcript excerpt</p>
+    <div class="remark-labels"><p class="remark-kind">Working-transcript excerpt</p><span class="remark-topic">Landscaping</span></div>
     <p class="remark-excerpt">“It could be cacti below it.”</p>
     <p>Delgado suggested cacti below the bridge and relayed a public suggestion for an apartment building below it.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7088" target="_blank" rel="noopener noreferrer">Open recording · go to 00:47:03 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -629,9 +623,9 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://ww2.cityofpasadena.net/2018%20Agendas/Apr_23_18/AR%208.pdf#page=3" target="_blank" rel="noopener noreferrer">Earlier landscaping finding · p. 3 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7088" target="_blank" rel="noopener noreferrer">Existing-building response · 00:47:29 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7088" target="_blank" rel="noopener noreferrer">Deck-safety response · 00:47:50 <span aria-hidden="true">↗</span></a></li></ul></details>
   </article><article class="remark-card" id="delgado-three-designs" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Julianna Delgado<span class="speaker-role">Design Commission chair</span></p><time class="remark-date" datetime="2024-01-09">January 9, 2024</time><span class="remark-topic">Design and direction</span></div>
+    <div class="remark-top"><p class="remark-person">Julianna Delgado<span class="speaker-role">Design Commission chair</span></p><time class="remark-date" datetime="2024-01-09">January 9, 2024</time></div>
     <h4>Objecting to all three presented designs</h4>
-    <p class="remark-kind">Caption excerpt</p>
+    <div class="remark-labels"><p class="remark-kind">Caption excerpt</p><span class="remark-topic">Design and direction</span></div>
     <p class="remark-excerpt">“I’m having a problem too with all three of these solutions”</p>
     <p>Delgado discussed the proposed designs’ materials, appearance, and relationship to the bridge.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7088" target="_blank" rel="noopener noreferrer">Open recording · go to 01:06:28 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -640,9 +634,9 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://www.cityofpasadena.net/commissions/wp-content/uploads/sites/31/2024-01-09-Design-Commission-4A-Colorado-St.-Bridge-Barrier-Memo.pdf" target="_blank" rel="noopener noreferrer">Design memo <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://www.cityofpasadena.net/commissions/wp-content/uploads/sites/31/2024-01-09-Design-Commission-Minutes.pdf" target="_blank" rel="noopener noreferrer">Commission minutes <span aria-hidden="true">↗</span></a></li></ul></details>
   </article></div><nav class="meeting-tools" aria-label="Continue after January 9, 2024 Design Commission"><a href="../who-said-what/#speaker-controls" data-scroll-target="speaker-controls">↑ Back to filters</a><a href="../who-said-what/#meeting-index" data-scroll-target="meeting-index">Choose another date</a></nav></section><section class="meeting-group" aria-label="July 17, 2024 Public Safety Committee"><div class="meeting-heading"><h3>July 17, 2024</h3><p>Public Safety Committee</p><a class="meeting-record-link" href="../meetings-and-documents/#meeting-2024-07-17" data-route="meetings/meeting-2024-07-17" aria-label="Meeting documents for July 17, 2024 · Public Safety Committee">Meeting documents →</a></div><div class="remarks"><article class="remark-card" id="markarian-structural" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Kris Markarian<span class="speaker-role">Public Works</span></p><time class="remark-date" datetime="2024-07-17">July 17, 2024</time><span class="remark-topic">Netting and rescue</span></div>
+    <div class="remark-top"><p class="remark-person">Kris Markarian<span class="speaker-role">Public Works</span></p><time class="remark-date" datetime="2024-07-17">July 17, 2024</time></div>
     <h4>Identifying unfinished engineering questions about netting</h4>
-    <p class="remark-kind">Discussion summary</p>
+    <div class="remark-labels"><p class="remark-kind">Discussion summary</p><span class="remark-topic">Netting and rescue</span></div>
 
     <p>Markarian explained that structural connections had not been designed and that further studies were needed to determine whether modifications to the bridge would be required.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Open recording · go to 00:27:24 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -651,9 +645,9 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://www.cityofpasadena.net/public-works/wp-content/uploads/sites/29/2024-07-17-Public-Safety-Committee-Presentation.pdf" target="_blank" rel="noopener noreferrer">Engineering presentation <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Fire’s rescue assessment · 00:34:00 <span aria-hidden="true">↗</span></a></li></ul><p class="source-note">Checked against the recording at 00:27:24–00:27:57.</p></details>
   </article><article class="remark-card" id="augustin-rescue" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Chad Augustin<span class="speaker-role">Fire chief</span></p><time class="remark-date" datetime="2024-07-17">July 17, 2024</time><span class="remark-topic">Netting and rescue</span></div>
+    <div class="remark-top"><p class="remark-person">Chad Augustin<span class="speaker-role">Fire chief</span></p><time class="remark-date" datetime="2024-07-17">July 17, 2024</time></div>
     <h4>Explaining the rescue concerns with horizontal netting</h4>
-    <p class="remark-kind">Discussion summary</p>
+    <div class="remark-labels"><p class="remark-kind">Discussion summary</p><span class="remark-topic">Netting and rescue</span></div>
 
     <p>Augustin discussed the safety of the person in crisis and responding crews, access to a net, the use of two ladder trucks, extended operations, and training requirements.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Open recording · go to 00:34:00 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -662,9 +656,9 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Fire’s recommendation · 00:35:48 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://www.cityofpasadena.net/public-works/wp-content/uploads/sites/29/2024-07-17-Public-Safety-Committee-Presentation.pdf" target="_blank" rel="noopener noreferrer">Staff presentation <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Unfinished structural questions · 00:27:24 <span aria-hidden="true">↗</span></a></li></ul></details>
   </article><article class="remark-card" id="kramer-education" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Sandri Kramer<span class="speaker-role">Suicide prevention specialist</span></p><time class="remark-date" datetime="2024-07-17">July 17, 2024</time><span class="remark-topic">Effectiveness and whether deaths move elsewhere</span></div>
+    <div class="remark-top"><p class="remark-person">Sandri Kramer<span class="speaker-role">Suicide prevention specialist</span></p><time class="remark-date" datetime="2024-07-17">July 17, 2024</time></div>
     <h4>Explaining the need for public education about prevention</h4>
-    <p class="remark-kind">Quotation</p>
+    <div class="remark-labels"><p class="remark-kind">Quotation</p><span class="remark-topic">Effectiveness and whether deaths move elsewhere</span></div>
     <p class="remark-excerpt">“public education issue”</p>
     <p>Kramer described a public education issue in understanding suicide prevention and the role of barriers in creating time for intervention.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Open recording · go to 00:42:41 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -673,20 +667,20 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://www.cityofpasadena.net/public-works/wp-content/uploads/sites/29/2024-07-17-Public-Safety-Committee-Presentation.pdf" target="_blank" rel="noopener noreferrer">Survey presentation <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=25&amp;clip_id=4287" target="_blank" rel="noopener noreferrer">Earlier Public Health discussion · 01:27:14 <span aria-hidden="true">↗</span></a></li></ul><p class="source-note">Quoted phrase checked in City-hosted captions.</p></details>
   </article><article class="remark-card" id="markarian-netting-recommendation" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Kris Markarian<span class="speaker-role">Public Works</span></p><time class="remark-date" datetime="2024-07-17">July 17, 2024</time><span class="remark-topic">Netting and rescue</span></div>
-    <h4>Reporting the expert recommendation against a local net</h4>
-    <p class="remark-kind">Discussion summary</p>
+    <div class="remark-top"><p class="remark-person">Kris Markarian<span class="speaker-role">Public Works</span></p><time class="remark-date" datetime="2024-07-17">July 17, 2024</time></div>
+    <h4>The experts’ recommendation on netting</h4>
+    <div class="remark-labels"><p class="remark-kind">Discussion summary</p><span class="remark-topic">Netting and rescue</span></div>
 
-    <p>Markarian reported a unanimous expert-review recommendation against horizontal netting as a viable measure at this bridge.</p>
+    <p>Markarian said all the experts who reviewed the proposal advised against a horizontal net at this bridge.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Open recording · go to 00:51:03 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
 
-    <details class="earlier-work"><summary>Background</summary><p>The presentation had covered local structure, bridge geometry, rescue access, and consultation about Golden Gate.</p></details>
+    <details class="earlier-work"><summary>Background</summary><p>Staff discussed the bridge’s structure, access for rescue crews and what they learned from the Golden Gate Bridge project.</p></details>
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://www.cityofpasadena.net/public-works/wp-content/uploads/sites/29/2024-07-17-Public-Safety-Committee-Presentation.pdf" target="_blank" rel="noopener noreferrer">Staff presentation <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Jones’s later question · 01:18:41 <span aria-hidden="true">↗</span></a></li></ul></details>
   </article><article class="remark-card" id="hampton-urgency" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Tyron Hampton<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2024-07-17">July 17, 2024</time><span class="remark-topic">Design and direction</span></div>
+    <div class="remark-top"><p class="remark-person">Tyron Hampton<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2024-07-17">July 17, 2024</time></div>
     <h4>Asking for a faster return</h4>
-    <p class="remark-kind">Working-transcript excerpt</p>
+    <div class="remark-labels"><p class="remark-kind">Working-transcript excerpt</p><span class="remark-topic">Design and direction</span></div>
     <p class="remark-excerpt">“I think that time is of the essence.”</p>
     <p>Hampton asked for direction and a return to the committee in roughly 90 days rather than early the following year.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Open recording · go to 00:58:57 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -695,9 +689,9 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Vertical mesh preference · 00:59:36 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://www.cityofpasadena.net/commissions/wp-content/uploads/sites/31/2024-07-17-PSC-MIN.pdf" target="_blank" rel="noopener noreferrer">Meeting minutes <span aria-hidden="true">↗</span></a></li></ul><p class="source-note">The minutes also document the 90-day request.</p></details>
   </article><article class="remark-card" id="hampton-mesh" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Tyron Hampton<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2024-07-17">July 17, 2024</time><span class="remark-topic">Design and direction</span></div>
+    <div class="remark-top"><p class="remark-person">Tyron Hampton<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2024-07-17">July 17, 2024</time></div>
     <h4>Naming vertical mesh as a preferred design</h4>
-    <p class="remark-kind">Caption excerpt</p>
+    <div class="remark-labels"><p class="remark-kind">Caption excerpt</p><span class="remark-topic">Design and direction</span></div>
     <p class="remark-excerpt">“I think the vertical mesh is the most ideal”</p>
     <p>Hampton identified vertical mesh as his preference and discussed its appearance and the bridge’s public identity.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Open recording · go to 00:59:36 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -706,9 +700,9 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Request for a faster return · 00:58:57 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Technology suggestion · 01:00:30 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Later position on netting · 01:21:29 <span aria-hidden="true">↗</span></a></li></ul></details>
   </article><article class="remark-card" id="hampton-cameras" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Tyron Hampton<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2024-07-17">July 17, 2024</time><span class="remark-topic">Technology</span></div>
+    <div class="remark-top"><p class="remark-person">Tyron Hampton<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2024-07-17">July 17, 2024</time></div>
     <h4>Cameras and motion detection as added protection</h4>
-    <p class="remark-kind">Caption excerpt</p>
+    <div class="remark-labels"><p class="remark-kind">Caption excerpt</p><span class="remark-topic">Technology</span></div>
     <p class="remark-excerpt">“we need to put cameras up on the bridge with motion detectors”</p>
     <p>Hampton proposed camera and sensor alerts to Police as an addition to the vertical mesh he had just preferred.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Open recording · go to 01:00:30 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -717,9 +711,9 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://www.cityofpasadena.net/public-works/wp-content/uploads/sites/29/2024-07-17-Public-Safety-Committee-Presentation.pdf" target="_blank" rel="noopener noreferrer">Technology and other measures reviewed <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Later staff response on complementary tools · 01:16:54 <span aria-hidden="true">↗</span></a></li></ul></details>
   </article><article class="remark-card" id="madison-life" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Steve Madison<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2024-07-17">July 17, 2024</time><span class="remark-topic">Design and direction</span></div>
+    <div class="remark-top"><p class="remark-person">Steve Madison<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2024-07-17">July 17, 2024</time></div>
     <h4>Human life and safety</h4>
-    <p class="remark-kind">Working-transcript excerpt</p>
+    <div class="remark-labels"><p class="remark-kind">Working-transcript excerpt</p><span class="remark-topic">Design and direction</span></div>
     <p class="remark-excerpt">“we have to elevate human life and human safety over really objects of any kind”</p>
     <p>Madison expressed sympathy to a family and recalled why the emergency fence had been installed. He remained uncertain that the proposed permanent designs had sufficiently changed.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Open recording · go to 01:03:10 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -728,9 +722,9 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://www.cityofpasadena.net/public-works/wp-content/uploads/sites/29/2024-07-17-Public-Safety-Committee-Presentation.pdf" target="_blank" rel="noopener noreferrer">Material returned to the committee <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Later alternatives exchange · 01:06:24 <span aria-hidden="true">↗</span></a></li></ul></details>
   </article><article class="remark-card" id="madison-ground-cover" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Steve Madison<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2024-07-17">July 17, 2024</time><span class="remark-topic">Design and direction</span></div>
+    <div class="remark-top"><p class="remark-person">Steve Madison<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2024-07-17">July 17, 2024</time></div>
     <h4>Have all the options been exhausted?</h4>
-    <p class="remark-kind">Quotation</p>
+    <div class="remark-labels"><p class="remark-kind">Quotation</p><span class="remark-topic">Design and direction</span></div>
     <blockquote><p>“Do you feel like we’ve really done our level best to exhaust all the feasible options?”</p></blockquote><p class="excerpt-verification">Checked against the recording.</p>
     <p>At 01:06:24, Madison said leadership sometimes requires proceeding without a great option. At 01:06:35, he asked Markarian whether the City had exhausted the feasible options. The broader discussion included ground cover, combined measures, and consultation with Caltech.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Open recording · go to 01:06:35 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -739,9 +733,9 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Leadership prelude and context · 01:06:24 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://ww2.cityofpasadena.net/2018%20Agendas/Apr_23_18/AR%208.pdf#page=3" target="_blank" rel="noopener noreferrer">2018 landscaping finding · p. 3 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7033" target="_blank" rel="noopener noreferrer">November 2023 question · 00:33:24 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Markarian describes the work · 01:06:45 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Ground-level response · 01:10:37 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Layered-net follow-up · 01:11:27 <span aria-hidden="true">↗</span></a></li></ul><p class="source-note">Question wording and exchange times manually checked September 22, 2026: leadership prelude at 01:06:24, question at 01:06:35, and the start of Markarian’s answer at 01:06:45.</p></details>
   </article><article class="remark-card" id="markarian-exhausted" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Kris Markarian<span class="speaker-role">Public Works</span></p><time class="remark-date" datetime="2024-07-17">July 17, 2024</time><span class="remark-topic">Design and direction</span></div>
+    <div class="remark-top"><p class="remark-person">Kris Markarian<span class="speaker-role">Public Works</span></p><time class="remark-date" datetime="2024-07-17">July 17, 2024</time></div>
     <h4>Responding when below-bridge alternatives returned</h4>
-    <p class="remark-kind">Quotation</p>
+    <div class="remark-labels"><p class="remark-kind">Quotation</p><span class="remark-topic">Design and direction</span></div>
     <blockquote><p>“we have truly exhausted looking at various mitigation measures”</p></blockquote><p class="excerpt-verification">Wording confirmed by the author and supported by City captions.</p>
     <p>Madison asked at 01:06:35 whether the City had exhausted all the feasible options. Markarian’s answer began at 01:06:45. She described more than seven years on the project and experts from different backgrounds and perspectives, then discussed the Golden Gate comparison.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Open recording · go to 01:06:45 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -750,9 +744,9 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Madison’s question about feasible options · 01:06:35 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Leadership prelude and context · 01:06:24 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://ww2.cityofpasadena.net/2018%20Agendas/Apr_23_18/AR%208.pdf#page=3" target="_blank" rel="noopener noreferrer">2018 landscaping findings · p. 3 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://www.cityofpasadena.net/public-works/wp-content/uploads/sites/29/2024-07-17-Public-Safety-Committee-Presentation.pdf" target="_blank" rel="noopener noreferrer">July presentation <span aria-hidden="true">↗</span></a></li></ul><p class="source-note">Exchange times checked September 22, 2026. Wording corrected November 12, 2026. The City captions include “looking at” at 01:07:06–01:07:12. The displayed 01:06:45 locates the start of Markarian’s answer. Her introductory account and the Golden Gate discussion are summarized.</p></details>
   </article><article class="remark-card" id="gordo-rescue-clarification" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Victor Gordo<span class="speaker-role">Mayor</span></p><time class="remark-date" datetime="2024-07-17">July 17, 2024</time><span class="remark-topic">Netting and rescue</span></div>
+    <div class="remark-top"><p class="remark-person">Victor Gordo<span class="speaker-role">Mayor</span></p><time class="remark-date" datetime="2024-07-17">July 17, 2024</time></div>
     <h4>Clarifying which design raised Fire’s rescue concerns</h4>
-    <p class="remark-kind">Discussion summary</p>
+    <div class="remark-labels"><p class="remark-kind">Discussion summary</p><span class="remark-topic">Netting and rescue</span></div>
 
     <p>Gordo asked whether Fire’s concern about risks to people and responders applied to vertical mesh.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Open recording · go to 01:08:36 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -761,9 +755,9 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Fire’s earlier assessment · 00:34:00 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Fire’s clarification · 01:09:16 <span aria-hidden="true">↗</span></a></li></ul><p class="source-note">City captions, 01:08:36–01:09:40. The speaker is identified from the address to the mayor.</p></details>
   </article><article class="remark-card" id="augustin-vertical" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Chad Augustin<span class="speaker-role">Fire chief</span></p><time class="remark-date" datetime="2024-07-17">July 17, 2024</time><span class="remark-topic">Netting and rescue</span></div>
+    <div class="remark-top"><p class="remark-person">Chad Augustin<span class="speaker-role">Fire chief</span></p><time class="remark-date" datetime="2024-07-17">July 17, 2024</time></div>
     <h4>Clarifying support for a vertical barrier</h4>
-    <p class="remark-kind">Caption excerpt</p>
+    <div class="remark-labels"><p class="remark-kind">Caption excerpt</p><span class="remark-topic">Netting and rescue</span></div>
     <p class="remark-excerpt">“we absolutely are in support of a barrier”</p>
     <p>Augustin clarified that Fire’s concern was with horizontal netting and that the department supported a vertical barrier.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Open recording · go to 01:09:16 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -772,9 +766,9 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Earlier Fire explanation · 00:34:00 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://www.cityofpasadena.net/commissions/wp-content/uploads/sites/31/2024-07-17-PSC-MIN.pdf" target="_blank" rel="noopener noreferrer">Committee minutes <span aria-hidden="true">↗</span></a></li></ul></details>
   </article><article class="remark-card" id="madison-layered-nets" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Steve Madison<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2024-07-17">July 17, 2024</time><span class="remark-topic">Netting and rescue</span></div>
+    <div class="remark-top"><p class="remark-person">Steve Madison<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2024-07-17">July 17, 2024</time></div>
     <h4>Asking about layered netting and its effectiveness</h4>
-    <p class="remark-kind">Caption excerpt</p>
+    <div class="remark-labels"><p class="remark-kind">Caption excerpt</p><span class="remark-topic">Netting and rescue</span></div>
     <p class="remark-excerpt">“I think my question was more about the efficacy and whether it was considered”</p>
     <p>Madison proposed more than one layer of netting with ground cover. After hearing about cost and engineering complexity, he said his question concerned effectiveness and whether the idea had been considered.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Open recording · go to 01:11:27 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -783,9 +777,9 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Question about layers · 01:11:27 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Staff and architect responses · 01:12:18 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Madison’s quoted follow-up · 01:13:35 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://www.cityofpasadena.net/public-works/wp-content/uploads/sites/29/2024-07-17-Public-Safety-Committee-Presentation.pdf" target="_blank" rel="noopener noreferrer">July presentation <span aria-hidden="true">↗</span></a></li></ul></details>
   </article><article class="remark-card" id="gordo-remote-intervention" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Victor Gordo<span class="speaker-role">Mayor</span></p><time class="remark-date" datetime="2024-07-17">July 17, 2024</time><span class="remark-topic">Technology</span></div>
+    <div class="remark-top"><p class="remark-person">Victor Gordo<span class="speaker-role">Mayor</span></p><time class="remark-date" datetime="2024-07-17">July 17, 2024</time></div>
     <h4>Requesting a closer look at remote intervention</h4>
-    <p class="remark-kind">Caption excerpt</p>
+    <div class="remark-labels"><p class="remark-kind">Caption excerpt</p><span class="remark-topic">Technology</span></div>
     <p class="remark-excerpt">“I’d ask the experts to look at that technology”</p>
     <p>Gordo described monitored cameras with speakers that could allow a trained person to engage someone on the bridge in real time.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Open recording · go to 01:14:21 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -794,9 +788,9 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Hampton’s earlier suggestion · 01:00:30 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://www.cityofpasadena.net/public-works/wp-content/uploads/sites/29/2024-07-17-Public-Safety-Committee-Presentation.pdf" target="_blank" rel="noopener noreferrer">Technology review <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Staff response during Jones’s questions · 01:16:54 <span aria-hidden="true">↗</span></a></li></ul></details>
   </article><article class="remark-card" id="jones-patrol" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Justin Jones<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2024-07-17">July 17, 2024</time><span class="remark-topic">Staffing and patrol</span></div>
+    <div class="remark-top"><p class="remark-person">Justin Jones<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2024-07-17">July 17, 2024</time></div>
     <h4>Patrol: cost, effectiveness, or both?</h4>
-    <p class="remark-kind">Discussion summary</p>
+    <div class="remark-labels"><p class="remark-kind">Discussion summary</p><span class="remark-topic">Staffing and patrol</span></div>
 
     <p>Jones asked whether staff’s recommendation against continuous patrol was based on its cost or its effectiveness.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Open recording · go to 01:16:54 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -805,31 +799,31 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7033" target="_blank" rel="noopener noreferrer">November 2023 request · 00:51:52 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://www.cityofpasadena.net/public-works/wp-content/uploads/sites/29/2024-07-17-Public-Safety-Committee-Presentation.pdf" target="_blank" rel="noopener noreferrer">Returned cost estimates <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Staff’s answer · 01:17:12 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Jones’s design position · 01:18:55 <span aria-hidden="true">↗</span></a></li></ul></details>
   </article><article class="remark-card" id="jones-netting-review" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Justin Jones<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2024-07-17">July 17, 2024</time><span class="remark-topic">Netting and rescue</span></div>
-    <h4>Was any expert recommending horizontal netting?</h4>
-    <p class="remark-kind">Discussion summary</p>
+    <div class="remark-top"><p class="remark-person">Justin Jones<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2024-07-17">July 17, 2024</time></div>
+    <h4>Did any of the experts recommend a net?</h4>
+    <div class="remark-labels"><p class="remark-kind">Discussion summary</p><span class="remark-topic">Netting and rescue</span></div>
 
-    <p>Jones asked whether any expert or task-force participant was recommending horizontal netting.</p>
+    <p>Councilmember Justin Jones put that question to Kris Markarian of Public Works. She said all the experts who reviewed the proposal recommended against a horizontal net at this bridge.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Open recording · go to 01:18:41 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
-    <p class="remark-response">Markarian answered that horizontal netting was unanimously not recommended.</p>
-    <details class="earlier-work"><summary>Background</summary><p>The July meeting had presented the expanded engineering and rescue review. Fire had explained why it could not recommend a net from a public-safety standpoint.</p></details>
+
+    <details class="earlier-work"><summary>Background</summary><p>The Fire Department had explained its concerns about access for rescue crews.</p></details>
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Fire’s recommendation · 00:35:48 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Markarian’s answer · 01:18:50 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Jones supports proceeding · 01:18:55 <span aria-hidden="true">↗</span></a></li></ul></details>
   </article><article class="remark-card" id="jones-design" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Justin Jones<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2024-07-17">July 17, 2024</time><span class="remark-topic">Design and direction</span></div>
-    <h4>Pursuing one of the two remaining designs</h4>
-    <p class="remark-kind">Quotation</p>
+    <div class="remark-top"><p class="remark-person">Justin Jones<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2024-07-17">July 17, 2024</time></div>
+    <h4>What did Jones want staff to do next?</h4>
+    <div class="remark-labels"><p class="remark-kind">Quotation</p><span class="remark-topic">Design and direction</span></div>
     <blockquote><p>“I would be in favor of moving forward with pursuing one of these two options and being able to develop a plan and come back to us.”</p></blockquote><p class="excerpt-verification">Checked against the recording.</p>
-    <p>Jones had asked whether patrol was ruled out because of cost, effectiveness, or both, and whether any expert had recommended horizontal netting. Staff answered both on patrol and said the recommendation against netting was unanimous.</p>
+    <p>Jones wanted staff to come back with a plan to pursue one of the two remaining designs. He proposed using the feedback to refine the design.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Open recording · go to 01:18:55 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
-    <p class="remark-response">He proposed using the feedback to refine components and variations and return with a plan.</p>
+    <p class="remark-response">The committee asked staff to look into federal grants. It sent neither design to the City Council.</p>
 
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Patrol clarification · 01:16:54 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Netting clarification · 01:18:41 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://www.cityofpasadena.net/commissions/wp-content/uploads/sites/31/2024-07-17-PSC-MIN.pdf" target="_blank" rel="noopener noreferrer">Meeting minutes <span aria-hidden="true">↗</span></a></li></ul><p class="source-note">Checked against the recording at 01:18:55–01:19:30.</p></details>
   </article><article class="remark-card" id="hampton-patrol-again" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Tyron Hampton<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2024-07-17">July 17, 2024</time><span class="remark-topic">Staffing and patrol</span></div>
+    <div class="remark-top"><p class="remark-person">Tyron Hampton<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2024-07-17">July 17, 2024</time></div>
     <h4>Returning to netting and continuous patrol</h4>
-    <p class="remark-kind">Caption excerpt</p>
+    <div class="remark-labels"><p class="remark-kind">Caption excerpt</p><span class="remark-topic">Staffing and patrol</span></div>
     <p class="remark-excerpt">“I still think that those are factors that we should put out”</p>
     <p>Hampton said he had raised horizontal netting and continuous patrol at the previous meeting and still wanted them considered, while acknowledging cost.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Open recording · go to 01:19:40 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -838,9 +832,9 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Patrol answer · 01:16:54 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Netting answer · 01:18:41 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Rescue-cushion exchange · 01:20:04 <span aria-hidden="true">↗</span></a></li></ul></details>
   </article><article class="remark-card" id="augustin-cushion" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Chad Augustin<span class="speaker-role">Fire chief</span></p><time class="remark-date" datetime="2024-07-17">July 17, 2024</time><span class="remark-topic">Netting and rescue</span></div>
+    <div class="remark-top"><p class="remark-person">Chad Augustin<span class="speaker-role">Fire chief</span></p><time class="remark-date" datetime="2024-07-17">July 17, 2024</time></div>
     <h4>Describing the rescue cushion’s operational limits</h4>
-    <p class="remark-kind">Discussion summary</p>
+    <div class="remark-labels"><p class="remark-kind">Discussion summary</p><span class="remark-topic">Netting and rescue</span></div>
 
     <p>Augustin described a roughly 100-foot cushion rating, bridge portions reaching roughly 150 feet, and constraints on positioning equipment below the bridge.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Open recording · go to 01:20:04 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -849,9 +843,9 @@
     <p class="remark-followup"><strong>Later</strong> The May 2026 Fire equipment list names a cushion but supplies no rating.</p>
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Higher-capacity question · 01:20:55 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://www.cityofpasadena.net/commissions/wp-content/uploads/sites/31/2026-05-20-Public-Safety-Committee-Meeting-Agenda.pdf#page=22" target="_blank" rel="noopener noreferrer">May 2026 equipment list · packet p. 22 <span aria-hidden="true">↗</span></a></li></ul></details>
   </article><article class="remark-card" id="hampton-cushion" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Tyron Hampton<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2024-07-17">July 17, 2024</time><span class="remark-topic">Netting and rescue</span></div>
+    <div class="remark-top"><p class="remark-person">Tyron Hampton<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2024-07-17">July 17, 2024</time></div>
     <h4>A higher-capacity rescue cushion: a new unanswered question</h4>
-    <p class="remark-kind">Discussion summary</p>
+    <div class="remark-labels"><p class="remark-kind">Discussion summary</p><span class="remark-topic">Netting and rescue</span></div>
 
     <p>After Fire described the limits of its rescue cushion, Hampton asked whether equipment rated for a greater height existed.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Open recording · go to 01:20:55 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -860,9 +854,9 @@
     <p class="remark-followup"><strong>Later</strong> A May 2026 presentation listed a rescue cushion without a capacity rating, so it did not resolve the question.</p>
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Initial cushion question and Fire response · 01:20:04 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Higher-capacity question and response · 01:20:55 <span aria-hidden="true">↗</span></a></li></ul></details>
   </article><article class="remark-card" id="hampton-netting" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Tyron Hampton<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2024-07-17">July 17, 2024</time><span class="remark-topic">Netting and rescue</span></div>
+    <div class="remark-top"><p class="remark-person">Tyron Hampton<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2024-07-17">July 17, 2024</time></div>
     <h4>Keeping horizontal netting in consideration</h4>
-    <p class="remark-kind">Working-transcript excerpt</p>
+    <div class="remark-labels"><p class="remark-kind">Working-transcript excerpt</p><span class="remark-topic">Netting and rescue</span></div>
     <p class="remark-excerpt">“the horizontal wouldn’t be an idea I’d tell you to completely cancel out”</p>
     <p>Later in the same meeting, Hampton continued to favor considering horizontal netting after staff’s recommendation against it and Fire’s explanation of rescue concerns. He described it as the most attractive-looking option.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Open recording · go to 01:21:29 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -871,9 +865,9 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Fire’s rescue assessment · 00:34:00 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Unanimous recommendation clarified · 01:18:41 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?view_id=35&amp;clip_id=7415" target="_blank" rel="noopener noreferrer">Rescue-cushion exchange · 01:20:04 <span aria-hidden="true">↗</span></a></li></ul></details>
   </article></div><nav class="meeting-tools" aria-label="Continue after July 17, 2024 Public Safety Committee"><a href="../who-said-what/#speaker-controls" data-scroll-target="speaker-controls">↑ Back to filters</a><a href="../who-said-what/#meeting-index" data-scroll-target="meeting-index">Choose another date</a></nav></section><section class="meeting-group" aria-label="April 20, 2026 Finance Committee / City Council"><div class="meeting-heading"><h3>April 20, 2026</h3><p>Finance Committee / City Council</p><a class="meeting-record-link" href="../meetings-and-documents/#meeting-2026-04-20" data-route="meetings/meeting-2026-04-20" aria-label="Meeting documents for April 20, 2026 · Finance Committee / City Council">Meeting documents →</a></div><div class="remarks"><article class="remark-card" id="hawkesworth-bridge-funds" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Matt Hawkesworth<span class="speaker-role">Acting city manager</span></p><time class="remark-date" datetime="2026-04-20">April 20, 2026</time><span class="remark-topic">Funding and project costs</span></div>
+    <div class="remark-top"><p class="remark-person">Matt Hawkesworth<span class="speaker-role">Acting city manager</span></p><time class="remark-date" datetime="2026-04-20">April 20, 2026</time></div>
     <h4>Considering other uses for unspent Bridge money</h4>
-    <p class="remark-kind">Discussion summary</p>
+    <div class="remark-labels"><p class="remark-kind">Discussion summary</p><span class="remark-topic">Funding and project costs</span></div>
 
     <p>Hawkesworth raised the possibility of redirecting unspent Bridge money to other priorities. He also said the City had made a shortlist for a possible $4.5 million federal earmark in the next budget cycle.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?clip_id=8492&amp;view_id=35" target="_blank" rel="noopener noreferrer">Open recording · go to 00:08:10 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -882,9 +876,9 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?clip_id=8492&amp;view_id=35" target="_blank" rel="noopener noreferrer">de Vinck’s response · 00:09:15 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://www.cityofpasadena.net/commissions/wp-content/uploads/sites/31/2026-04-20-Finance-Committee-and-or-City-Council-Agenda-Supplemental-Correspondence-Item-1-FY26-CIP-Available-Balance.pdf#page=2" target="_blank" rel="noopener noreferrer">Available-balance sheet · p. 2 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://coloradostreetbridgeproject.com/preserved-records/tables.html#appropriations" target="_blank" rel="noopener noreferrer">Approved budget and transfers</a></li></ul><p class="source-note">Speaker and passage at approximately 00:08:10 checked against the recording.</p></details>
   </article><article class="remark-card" id="devinck-matching-funds" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Greg de Vinck<span class="speaker-role">Public Works director</span></p><time class="remark-date" datetime="2026-04-20">April 20, 2026</time><span class="remark-topic">Funding and project costs</span></div>
+    <div class="remark-top"><p class="remark-person">Greg de Vinck<span class="speaker-role">Public Works director</span></p><time class="remark-date" datetime="2026-04-20">April 20, 2026</time></div>
     <h4>Explaining why the remaining money mattered to a funding application</h4>
-    <p class="remark-kind">Discussion summary</p>
+    <div class="remark-labels"><p class="remark-kind">Discussion summary</p><span class="remark-topic">Funding and project costs</span></div>
 
     <p>de Vinck described a shortlisted grant application and said redirecting the Bridge money would leave Pasadena without the required matching funds.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?clip_id=8492&amp;view_id=35" target="_blank" rel="noopener noreferrer">Open recording · go to 00:09:15 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -893,9 +887,9 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?clip_id=8492&amp;view_id=35" target="_blank" rel="noopener noreferrer">Hawkesworth’s preceding discussion · 00:08:10 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://www.cityofpasadena.net/commissions/wp-content/uploads/sites/31/2026-04-20-Finance-Committee-and-or-City-Council-Agenda-Supplemental-Correspondence-Item-1-FY26-CIP-Available-Balance.pdf#page=2" target="_blank" rel="noopener noreferrer">Available-balance sheet · p. 2 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?clip_id=8492&amp;view_id=35" target="_blank" rel="noopener noreferrer">Design and construction explanation · 02:00:24 <span aria-hidden="true">↗</span></a></li></ul><p class="source-note">Speaker and passage at approximately 00:09:15 checked against the recording. The project row in the April 20 supplemental sheet, page 2, was checked September 21, 2026.</p></details>
   </article><article class="remark-card" id="cole-spending-and-completion" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Rick Cole<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2026-04-20">April 20, 2026</time><span class="remark-topic">Funding and project costs</span></div>
+    <div class="remark-top"><p class="remark-person">Rick Cole<span class="speaker-role">Councilmember</span></p><time class="remark-date" datetime="2026-04-20">April 20, 2026</time></div>
     <h4>Asking what had been spent and what the remaining money would finish</h4>
-    <p class="remark-kind">Discussion summary</p>
+    <div class="remark-labels"><p class="remark-kind">Discussion summary</p><span class="remark-topic">Funding and project costs</span></div>
 
     <p>Cole asked how much Pasadena had already spent and whether the remaining money would pay for a completed barrier.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?clip_id=8492&amp;view_id=35" target="_blank" rel="noopener noreferrer">Open recording · go to 01:59:13 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -904,9 +898,9 @@
 
     <details class="exchange-records"><summary>Sources</summary><ul><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?clip_id=8492&amp;view_id=35" target="_blank" rel="noopener noreferrer">Maue’s explanation · 02:00:24 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?clip_id=8492&amp;view_id=35" target="_blank" rel="noopener noreferrer">Construction estimate · 02:00:54 <span aria-hidden="true">↗</span></a></li><li><a class="source-link" href="https://www.cityofpasadena.net/public-works/wp-content/uploads/sites/29/2021-08-18-Public-Safety-Committee-Agenda.pdf#page=5" target="_blank" rel="noopener noreferrer">Earlier account uses · p. 5 <span aria-hidden="true">↗</span></a></li></ul><p class="source-note">Speaker and passage at approximately 01:59:13 checked against the recording. Spending and balance figures in this exchange are rounded oral estimates.</p></details>
   </article><article class="remark-card" id="maue-design-not-construction" tabindex="-1">
-    <div class="remark-top"><p class="remark-person">Brent Maue<span class="speaker-role">City engineer</span></p><time class="remark-date" datetime="2026-04-20">April 20, 2026</time><span class="remark-topic">Funding and project costs</span></div>
+    <div class="remark-top"><p class="remark-person">Brent Maue<span class="speaker-role">City engineer</span></p><time class="remark-date" datetime="2026-04-20">April 20, 2026</time></div>
     <h4>Distinguishing the cost of finishing design from building the barrier</h4>
-    <p class="remark-kind">Discussion summary</p>
+    <div class="remark-labels"><p class="remark-kind">Discussion summary</p><span class="remark-topic">Funding and project costs</span></div>
 
     <p>Maue said the remaining balance was expected to finish design. He then gave a construction estimate of roughly $4 million at 02:00:54 and discussed the $4.5 million shortlist at 02:01:11.</p>
     <div class="recording-link"><a class="source-link" href="https://pasadena.granicus.com/MediaPlayer.php?clip_id=8492&amp;view_id=35" target="_blank" rel="noopener noreferrer">Open recording · go to 02:00:24 <span aria-hidden="true">↗</span></a><span class="approx-label">Approximate start time</span></div>
@@ -919,7 +913,7 @@
     <footer class="footer">
       <p>Site updated: December 11, 2026</p>
       <p>This is not an official City website.</p>
-      <button class="theme-toggle" type="button" aria-label="Light mode" data-theme-toggle aria-pressed="false" hidden>Light mode</button>
+      <button class="theme-toggle" type="button" data-theme-toggle hidden>Use light mode</button>
       <nav class="footer-nav" aria-label="About and contact">
         <a class="footer-link" href="../about/" data-route="about">About</a><span aria-hidden="true">·</span>
         <!--email_off--><a class="source-link" href="mailto:contact@coloradostreetbridgeproject.com" aria-label="Email the guide with questions or corrections">Email</a><!--/email_off-->

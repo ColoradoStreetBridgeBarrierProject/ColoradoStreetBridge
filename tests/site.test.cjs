@@ -25,7 +25,7 @@ const context={document:doc,location:{hash:'',pathname:'/',href:'https://colorad
 if(!process.argv.includes('--no-resize-observer'))context.ResizeObserver=TestResizeObserver;
 vm.createContext(context);
 const bundled=process.argv.includes('--bundle');
-for(const name of bundled?['assets/guide.js']:['search.js','paper/search-data.js','speakers.js','other-speakers.js','resources.js','app.js']) vm.runInContext(fs.readFileSync(dir+'/'+name,'utf8'),context,{filename:name});
+for(const name of bundled?['assets/guide.js']:['search.js','guide/data.js','speakers.js','other-speakers.js','resources.js','app.js']) vm.runInContext(fs.readFileSync(dir+'/'+name,'utf8'),context,{filename:name});
 const run=code=>vm.runInContext(code,context), json=code=>JSON.parse(run('JSON.stringify('+code+')'));
 assert.equal(cssProperties['--mobile-header-height'],'68px','Initial render measures the mobile header');
 if(context.ResizeObserver)assert.equal(resizeTarget,elements['.topbar']);
@@ -41,7 +41,7 @@ assert.equal(run('Object.keys(speakers).length'),9);
 const preserved={
  'speakers.js':'3548b3621fd7a91d8ed3ed913499c90db380d8fe6f8bff12ecf347947ee1b5fe',
  'other-speakers.js':'c00f1550537f05aebaebadbcfbc9f9cfb8447a7c880cc357687bd88fcd664ce9',
- 'resources.js':'20dd57a155e66cb8edce0e60b150b8d787cbf1d0634889257ba74782ebb4d4de'
+ 'resources.js':'d09367b56075f0c13c962531298df7c6038abfd279707976d08c1dd378ad4e01'
 };
 for(const [name,sha] of Object.entries(preserved))assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(dir,name))).digest('hex'),sha,name+': reviewed data changed');
 const folderCases=[
@@ -162,7 +162,7 @@ assert.deepEqual(newsIds(elements.content.innerHTML),['lat-1989']);
 context.location.hash='#news?year=invalid';assert.equal(run('readRoute().year'),'all');
 assert(run('newsView()').includes('data-scroll-target="news-history"'));
 assert(!run('newsView("2024")').includes('data-scroll-target="news-history"'));
-assert(run('newsView()').includes('paper/sources/#csb-source-47'));
+assert(run('newsView()').includes('href="/sources/#csb-source-47"'));
 context.location.hash='';
 const index=json('searchIndex()');assert.equal(index.filter(x=>x.type==='Selected remark').length,76);
 // Match actual DOM textContent: tags alone do not insert spaces.
@@ -176,8 +176,13 @@ const sourceSnippet=index.find(x=>x.route==='evidence/7').text;
 assert(sourceSnippet.includes('begins. Selected remarks'),'Adjacent paragraphs must stay separated in the actual index');
 assert(!sourceSnippet.includes('begins.Selected'));
 assert(run('searchView("How to use the sources")').replace(/<[^>]*>/g,'').includes('begins. Selected'),'Rendered search excerpt must preserve the paragraph boundary, including around search highlights');
-assert.equal(index.length,186,'Retain earlier search entries and add the gallery, directory, About, and corrections destinations');
-assert.equal(index.filter(x=>x.type==='Paper').length,13);
+const guideSections=index.filter(item=>item.entries);
+const guideSources=index.filter(item=>item.type==='Sources');
+assert.equal(guideSections.length,run('GuideData.groups.length'),'One search record for every added section');
+assert.equal(guideSources.length,run('GuideData.sources.length'),'Every source has a search record');
+assert.equal(index.length-guideSections.length-guideSources.length,173,'Keep the original guide destinations');
+assert.equal(new Set(index.map(item=>item.route)).size,index.length,'Each search destination occurs once');
+assert(!index.some(item=>item.type==='Paper'||item.route.startsWith('paper/')));
 const historyResult=index.find(item=>item.route==='timeline/history');
 assert(historyResult&&historyResult.text.includes('Scoville'));
 assert.equal(historyResult.text,run('bridgeHistory.paragraphs.join(" ")'),'Search and Timeline share the same historical introduction');
@@ -225,13 +230,13 @@ for(const group of json('searchQuestions'))for(const query of group.queries){
 assert.deepEqual(json('rankedSearchResults("delay").map(x=>[x.item.route,x.score])'),json('rankedSearchResults("delays").map(x=>[x.item.route,x.score])'),'Singular and plural delays have identical matching and ranking');
 for(const query of ['Markarian delays','delay 2021','do barriers work Gordo','displacement 2024','"why so long"','some unrelated words'])assert.deepEqual(json(`searchQuestionRoutes(${JSON.stringify(query)})`),[],query+': whole-query mappings only');
 assert.equal(json('rankedSearchResults("why is the fence still there?")')[0].item.title,'Why is the fence still there?','Use the visible heading for the homepage search result');
-assert.equal(json('rankedSearchResults("why so long")')[1].item.href,'paper/delays/#paper-top','Question search opens the explanatory chapter');
-for(const query of ['What prevention research supports','What the local death counts show','What the records say about funding and the schedule'])assert(json(`rankedSearchResults(${JSON.stringify(query)})`).length>0,query+': visible section heading indexed');
+assert.equal(json('rankedSearchResults("why so long")')[1].item.href,'timeline/#delays-design-and-funding','Question search opens the explanation in the timeline');
+for(const query of ['How can a barrier help?','What do the Pasadena records show?','What has Pasadena paid for?'])assert(json(`rankedSearchResults(${JSON.stringify(query)})`).length>0,query+': visible section heading indexed');
 assert.equal(json('rankedSearchResults("some unrelated words")').length,0);
 assert.equal(json('searchIndex().filter(item=>item.explanationMatch)').length,0,'Query-specific preview metadata must not change the cached index');
 for(const query of ['nets','why not netting','security guards','substitution','where did the money go'])assert(json(`rankedSearchResults(${JSON.stringify(query)})`).some(x=>x.item.type==='Selected remark'),query+': keep supporting exchanges after the explanation');
 assert.deepEqual(json('rankedSearchResults("poll").slice(0,2).map(x=>x.item.route)'),['evidence/8','evidence/4']);
-assert.deepEqual(json('rankedSearchResults("current status").slice(0,2).map(x=>x.item.route)'),['overview/0','paper/forecasts/']);
+assert.deepEqual(json('rankedSearchResults("current status").slice(0,2).map(x=>x.item.route)'),['overview/0','timeline/#schedule-forecasts']);
 assert(index.find(x=>x.route==='alternatives/gallery').text.includes('Listed as eliminated in the July 2024 review'));
 assert(index.find(x=>x.route==='about').text.includes('Christopher Clark'));
 assert(run('searchView("statistics")').includes('do not give a complete total'),'Count-query preview retains incomplete coverage');
@@ -273,37 +278,38 @@ assert(!recovery.includes('class="search-results"'),'Browse links are not presen
 for(const [route,label] of [['evidence/funding','Funding'],['overview/0','Project status'],['alternatives/gallery','Designs'],['evidence/local-counts','Death counts'],['meetings','Meeting records']])assert(recovery.includes(`data-route="${route}">${label}</a>`),label+': recovery link');
 assert(!run('searchView("money spent")').includes('Browse topics after an unsuccessful search'));
 const delayExplanation=json('rankedSearchResults("why so long")')[1].item;
-assert(json(`SearchText.preview(${JSON.stringify(delayExplanation)},["why","so","long"])`).text.startsWith('The project faced practical constraints.'),'A mapped chapter uses its opening explanation, not an incidental word match');
+assert.equal(json(`SearchText.preview(${JSON.stringify(delayExplanation)},["why","so","long"])`).text,run('SearchText.excerpt('+JSON.stringify(delayExplanation.entries[0].text)+',[])'),'A mapped question uses the opening explanation');
 const filmSearch=run('searchView("La La Land")');
-assert.equal(filmSearch.match(/<h3><a [^>]*href="([^"]+)"/)[1],'/paper/#passage-7','Exact film phrase ranks above landscaping fragments');
+assert.equal(filmSearch.match(/<h3><a [^>]*href="([^"]+)"/)[1],'/timeline/#passage-5','The exact film phrase goes to the first anchor for its passage');
 for(const query of ['The fence everyone can see','  THE fence  everyone can SEE  ']){
  const result=run(`searchView(${JSON.stringify(query)})`).match(/<ol class="search-results"><li>([\s\S]*?)<\/li>/)[1];
- assert(result.includes('href="/paper/#paper-top"'),'Exact title opens the beginning');
- assert(result.includes('By Christopher Clark'));
- assert(result.replace(/<[^>]*>/g,'').includes('The fence everyone can see'));
- assert(result.includes('<p class="result-excerpt">An analytical history of Pasadena’s Colorado Street Bridge barrier project, with linked sources.</p>'),'Title match shows an unhighlighted introduction, not incidental prose words');
+ assert(result.includes('href="/"'),'The former title opens the main guide');
+ assert(strip(result).includes('Overview'),'The former title leads to the overview');
 }
-const graftonSearch=run('searchView("Grafton")');
-assert(/href="\/paper\/where-that-leaves-pasadena\/#passage-\d+"/.test(graftonSearch),'A prose search still links to its matching passage');
-assert(graftonSearch.includes('<mark>Grafton</mark>'));
-for(const [query,target] of [['Christopher Clark','paper/'],['The fence everyone can see','paper/'],['La La Land','paper/'],['higher-capacity cushion','paper/2024/'],['warned against rushing','paper/2018-2019/']]){
- const matches=index.filter(x=>x.type==='Paper'&&run(`SearchText.score(${JSON.stringify(x)},SearchText.terms(${JSON.stringify(query)}))`)>0);
- assert(matches.some(x=>x.path===target),query+': paper search match');
- assert.equal(new Set(matches.map(x=>x.path)).size,matches.length,'Group paper results by chapter');
+assert(run('searchView("Christopher Clark")').includes('href="/about/"'));
+for(const query of ['Source 1','source #1']){
+ assert.deepEqual(json(`rankedSearchResults(${JSON.stringify(query)}).map(x=>x.item.href)`),['sources/#csb-source-1'],'A source number identifies a single note');
+}
+for(const [query,target] of [['Grafton','evidence-and-limits/#passage-141'],['a cushion with a higher rating','alternatives-studied/netting/#passage-115'],['warned that rushing','timeline/#passage-47'],['Source 47','sources/#csb-source-47']]){
  const output=run(`searchView(${JSON.stringify(query)})`);
- assert(output.includes('class="result-type">Paper</p>'));
- assert(output.includes('href="/'+target+'#'),'Paper result links directly to its passage');
- assert(!output.includes('data-route="paper/'),'Paper links use ordinary navigation');
+ assert(output.includes('data-guide-result href="/'+target+'"'),query+': direct link to the matching text');
+ assert(!output.includes('/paper/')&&!output.includes('class="result-type">Paper</p>'));
 }
-for(const chapter of index.filter(x=>x.type==='Paper')){
- const chapterHtml=fs.readFileSync(path.join(dir,chapter.path,'index.html'),'utf8');
- for(const passage of chapter.passages)assert(chapterHtml.includes('id="'+passage.id+'"'),chapter.path+': stable passage target');
+assert(run('searchView("Grafton")').includes('<mark>Grafton</mark>'));
+assert(!index.some(item=>!item.href && item.route.startsWith('evidence/') && item.text.includes('Grafton')),'Nested guide content has only its own search record');
+const filesByPath=new Map();
+for(const item of [...guideSections,...guideSources]){
+ const [pagePath,anchor]=item.href.split('#');
+ if(!filesByPath.has(pagePath))filesByPath.set(pagePath,fs.readFileSync(path.join(dir,pagePath,'index.html'),'utf8'));
+ const pageHtml=filesByPath.get(pagePath);
+ assert(pageHtml.includes('id="'+anchor+'"'),item.route+': stable section or source anchor');
+ for(const entry of item.entries||[])if(entry.text && entry.ids?.[0])assert(pageHtml.includes('id="'+entry.ids[0]+'"'),item.route+': stable passage target '+entry.ids[0]);
 }
 const processResult=index.find(item=>item.route==='timeline/who-decides');
 assert(processResult&&processResult.title==='Who decides what?');
 assert(run('searchView("who decides")').includes('data-route="timeline/who-decides"'),'A newcomer’s decision-process query must have a useful destination');
 assert(run('overview()').includes('data-route="timeline/who-decides"'));
-assert(run('timelineView()').includes('with no confirmed date for the next Bridge decision.'));
+assert(run('timelineView()').includes('I found no confirmed date for the next decision in the records I reviewed through November 6, 2026.'));
 assert(run('evidence()').includes('Curved-curved mesh (Option B)</th><td>462</td><td>44.5%'));
 assert(run('alternatives("landscaping")').includes('Design Commission Chair Julianna Delgado'));
 assert(run('alternatives("staffing")').includes('Mayor Victor Gordo'));
@@ -335,14 +341,17 @@ assert(index.some(item=>item.route.endsWith('/wilson-substitution')&&item.text.i
 assert(run('evidence()').includes('In May 2023, Council assigned the General Fund to cover unpaid ARPA commitments. The federal reports give no spending figure for this bridge. The City’s records do not establish how much is currently available after outstanding commitments.'));
 assert(!run('evidence()').includes('A complete appropriation history has not been reconciled'));
 assert(index.some(x=>x.title==='Height depends on the measurement point'),'Height comparison must be searchable');
-assert(index.some(x=>x.title==='Curved-curved mesh (Option B) led among respondents who ranked the mockups'));
+assert(index.some(x=>x.title==='2021 survey results'));
 assert(run('evidence()').includes('73324'));
 assert(!run('evidence()').includes('Of 678 respondents'));
 assert(run('evidence()').includes('PDF p. 184 excerpt'));
-assert(run('overview()').includes('What alternatives were studied?'));
+assert(run('overview()').includes('What else did Pasadena consider?'));
 assert(run('forecastComparison()').includes('Construction could begin in August 2020 if the City approved additional funding.'));
-assert(run('forecastComparison()').includes('Construction funding remained unidentified.'));
-assert.equal((run('forecastComparison()').match(/scope="row"/g)||[]).length,3);
+assert(run('forecastComparison()').includes('I found no record that the City had secured construction funding.'));
+assert.equal((run('forecastComparison()').match(/scope="row"/g)||[]).length,9);
+for(const url of json('[urls.r2019+"#page=4",urls.r2021+"#page=2",urls.r2022+"#page=3",urls.rfp,urls.p2023,august2023Schedule,urls.dec2023Forecast,urls.m2024+"#page=3",urls.q426,urls.q127]')){
+ assert(run('forecastComparison()').includes('href="'+run('esc('+JSON.stringify(url)+')')+'"'),'Retain the schedule record '+url);
+}
 assert(!run('timeline.find(t=>t.date==="Nov 2023").result').includes('meeting that timing milestone'));
 assert.notEqual(run('reviewDates.baseline'),run('reviewDates.siteUpdated'));
 assert.equal(run('reviewDates.baseline'),'2026-09-01','A scoped agenda review must not advance the main research cutoff');
@@ -402,7 +411,7 @@ for(const item of JSON.parse(fs.readFileSync(path.join(dir,'preserved-records/ma
  assert.equal(crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex'),item.derivative_sha256,item.file+': preserved derivative changed');
  assert(item.source_url.startsWith('https://www.cityofpasadena.net/'));
 }
-assert.equal(index.filter(x=>x.type==='Overview').length,1,'Only the retained short-version card is indexed');
+assert.deepEqual(index.filter(x=>x.type==='Overview').map(x=>x.route),['overview/0','#what-the-fence-means'],'The summary and conclusion each have one result');
 assert(!index.some(x=>x.title.includes('Three different decisions')),'Removed overview card must not appear in search');
 assert.equal(index.filter(x=>x.type==='Meeting & documents').length,34);
 for(const [q,want] of [['Delgado cacti','delgado-cacti'],['Kennedy','kennedy-review'],['Mermell three months','mermell-return'],['2019 minutes','meeting-2019-05-15'],['Preserved City records','source-folder'],['Los Angeles Times','lat-2017'],['Kris','markarian-exhausted']]){
@@ -427,7 +436,15 @@ assert(run('meetingsView("2022")').includes('1 meeting or related record'));
 assert(run('alternatives()').includes('href="/alternatives-studied/#other-approaches"'));
 assert(run('alternatives()').indexOf('Skip to netting')<run('alternatives()').indexOf('class="design-gallery"'));
 assert(!run('alternatives("netting")').includes('Skip to netting'),'Subpages must not contain the gallery shortcut');
-for(const entry of index){context.location.hash='#'+entry.route;run('render()');assert(!elements.content.innerHTML.includes('href="undefined"'),entry.route);}
+for(const entry of index){
+ const saved={...context.location};
+ if(entry.href)context.history.pushState(null,'','/'+entry.href);
+ else context.location.hash='#'+entry.route;
+ run('render()');
+ if(entry.href)assert(elements[entry.href.split('#')[1]]?.focused,entry.route+': focus the section or source heading');
+ assert(!elements.content.innerHTML.includes('href="undefined"'),entry.route);
+ Object.assign(context.location,saved);
+}
 for(const hash of ['#speakers/other','#speakers/delgado?topic=netting','#meetings?year=2019','#meetings?year=unknown','#speakers/unknown','#news']){context.location.hash=hash;run('render()');}
 context.location.hash='#speakers/delgado?topic=design';listeners['document:change']({target:{id:'other-speaker',value:'kennedy'}});assert.equal(context.location.hash,'#speakers/kennedy?topic=design');
 listeners['document:change']({target:{id:'speaker-topic',value:'staffing'}});assert.equal(context.location.hash,'#speakers/kennedy?topic=staffing');
@@ -481,8 +498,13 @@ assert(styleBlock('.footer-link').includes('min-height: 44px'),'The footer crisi
 listeners['menu-toggle:click']();assert(classes.has('menu-open'));assert.equal(elements['menu-toggle'].attributes['aria-expanded'],'true');
 assert.equal(cssProperties['--mobile-header-height'],'133px','Opening the menu refreshes the offset synchronously');
 listeners['.view-nav:keydown']({key:'ArrowDown',target:{closest:()=>({dataset:{view:'overview'}})},preventDefault(){}});
-assert.equal(context.location.pathname,'/timeline/');assert.equal(context.location.hash,'');assert(classes.has('menu-open'));assert(elements['tab-timeline'].focused);
+assert.equal(context.location.pathname,'/timeline/');assert.equal(context.location.hash,'');assert(classes.has('menu-open'));assert(elements['tab-timeline'].focused&&elements['tab-timeline'].scrolled);
 listeners['document:keydown']({key:'Escape'});assert(!classes.has('menu-open'));assert.equal(elements['menu-toggle'].attributes['aria-expanded'],'false');assert(elements['menu-toggle'].focused);
+listeners['menu-toggle:click']();
+let focusedItemShown=false;
+listeners['document:focusin']({target:{closest:()=>null,getBoundingClientRect:()=>({top:0,bottom:28}),scrollIntoView(){focusedItemShown=true;}}});
+assert(focusedItemShown&&!classes.has('menu-open'),'Focus leaving the menu closes the panel and clears the sticky header');
+assert.equal(elements['menu-toggle'].attributes['aria-expanded'],'false');
 listeners['menu-toggle:click']();headerHeight=165;run('navigate("meetings")');assert(!classes.has('menu-open'));assert.equal(elements['menu-toggle'].attributes['aria-expanded'],'false');assert(elements.content.focused);
 assert.equal(elements['mobile-view'].textContent,'Meetings & documents');
 assert.equal(heightReadLabels.at(-1),'Meetings & documents','Measure after updating the section label');
@@ -495,13 +517,16 @@ listeners['document:click']({preventDefault(){},target:{closest:selector=>select
 assert.equal(context.location.pathname,'/news-and-commentary/');assert.equal(context.location.hash,'');assert(elements.content.scrolled,'Persistent navigation must reveal the new section heading');
 assert(!listeners['return-tools:click']);
 assert.equal((page.match(/<script src=/g)||[]).length,2);
-assert(page.includes(run('overview()').replace('<h2>','<h2 id="view-heading">').replace(/href="\/(?!\/)/g,'href="./')),'Static overview diverges from the interactive overview');
+assert(page.includes(run('overview()').replace('<h1>','<h1 id="view-heading">').replace(/(href|src)="\/(?!\/)/g,'$1="./')),'Static overview diverges from the interactive overview');
 for(const html of [page,run('overview()')]){
  assert(!html.includes('Three different decisions'),'Removed card must not appear in either overview');
  assert(!html.includes('class="status-list"'),'Removed policy/design/construction list must not remain');
- assert(html.includes('THE SHORT VERSION'),'Keep the opening explanation');
- assert(html.includes('In 2018, Pasadena decided to pursue a permanent suicide prevention barrier on the Colorado Street Bridge. More than eight years later, the temporary fence remains.'),'Use the approved opening paragraph');
- assert(html.includes('The project has gone through successive design rounds without reaching agreement on a permanent concept.'),'Use the approved project summary');
+ assert.equal((html.match(/<h1[ >]/g)||[]).length,1,'The main question also serves as the page heading');
+ assert(html.includes('Why is the fence still there?</h1>'));
+ assert(html.indexOf('class="large"')<html.indexOf('class="bridge-image"'),'Lead with the answer');
+ for(const label of ['Timeline','Designs','Funding'])assert(html.includes('>'+label+'</a>'),'Key project shortcut '+label);
+ assert(html.includes('In April 2018, the Pasadena City Council voted unanimously to pursue a permanent suicide prevention barrier on the Colorado Street Bridge.'));
+ assert(html.includes('That September, crews extended the temporary fence along the entire bridge. Eight years later, Pasadena was still deciding what to build.'));
  assert(!html.includes('In April 2018, the City Council chose to pursue a permanent barrier.'),'Do not repeat the introduction above the summary');
  assert(!html.includes('The temporary fence stayed while'),'Remove the superseded process summary');
  assert(!html.includes('<p></p>'),'Omitting the introduction must not leave an empty paragraph');
@@ -509,32 +534,32 @@ for(const html of [page,run('overview()')]){
  assert(!html.includes('The records reviewed for this guide do not show that a final design has been approved.'),'Do not repeat the design status');
  assert(!html.includes('funding to build the barrier still had to be found'),'Do not repeat the funding status');
  assert.equal((html.match(/class="overview-schedule"/g)||[]).length,1,'Keep one compact schedule note');
- assert(html.includes('carries forward the existing $2.874 million budget for the design phase'),'Use the author-approved status paragraph');
- assert(html.includes('Public Works and the project team develop options. The commissions and Public Safety Committee review them. The City Council then decides whether to approve the concepts. No confirmed date for the next Bridge decision has been found.'),'Use the author-approved decision paragraph');
- assert(html.includes('listed June 30, 2028 for the same project'),'Retain the earlier design-phase project target');
- assert(html.includes('lists the phase as “Planning” and gives December 31, 2027, as the target completion date'),'Identify the latest project target and phase');
+ assert(html.includes('sets aside $2.874 million for the design phase'));
+ assert(html.includes('The Public Safety Committee can recommend a design to the City Council. The Council decides whether to approve it.'));
+ assert(html.includes('June 30, 2028')&&html.includes('December 31, 2027'),'Keep both design-phase targets');
+ assert(html.includes('target for finishing the design phase')&&html.includes('The report gave no construction date.'));
  assert(!html.includes('City project page checked:'),'Keep the dated project-page reference with the funding evidence');
  assert(!html.includes('overview-sources'),'Remove the separate homepage source block');
  assert(!html.includes('The local surveys'),'Remove the standalone homepage survey shortcut');
- assert(html.includes('The evidence →'),'Keep the homepage card leading to the evidence and survey material');
+ assert(html.includes('How can a barrier help?'),'Keep the homepage card leading to the evidence and survey material');
  assert(html.includes('See the funding record')&&html.includes('See each body’s role'),'Keep direct paths from the summary to the supporting explanations');
  assert(!html.includes('Financial reporting period'),'Remove the standalone reporting-period dropdown');
  assert(!html.includes('Later checks are dated with their sources.'),'Keep the removed research-cutoff sentence out of the homepage summary');
  assert(!html.includes('The Finance/Audit report covers activity through'),'Remove the dropdown body with its label');
- assert(html.includes('I found no final design approval, confirmed funding to build the barrier, or construction date.'),'Keep construction funding status in the main summary');
+ assert(html.includes('I found no record that the City had approved a final design, secured funding for construction or set a date to start building.'),'Keep construction funding status in the main summary');
  assert(!html.includes('A useful distinction'),'Removed note must not appear in either overview');
  assert(!html.includes('Repeated questions are documented.'),'Removed note body must not remain');
 }
 for(const html of [run('evidence()'),fs.readFileSync(path.join(dir,'evidence-and-limits/index.html'),'utf8')]){
- assert(html.includes('id="surveys"')&&html.includes('What the local surveys show'),'Retain the survey section and stable destination');
+ assert(html.includes('id="surveys"')&&html.includes('What did people say in the surveys?'),'Retain the survey section and stable destination');
  const funding=html.match(/<section class="evidence-section" id="funding"[\s\S]*?<\/section>/)[0];
  assert(funding.includes('City project page')&&funding.includes('Checked October 5, 2026.'),'Preserve the project-page link and its actual check date in the funding evidence');
  for(const key of ['project','q426','q127','financeExcerpt'])assert(funding.includes(run('urls.'+key)),'Keep the funding source destination: '+key);
- assert(html.includes('Total spending recorded for project 73324 through June 30, 2026'),'Retain the reporting date with the financial figure');
+ assert(html.includes('Spending through June 30, 2026'),'Retain the reporting date with the financial figure');
  assert(html.includes('Financial activity through June 30, 2026. Source row checked September 13, 2026.'),'Preserve the report period and source-check date in the funding detail');
 }
-const overviewColumns=styleBlocks.filter(block=>block.selectors.includes('.overview-grid')&&block.body.includes('grid-template-columns')).map(block=>block.body.match(/grid-template-columns:\s*([^;]+)/)[1].trim());
-assert(overviewColumns.length>0&&overviewColumns.every(value=>value==='minmax(0,1fr)'),'Overview must use one column at every breakpoint');
+const introColumns=[...styles.matchAll(/\.intro\s*\{[^{}]*?grid-template-columns:\s*([^;]+)/g)].map(match=>match[1].trim());
+assert(introColumns.some(value=>value==='minmax(0,1fr)')&&introColumns.some(value=>value.includes('minmax(280px,34%)')),'The homepage stacks on phones and puts the image next to the answer on desktop');
 for(const [name,file] of [['SCRIPT','assets/guide.js'],['STYLE','styles.css'],['THEME','theme.js']]){
  const version=crypto.createHash('sha256').update(fs.readFileSync(path.join(dir,file))).digest('hex').slice(0,12);
  assert(page.includes(file+'?v='+version),name+': cache version mismatch');
@@ -549,7 +574,7 @@ for(const match of page.matchAll(/(?:src|href)="([^"]+)"/g)){
 }
 const rootEntries=fs.readdirSync(dir,{withFileTypes:true});
 assert(page.includes('href="mailto:contact@coloradostreetbridgeproject.com"'),'Footer email must use the confirmed project address');
-const allowedVisibleEntries=new Set(['404.html','404.template.html','print.js','index.html','index.template.html','theme.js','styles.css','noscript.css','search.js','speakers.js','other-speakers.js','resources.js','app.js','bridge-preview.webp','bridge.jpeg','README.md','CNAME','tests','scripts','assets','preserved-records','timeline','alternatives-studied','evidence-and-limits','who-said-what','meetings-and-documents','news-and-commentary','search','sitemap.xml','robots.txt','about','paper']);
+const allowedVisibleEntries=new Set(['404.html','404.template.html','print.js','index.html','index.template.html','theme.js','styles.css','noscript.css','search.js','speakers.js','other-speakers.js','resources.js','app.js','bridge-preview.webp','bridge.jpeg','README.md','CNAME','tests','scripts','assets','preserved-records','timeline','alternatives-studied','evidence-and-limits','who-said-what','meetings-and-documents','news-and-commentary','search','sitemap.xml','robots.txt','about','paper','guide','sources']);
 // Only the reviewed repository safeguards join the existing hidden files.
 const allowedHiddenEntries=new Set(['.nojekyll','.github','.gitignore','.gitleaks.toml']);
 const ignoredHiddenEntries=new Set(['.DS_Store','.git']);
@@ -574,21 +599,24 @@ for(const [route,id] of [['news/lat-1989','lat-1989'],['meetings/meeting-2024-01
  assert(elements[id].focused&&elements[id].scrolled,'Existing entry route must still work: '+route);
 }
 // Editorial cleanup: retain the evidence while changing its presentation.
-for(const view of ['overview','timeline','alternatives','evidence','speakers','meetings','news','search','about']){
+for(const view of ['overview','timeline','alternatives','evidence','speakers','meetings','news','search','about','sources']){
  run('navigate('+JSON.stringify(view)+')');
- assert.equal(elements['.intro'].hidden,view!=='overview',view+': hero visibility');
- assert(elements.content.innerHTML.includes(view==='overview'?'<h2>':'<h1>'),view+': section heading');
+ assert.equal(elements.content.innerHTML.includes('class="intro"'),view==='overview',view+': opening visibility');
+ assert.equal((elements.content.innerHTML.match(/<h1>/g)||[]).length,1,view+': section heading');
 }
 assert(styleBlock('[hidden]').includes('display: none !important'),'Responsive display rules must not unhide the hero');
 assert(run('speakerView()').includes('All 24 speakers'));
+assert(!run('speakerView()').includes('id="speaker-controls" tabindex="-1" open'));
+assert(run('speakerView("jones")').includes('id="speaker-controls" tabindex="-1" open'));
+assert(run('speakerView("jones")').includes('Clear filters'));
 assert(run('speakerView("other")').includes('35 entries from 15 people'));
 assert(!run('speakerView("madison")').includes('class="chronology-note"'));
 assert(!run('speakerView("other")').includes('I chose passages about decisions'));
 assert(!run('speakerView()').includes('I chose passages about decisions, alternatives, and timing, including those that support or challenge my conclusions.'));
 assert(!run('speakerView()').includes('A recurring question does not establish'));
 assert(!run('overview()').includes('The record contains both practical delays'));
-assert(run('overview()').includes('I found no final design approval, confirmed funding to build the barrier, or construction date.'));
-assert(run('overview()').includes('says design and environmental work will continue in fiscal year 2027.'));
+assert(run('overview()').includes('I found no record that the City had approved a final design, secured funding for construction or set a date to start building.'));
+assert(run('overview()').includes('As of November 6, 2026, I found no record'));
 assert(!run('viewMarkup({view:"timeline"})').includes('This describes the reviewed records.'));
 assert(!run('newsView()').includes('Reports and columns reflect their publication dates.'));
 assert(!run('newsView()').includes('A specific Tribune article link has not been established'));
@@ -627,7 +655,7 @@ for(const url of ['#overview','bridge.jpeg','https://coloradostreetbridgeproject
 assert(run('link("Test",urls.project)').includes('↗'));
 assert(!run('overview()').includes('More supporting records'),'A single extra source stays visible');
 assert(!run('overview()').includes('stands in the record'));
-assert(run('overview()').includes('In 2018, Pasadena decided to pursue'));
+assert(run('overview()').includes('In April 2018, the Pasadena City Council voted unanimously to pursue'));
 assert(!run('overview()').includes('records reviewed for this guide'));
 for(const view of ['timelineView()','meetingsView()'])assert(run(view).includes(run('urls.m2018')),'Retain Council minutes with the chronology and meeting records');
 for(const key of ['q426','q127','financeExcerpt'])assert(run('meetingsView()').includes(run('urls.'+key)),'Retain the finance records in the meeting directory');
@@ -647,7 +675,8 @@ assert(run('viewMarkup({view:"timeline"})').includes('Public Works expected to a
 assert(run('evidence()').indexOf('2021 survey')<run('evidence()').indexOf('2024 survey'));
 assert(run('evidence()').indexOf('id="research"')<run('evidence()').indexOf('id="design-criteria"'));
 assert.equal(json('searchIndex().filter(x=>x.title==="Height depends on the measurement point")')[0].route,'evidence/0');
-assert(!run('speakerView()').match(/\bSource \d+/));
+assert(!strip(run('speakerView()')).match(/\bSource \d+/),'Keep citation numbers out of the speaker summaries');
+assert(run('speakerView()').includes('href="/sources/#csb-source-7" aria-label="Source 7"'),'The linked source number has an accessible name');
 assert(!run('speakerView()').includes('from the paper'));
 assert.equal((run('designGallery()').match(/<img /g)||[]).length,4);
 assert(run('designGallery()').includes('does not say when the photograph was taken'));
@@ -662,14 +691,27 @@ assert(run('aboutView()').includes('Around 2021, I began following Pasadena’s 
 run('navigate("search?q=netting")');run('navigate("speakers/delgado/delgado-cacti")');
 assert(elements.content.innerHTML.includes('Return to search results'));
 assert(elements.content.innerHTML.indexOf('Return to search results')<elements.content.innerHTML.indexOf('class="remark-card"'));
+for(const [query,href] of [['Grafton','/evidence-and-limits/#passage-141'],['Source 47','/sources/#csb-source-47'],['The fence everyone can see','/']]){
+ const route='search?q='+encodeURIComponent(query);
+ run('navigate('+JSON.stringify(route)+')');
+ assert(elements.content.innerHTML.includes('data-guide-result href="'+href+'"'),query+': result anchor');
+ const target={closest:selector=>selector==='a[data-guide-result]'?{getAttribute:key=>key==='href'?href:null}:null};
+ listeners['content:click']({target,ctrlKey:true,preventDefault(){assert.fail('Preserve modified clicks');}});
+ let followed=false;
+ listeners['content:click']({target,preventDefault(){followed=true;}});
+ assert(followed);
+ assert.equal(context.location.pathname+context.location.hash,href);
+ if(href.includes('#'))assert(elements[href.split('#')[1]]?.focused,query+': focus the matching text');
+ assert(elements.content.innerHTML.includes('data-route="'+route+'"'),query+': restore the exact search query');
+}
 console.log('September 17 audit regression checks passed');
 
 // The approved plain-language pass changes explanations, not evidence or quotations.
 const plainTimeline=run('viewMarkup({view:"timeline"})');
 for(const phrase of ['Agreeing to a barrier was only the first step','Planned dates and what happened next','if the City approved additional funding'])assert(plainTimeline.includes(phrase),phrase);
 assert(!plainTimeline.includes('These dates were estimates.'));
-for(const phrase of ['What does the evidence tell us?','Would deaths move elsewhere?','Research does not identify one best design for every bridge','People chose whether to take part.','using different totals','available after outstanding commitments','federal American Rescue Plan Act','approximately where each discussion begins'])assert(run('evidence()').includes(phrase),phrase);
-assert(run('overview()').includes('What the new target means'));
+for(const phrase of ['What does the evidence tell us?','Would deaths move elsewhere?','It couldn’t tell us whether one worked better than the other.','Both surveys were voluntary.','The records don’t say how many people answered each question.','available after outstanding commitments','federal American Rescue Plan Act','approximately where each discussion begins'])assert(run('evidence()').includes(phrase),phrase);
+assert(run('overview()').includes('What does December 2027 mean?'));
 assert(run('alternatives("netting")').includes('Engineers had not designed the connections'));
 assert(run('aboutView()').includes('If I’ve missed a decision, misquoted someone, or overlooked a record, please contact me at'));
 assert(!run('speakerView()').includes('official-player passage locator'));
@@ -684,7 +726,7 @@ console.log('Plain-language copy and preservation checks passed');
 const cleanupCopy = {
  'jones-public-health':['title','Public Health’s role and whether deaths would move elsewhere'],
  'hampton-mesh':['response','He also asked staff to return sooner and suggested cameras and motion detectors.'],
- 'jones-design':['response','He proposed using the feedback to refine components and variations and return with a plan.']
+ 'jones-design':['response','The committee asked staff to look into federal grants. It sent neither design to the City Council.']
 };
 for(const [id,[field,text]] of Object.entries(cleanupCopy)){
  const original=json('speakerEntries().find(x=>x.remark.id==='+JSON.stringify(id)+').remark');
@@ -723,7 +765,7 @@ for(const key of json('Object.keys(topics)')){
 }
 assert(run('evidence()').includes('Read the prevention studies, local surveys, and financial records, with the limits of each.'));
 assert(!run('evidence()').includes('READING THE MONEY AND DATES'));
-assert(run('speakerView()').includes('Read selected exchanges in date order, with their background, responses, and supporting records.'));
+assert(run('speakerView()').includes('Follow questions about the bridge through meeting recordings, minutes and interviews.'));
 assert(!run('aboutView()').includes('Source notes explain whether the words are'));
 assert(run('aboutView()').includes('<h2 id="corrections" class="scroll-focus" tabindex="-1">Questions or corrections</h2>'));
 assert(!run('aboutView()').includes('Sources and checks</h2>'));
@@ -731,12 +773,12 @@ assert(!/The guide and the paper|The fence everyone can see|the author’s/.test
 console.log('Focused repetition and qualification-preservation checks passed');
 
 const fundingSearch=index.find(item=>item.route==='evidence/6');
-assert(fundingSearch.text.includes('$1.48 million Total spending'));
-assert(fundingSearch.text.includes('December 2027 The first-quarter report lists the phase as “Planning”'));
-assert(index.find(item=>item.route==='overview/0').text.includes('listed June 30, 2028 for the same project'));
+assert(fundingSearch.text.includes('Spending through June 30, 2026 $1,475,508'));
+assert(fundingSearch.text.includes('Target for the design phase December 31, 2027'));
+assert(index.find(item=>item.route==='overview/0').text.includes('target for finishing the design phase from June 30, 2028'));
 assert(index.find(item=>item.route==='meetings/meeting-2018-05-07').summary.includes('funding. Funding record.'));
 assert.equal(run('SearchText.excerpt("One two three four five",[],12)'),'One two…');
-assert(run('SearchText.snippet(searchIndex().find(i=>i.route==="evidence/6"),["funding"])').startsWith('The project has recorded'));
+assert(run('SearchText.snippet(searchIndex().find(i=>i.route==="evidence/6"),["funding"])').startsWith('Pasadena’s capital plan lists'));
 assert.equal(run('SearchText.snippet({title:"Title",text:"Title Body"},["body"])'),'Body');
 assert.equal(run('SearchText.snippet({title:"Title",text:"Title Source filename.pdf",summary:"Overview"},["filename.pdf"])'),'Source filename.pdf');
 assert(run('searchView("funding")').includes('id="results-search-input"'));
@@ -756,12 +798,17 @@ listeners['document:click']({button:0,target:{closest:selector=>selector==='[dat
 assert(scrollPrevented);assert.equal(context.location.href,beforeScroll);assert(node('speaker-controls').focused);assert(node('speaker-controls').scrolled);
 assert(run('directoryLinks([{url:"https://example.org/report.pdf#page=2",label:"Staff report"}])').includes('Staff report · PDF'));
 assert(!run('directoryLinks([{url:"https://example.org/folder",label:"Minutes folder"}])').includes(' · PDF'));
-assert.equal((run('forecastComparison()').match(/class="forecast-cell-label"/g)||[]).length,6);
+assert.equal((run('forecastComparison()').match(/class="forecast-cell-label"/g)||[]).length,18);
 assert(run('forecastComparison()').includes('role="table"'));
 assert(!fs.readFileSync(path.join(dir,'index.template.html'),'utf8').includes('class="utility-nav"'));
 assert(fs.readFileSync(path.join(dir,'index.template.html'),'utf8').includes('href="__ROOT__about/" data-route="about">About</a>'));
-assert(run('viewMarkup({view:"overview"})').includes('Read from the beginning →'));
-assert(run('viewMarkup({view:"overview"})').indexOf('class="paper-feature"') > run('viewMarkup({view:"overview"})').indexOf('Why would a barrier help?'));
+const overviewMarkup=run('viewMarkup({view:"overview"})');
+assert(!overviewMarkup.includes('paper-feature'));
+assert(!overviewMarkup.includes('Read from the beginning →'));
+assert(overviewMarkup.includes('href="/timeline/#project-delays"'));
+assert(page.includes('id="nav-sources" href="./sources/"'));
+assert(overviewMarkup.includes('href="/sources/#csb-source-'));
+assert(overviewMarkup.includes('id="what-the-fence-means"'));
 console.log('Search refinement, visible meeting navigation, PDF labels, and narrow comparison checks passed');
 
 // Search keeps metadata and readable source-labeled prose separate.
@@ -782,13 +829,15 @@ assert.equal(json('SearchText.preview('+JSON.stringify(previewSample)+',["2024"]
 const previews=run('searchView("netting")');
 assert(previews.includes('class="result-meta"'));
 assert(previews.includes('class="result-excerpt-label"'));
-assert.equal(index.filter(item=>item.type!=='Paper'&&run('SearchText.score('+JSON.stringify(item)+',["netting"])')>0).length,31,'Guide matches include the technology discussion in the horizontal netting review');
-assert.equal(index.filter(item=>item.type==='Paper'&&run('SearchText.score('+JSON.stringify(item)+',["netting"])')>0).length,7,'Paper matches include the added 2021 community position on netting');
+assert.equal(index.filter(item=>!item.href&&run('SearchText.score('+JSON.stringify(item)+',["netting"])')>0).length,31,'Keep the original guide matches for netting');
+assert(guideSections.some(item=>item.text.includes('netting')&&previews.includes('href="/'+item.path+'#')),'Include detailed netting discussions');
+assert(guideSources.some(item=>item.text.toLowerCase().includes('netting')&&previews.includes('href="/'+item.href+'"')),'Include the source notes for netting');
 
 // All gallery links retain a no-JavaScript image destination; native dialogs
 // retain full source captions and restore focus on close.
 const gallery=run('designGallery()');
-assert.equal((gallery.match(/data-enlarge-image=/g)||[]).length,8);
+assert.equal((gallery.match(/data-enlarge-image=/g)||[]).length,4);
+assert.equal((gallery.match(/class="image-enlarge-link"/g)||[]).length,4);
 let dialog,appended=false;
 const originalCreateElement=doc.createElement;
 doc.createElement=tag=>{
