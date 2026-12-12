@@ -469,6 +469,24 @@ const meetingRecords = [
     "kind": "Project meeting"
   },
   {
+    "id": "meeting-2023-09-11",
+    "date": "2023-09-11",
+    "body": "City Council",
+    "title": "Apexx Architecture design contract amendment",
+    "links": [
+      {
+        "label": "Staff report · Item 5",
+        "url": "https://ww2.cityofpasadena.net/2023%20Agendas/Sep_11_23/AR%205.pdf"
+      },
+      {
+        "label": "Approved minutes · pp. 5 and 10",
+        "url": "https://ww2.cityofpasadena.net/2023%20Agendas/Sep_11_23/2023%2009%2011%20CC%20MIN.pdf#page=5"
+      }
+    ],
+    "note": "The Council raised the contract limit from $74,900 to $138,100. The increase covered $43,200 in additional services and a $20,000 contingency. The amendment does not show how much the City paid.",
+    "kind": "Design contract"
+  },
+  {
     "id": "meeting-2023-10-26",
     "date": "2023-10-26",
     "body": "Community meeting",
@@ -593,6 +611,42 @@ const meetingRecords = [
     ],
     "note": "",
     "kind": "Project meeting"
+  },
+  {
+    "id": "meeting-2025-06-09",
+    "date": "2025-06-09",
+    "body": "City Council",
+    "title": "Transfer to the San Rafael Bridge project",
+    "links": [
+      {
+        "label": "Staff report · p. 2",
+        "url": "https://ww2.cityofpasadena.net/2025%20Agendas/Jun_09_25/AR%203.pdf#page=2"
+      },
+      {
+        "label": "Approved minutes · pp. 4 and 6",
+        "url": "https://ww2.cityofpasadena.net/2025%20Agendas/CC%20MINUTES/2025%2006%2009%20CC%20MIN.pdf#page=4"
+      }
+    ],
+    "note": "The Council moved $130,000 from the Colorado Street Bridge design budget to the San Rafael Bridge seismic retrofit.",
+    "kind": "Funding and schedule record"
+  },
+  {
+    "id": "meeting-2025-07-21",
+    "date": "2025-07-21",
+    "body": "City Council",
+    "title": "Second transfer to the San Rafael Bridge project",
+    "links": [
+      {
+        "label": "Staff report · pp. 2–4",
+        "url": "https://ww2.cityofpasadena.net/2025%20Agendas/Jul_21_25/AR%2014.pdf#page=2"
+      },
+      {
+        "label": "Approved minutes · pp. 8–9 and 12",
+        "url": "https://ww2.cityofpasadena.net/2025%20Agendas/CC%20MINUTES/2025%2007%2021%20CC%20MIN.pdf#page=8"
+      }
+    ],
+    "note": "The Council moved another $46,000 to the San Rafael Bridge seismic retrofit. Together, the June and July transfers reduced the Colorado Street Bridge design budget from $3,050,000 to $2,874,000.",
+    "kind": "Funding and schedule record"
   },
   {
     "id": "meeting-2025-09-08",
@@ -721,6 +775,24 @@ const meetingRecords = [
     ],
     "note": "Full agenda packet reviewed October 4, 2026.",
     "kind": "Agenda review"
+  },
+  {
+    "id": "meeting-2026-11-10",
+    "date": "2026-11-10",
+    "body": "Finance Committee",
+    "title": "FY2027 first-quarter project report",
+    "links": [
+      {
+        "label": "Item 5 · Cover memorandum, pp. 67–69",
+        "url": "https://www.cityofpasadena.net/commissions/wp-content/uploads/sites/31/2026-11-10-Finance-Committee-Agenda.pdf#page=67"
+      },
+      {
+        "label": "Project 73324 · Bridge row, p. 77",
+        "source": "q127"
+      }
+    ],
+    "note": "The agenda listed Item 5 for information only. The packet, checked November 6, gave a December 31, 2027 target for finishing design and no construction start date.",
+    "kind": "Funding and schedule record"
   }
 ];
 const newsRecords = [

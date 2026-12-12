@@ -9,7 +9,7 @@ The website is titled **Colorado Street Bridge Project Guide**. It is an indepen
 - Project highlights and a decision timeline
 - Alternatives, four attributed City illustrations, earlier research, responses, and evidence limits
 - 76 selected entries for 24 speakers, with an all-speaker selector, topic/year filters, and quotations distinguished from summaries
-- 34 dated meeting records with links to recordings and corresponding documents
+- 38 dated meeting and related records with links to recordings and corresponding documents
 - 28 news, commentary, and organizational-letter links, plus the preserved City-records collection
 - Search across the guide and its 51 numbered source notes
 - Eight credited figures, including ten images and three enlarged views of the 2021 models
@@ -58,3 +58,5 @@ node tests/reading-paths.test.cjs --bundle
 ```
 
 Test keyboard navigation, both themes, enlarged text and printing. Check a citation in both directions, a saved chapter link and a search result. Turn JavaScript off and check the static pages, fallback links and source notes. Physical devices and screen readers require separate checks.
+
+The optional browser check in `tests/review/guide_navigation.py` uses Python Playwright with Chromium. Run it after building. Use `ENGINE=webkit` for WebKit or set `BROWSER_PATH` to a local browser executable. It serves the current checkout in memory and checks keyboard access, deep links, date groups, filters, search and history at two widths.
