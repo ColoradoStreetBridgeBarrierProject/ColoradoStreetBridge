@@ -1,7 +1,7 @@
 'use strict';
 
 // An editorial update does not advance the verification date of older evidence.
-const reviewDates = Object.freeze({baseline:'2026-09-01',siteUpdated:'2026-12-11',statusCheck:'2026-11-06',projectPage:'2026-10-05',heightFAQ:'2026-10-05',scannedReports:'2026-09-13',financeRow:'2026-09-13'});
+const reviewDates = Object.freeze({baseline:'2026-09-01',siteUpdated:'2026-12-12',statusCheck:'2026-11-06',projectPage:'2026-10-05',heightFAQ:'2026-10-05',scannedReports:'2026-09-13',financeRow:'2026-09-13'});
 const financePeriod = '2026-06-30';
 
 // Summaries and locators follow the authenticated sent baseline and preserved City records.
@@ -228,7 +228,7 @@ const projectTimeline = [
     result:'The return came after the original September 2023 target but within the later year-end forecast. Commission reviews and a survey continued. No permanent design was selected.',page:13,refs:'13–15',links:[['Public Safety · November 15, 2023 · Concepts',urls.p2023],['February 2023 forecast · PDF p. 2',urls.rfp],['Meeting recording · November 15, 2023',urls.v2023]]},
   {
     id:'2023-12-05',date:'Dec 2023',title:'The schedule changes',
-    text:'In August 2023, Public Works expected the Public Safety Committee to recommend a design in January 2024. Staff expected City Council approval in February. On December 5, Hayden Melbourn, a principal engineer with Public Works, spoke to the Historic Preservation Commission. He said staff would probably return to the committee in May or June 2024 with public comments. He gave no new date for Council approval.',
+    text:'In August 2023, Public Works expected the Public Safety Committee to recommend a design in January 2024. Staff expected City Council approval in February. On December 5, Hayden Melbourn, a principal engineer with Public Works, spoke to the Historic Preservation Commission. He said staff would probably bring public comments to the Public Safety Committee in May or June 2024. He gave no new date for Council approval.',
     links:[
       ['December 5 recording · Forecast starts at 24:21',urls.dec2023Forecast],
       ['August 29 presentation · Schedule on slide 42',august2023Schedule]
@@ -446,7 +446,7 @@ function overview(){return `
     <section id="who-decides" class="overview-row scroll-focus" tabindex="-1">
       <h2>What still needs to happen?</h2>
       <div>
-        <p>In a ${link('November 2026 report',urls.q127)}, City staff said they still needed direction from the Public Safety Committee. ${designDecision}</p>
+        <p>In its ${link('report for the November 10, 2026 Finance Committee meeting',urls.q127)}, Public Works said it still needed direction from the Public Safety Committee on which design to pursue. ${designDecision}</p>
         <p>Pasadena budgeted $2.874 million for design. City records reviewed through ${formatDate(reviewDates.statusCheck)} show no confirmed funding or start date for construction.</p>
         <div class="overview-links"><a href="${esc(routeHref('budget'))}" data-route="budget">Funding and costs</a></div>
       </div>
@@ -673,9 +673,10 @@ function syncHeaderHeight() {
 }
 if(mobileHeader && typeof ResizeObserver!=='undefined')new ResizeObserver(syncHeaderHeight).observe(mobileHeader);
 addEventListener('resize',()=>{
+  // Mobile toolbars resize the viewport while readers scroll. The last focused
+  // control can be far behind them. Reveal controls on focus changes only.
   syncHeaderHeight();
   if(menuOpen && mobileHeaderHeight===0)closeMenu();
-  checkFocus();
 });
 let menuOpen=false;
 function closeMenu(focus=false) {
@@ -1532,7 +1533,8 @@ function readRoute() {
   const [slug,topic]=relative.split('/');
   const pathView=Object.keys(sectionPaths).find(key=>sectionPaths[key]===slug)||'overview';
   const fallback=pathView+(pathView==='alternatives'&&Object.hasOwn(topics,topic)?'/'+topic:'');
-  const hash=location.hash==='#about/corrections'?'corrections':(location.hash||'').slice(1);
+  let hash=location.hash==='#about/corrections'?'corrections':(location.hash||'').slice(1);
+  if(pathView==='timeline'&&hash==='2023-12-05')hash='timeline/2023-12-05';
   const sharedSection=(pathView==='evidence'&&hash==='surveys')||(pathView==='timeline'&&hash==='history');
   const legacy=!sharedSection&&hash!=='sources'&&Object.hasOwn(sectionPaths,hash.split(/[/?]/)[0]);
   const [path,queryString='']=(legacy?hash:fallback).split('?');
@@ -1562,9 +1564,9 @@ function forecastComparison(){
   const rows=[];
   for(let i=1;i<entries.length;i+=2){
     const cell=(entry,label)=>`<span class="forecast-cell-label" aria-hidden="true">${label}</span><span id="${entry.ids[0]}" class="scroll-focus">${passageAnchors(entry)}${esc(entry.text)}${guideCites(entry)}</span>`;
-    rows.push(`<tr role="row"><th role="rowheader" scope="row">${cell(entries[i],'What was planned')}</th><td role="cell">${cell(entries[i+1],'What happened next')} ${links[rows.length]||''}</td></tr>`);
+    rows.push(`<tr role="row"><th role="rowheader" scope="row">${cell(entries[i],'What was planned')}</th><td role="cell">${cell(entries[i+1],'What later records show')} ${links[rows.length]||''}</td></tr>`);
   }
-  return `<section id="${key}" class="scroll-focus" aria-labelledby="forecast-heading"><h2 id="forecast-heading" class="scroll-focus" tabindex="-1">${esc(title)}</h2>${guideEntry(entries[0])}<div class="forecast-table" role="region" aria-label="Schedule comparison" tabindex="0"><table role="table" aria-labelledby="forecast-heading"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">What was planned</th><th role="columnheader" scope="col">What happened next</th></tr></thead><tbody role="rowgroup">${rows.join('')}</tbody></table></div></section>`;
+  return `<section id="${key}" class="scroll-focus" aria-labelledby="forecast-heading"><h2 id="forecast-heading" class="scroll-focus" tabindex="-1">${esc(title)}</h2>${guideEntry(entries[0])}<div class="forecast-table" role="region" aria-label="Schedule comparison" tabindex="0"><table role="table" aria-labelledby="forecast-heading"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">What was planned</th><th role="columnheader" scope="col">What later records show</th></tr></thead><tbody role="rowgroup">${rows.join('')}</tbody></table></div></section>`;
 }
 function viewMarkup({view,arg,filter='all',year='all',order='oldest',query=''}) {
   const topic=Object.hasOwn(topics,arg)?arg:'netting';

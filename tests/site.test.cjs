@@ -789,6 +789,15 @@ console.log('September 17 audit regression checks passed');
 const plainTimeline=run('viewMarkup({view:"timeline"})');
 for(const phrase of ['Project timeline','Planned dates and what happened next','if the City approved additional funding'])assert(plainTimeline.includes(phrase),phrase);
 assert(!plainTimeline.includes('These dates were estimates.'));
+assert(run('overview()').includes('report for the November 10, 2026 Finance Committee meeting'));
+assert(plainTimeline.includes('Public Safety Committee’s review'));
+assert.equal(plainTimeline.split('probably bring public comments to the Public Safety Committee in May or June 2024').length-1,2);
+const forecastTable=run('forecastComparison()');
+assert(forecastTable.includes('On July 17, 2024, the Public Safety Committee received and filed the update.'));
+assert.equal(forecastTable.split('What later records show').length-1,10);
+for(const period of ['October and December 2025','January through March 2026','April through June 2026']){
+ assert.equal(forecastTable.split(period).length-1,1,period);
+}
 for(const phrase of ['What does the evidence tell us?','Would deaths move elsewhere?','Height depends on the measurement point','Both measurements start at a place where someone could put a foot.'])assert(run('evidence()').includes(phrase),phrase);
 for(const phrase of ['Both surveys were voluntary.','The two surveys asked different questions.'])assert(run('surveysView()').includes(phrase),phrase);
 for(const phrase of ['That estimate covered construction alone.','federal American Rescue Plan Act'])assert(run('budgetView()').includes(phrase),phrase);

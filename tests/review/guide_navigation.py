@@ -103,10 +103,60 @@ def check(browser, width, height):
     page.close()
     print(width, height, "navigation passed")
 
+
+def check_mobile_disclosures(browser):
+    """Mobile browser controls can resize the viewport between two taps."""
+    page = browser.new_page(viewport={"width": 430, "height": 800}, is_mobile=True,
+                            has_touch=True, device_scale_factor=3)
+    page.route("**/*", serve)
+    page.set_default_timeout(4500)
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+
+    def settled():
+        page.evaluate("""new Promise(done => requestAnimationFrame(() =>
+            requestAnimationFrame(() => requestAnimationFrame(() => done(true)))))""")
+
+    for path, selector in [("timeline/", ".timeline-entry > details > summary"),
+                           ("sources/", ".csb-source > summary"),
+                           ("who-said-what/", ".meeting-group > summary")]:
+        page.goto(BASE + path)
+        summaries = page.locator(selector)
+        first, later = summaries.first, summaries.nth(-2)
+        first.tap()
+        settled()
+        assert first.evaluate("e => e.parentElement.open")
+        later.evaluate('e => e.scrollIntoView({block: "center", behavior: "instant"})')
+        settled()
+        y = page.evaluate("scrollY")
+        assert first.evaluate("e => e.getBoundingClientRect().bottom < 0")
+        for height in (871, 800):
+            page.set_viewport_size({"width": 430, "height": height})
+            settled()
+            after = page.evaluate("scrollY")
+            assert abs(after - y) <= 2, (path, height, y, after)
+        for opened in (True, False):
+            later.tap()
+            settled()
+            assert later.evaluate("e => e.parentElement.open") == opened
+            assert abs(page.evaluate("scrollY") - y) <= 2, (path, opened)
+            assert first.evaluate("e => e.parentElement.open")
+        print(path, "touch and resize passed", y)
+    for fragment in ("#2023-12-05", "#timeline/2023-12-05"):
+        page.goto(BASE + "timeline/" + fragment)
+        settled()
+        assert page.evaluate("document.activeElement.id") == "timeline/2023-12-05"
+        assert page.locator('[data-timeline-id="2023-12-05"] details').first.evaluate("e => e.open")
+        assert page.evaluate("scrollY") > 0
+    assert not errors, errors
+    page.close()
+
 if __name__ == "__main__":
     with sync_playwright() as runner:
         browser = getattr(runner, os.getenv("ENGINE", "chromium")).launch(
             executable_path=os.getenv("BROWSER_PATH"))
+        if browser.browser_type.name in ("webkit", "chromium"):
+            check_mobile_disclosures(browser)
         for size in [(390, 844), (1366, 768)]:
             check(browser, *size)
         browser.close()
