@@ -67,7 +67,7 @@ for(const base of ['https://coloradostreetbridgeproject.com/','https://example.o
 const overview=read('index.html');
 assert(!overview.includes('Research baseline:'));
 assert(!overview.includes('Later source checks are identified with the material they support.'));
-assert(overview.includes('Site updated: December 10, 2026'));
+assert(overview.includes('Site updated: December 11, 2026'));
 for(const [legacy,view,id] of [['#timeline/2020-02-03','timeline'],['#speakers/delgado/delgado-cacti','speakers','delgado-cacti'],['#meetings/meeting-2024-01-09','meetings','meeting-2024-01-09'],['#news/lat-1989','news','lat-1989'],['#alternatives/landscaping','alternatives']]){
  const app=load('https://coloradostreetbridgeproject.com/'+legacy,overview);
  assert.equal(app.run('readRoute().view'),view,'Legacy route '+legacy);
@@ -138,7 +138,7 @@ console.log('Skip-link route/filter preservation and decision-process destinatio
 const about=read('about/index.html');
 assert(!about.includes('Updating the website does not mean every claim has been checked again.'));
 assert(!about.includes('Please identify the passage and include a supporting source when available.'));
-assert(about.includes('I include information that supports my conclusions and information that challenges them.'));
+assert(about.includes('If I’ve missed a decision, misquoted someone, or overlooked a record, please contact me at'));
 assert(!fs.existsSync(path.join(root,'changes/index.html')),'The Changes page must not be published');
 assert(!read('assets/guide.js').includes('Changes to this guide'),'Removed page content must not remain in the bundle');
 assert(!read('sitemap.xml').includes('/changes/'),'Removed page must not remain in the sitemap');
@@ -171,7 +171,7 @@ assert(read('meetings-and-documents/index.html').includes('Consideration of barr
 assert(!read('meetings-and-documents/index.html').includes('Recommendation of a barrier design option'));
 assert(read('timeline/index.html').includes('printed p. 203 · PDF p. 207'));
 assert(read('timeline/index.html').includes('CRPT-119hrpt686.pdf#page=207'));
-assert(read('about/index.html').includes('I run and fund the site myself and don’t represent the City or an organization involved in the project.'));
+assert(read('about/index.html').includes('I’m Christopher Clark, a longtime Pasadena resident and registered nurse with experience in urgent care, emergency care, and trauma care for children and adults. This site is independent of the City of Pasadena and the organizations involved in the project.'));
 for(const file of ['preserved-records/index.html','preserved-records/tables.html']){
   const html=read(file),nav=html.match(/<nav aria-label="Guide sections"[\s\S]*?<\/nav>/)[0];
   assert(nav.includes('href="../paper/">Read the paper'));
@@ -181,7 +181,7 @@ for(const file of ['preserved-records/index.html','preserved-records/tables.html
   const links=(markup,base)=>[...markup.matchAll(/<a[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)].map(([,href,label])=>[new URL(href,base).pathname,label.replace(/<svg[\s\S]*?<\/svg>/g,'').replace(/<[^>]*>/g,'')]);
   const mainNav=read('index.html').match(/<nav class="view-nav" aria-label="Guide sections">[\s\S]*?<\/nav>/)[0];
   assert.deepEqual(links(nav,'https://coloradostreetbridgeproject.com/preserved-records/'),links(mainNav,'https://coloradostreetbridgeproject.com/'),'Archive primary links must match the main guide in order, text, and destination');
-  assert(html.includes('Site updated: December 10, 2026'));
+  assert(html.includes('Site updated: December 11, 2026'));
 }
 const continuousEditorial=read('paper/all/index.html');
 assert(continuousEditorial.includes('<meta name="robots" content="noindex, follow">'));
@@ -273,10 +273,10 @@ assert(!alternatives.includes('aria-current="page">Horizontal netting'),'Overvie
 assert.equal((who.match(/class="earlier-work"/g)||[]).length,60,'Keep the selected background passages in accessible disclosures');
 assert(who.includes('Earlier landscaping findings did not evaluate this exact layered configuration.'),'Retain the scope of the earlier netting review');
 assert(who.includes('Hampton had proposed continuous staffing, and Gordo had suggested a host or guide model.'),'Use staffing background for Kennedy’s staffing entry');
-assert(about.includes('id="sources"'),'Shared source method has a stable destination');
-assert(about.includes('Sources and checks</h2>'));
-assert(about.includes('Recording times help you find the discussion but may not be exact.'));
-assert(!/Research and source checks|Main research cutoff|How I use the sources|<dl class="source-method">/.test(about),'Static About page uses the approved short source note');
+assert(about.includes('id="sources"'),'Preserve the previously shared About anchor');
+assert(about.includes('Questions or corrections</h2>'));
+
+assert(!about.includes('Sources and checks</h2>'));
 assert(who.includes('Jump to a date'));
 assert(!who.includes('for this website update'),'Routine update history belongs in the internal handoff');
 assert(!who.includes('No new listening'));
@@ -333,13 +333,13 @@ assert(read('preserved-records/tables.html').includes('Prepared September 13, 20
 assert(read('preserved-records/tables.html').includes('Added September 15, 2026'));
 for(const route of pages){
   const html=read(route+'index.html');
-  assert(html.includes('Site updated: December 10, 2026'));
+  assert(html.includes('Site updated: December 11, 2026'));
   assert(!html.includes('Page revised:'));
 }
 const collectionHtml=read('who-said-what/index.html');
 const collectionDescription='Read 76 selected entries about the Colorado Street Bridge project, with earlier work, responses, source notes, and recording timestamps.';
 for(const attribute of ['name="description"','property="og:description"','name="twitter:description"'])assert(collectionHtml.includes('<meta '+attribute+' content="'+collectionDescription+'">'),'Keep all three collection descriptions synchronized');
-assert.equal(sitemapDates['who-said-what/'],'2026-12-10');
+assert.equal(sitemapDates['who-said-what/'],'2026-12-11');
 assert.equal(sitemapDates['news-and-commentary/'],'2026-12-10');
 console.log('Section targets, native fallbacks, dynamic counts, heading relationships, and link-note checks passed');
 

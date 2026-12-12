@@ -1,7 +1,7 @@
 'use strict';
 
 // An editorial update does not advance the verification date of older evidence.
-const reviewDates = Object.freeze({baseline:'2026-09-01',siteUpdated:'2026-12-10',statusCheck:'2026-11-06',projectPage:'2026-10-05',heightFAQ:'2026-10-05',scannedReports:'2026-09-13',financeRow:'2026-09-13'});
+const reviewDates = Object.freeze({baseline:'2026-09-01',siteUpdated:'2026-12-11',statusCheck:'2026-11-06',projectPage:'2026-10-05',heightFAQ:'2026-10-05',scannedReports:'2026-09-13',financeRow:'2026-09-13'});
 const financePeriod = '2026-06-30';
 
 // Summaries and locators follow the authenticated sent baseline and preserved City records.
@@ -304,7 +304,7 @@ const views = ['overview','timeline','alternatives','evidence','speakers','meeti
 const sectionPaths = Object.freeze({overview:'',timeline:'timeline',alternatives:'alternatives-studied',evidence:'evidence-and-limits',speakers:'who-said-what',meetings:'meetings-and-documents',news:'news-and-commentary',search:'search',about:'about'});
 const sectionLabels = Object.freeze({overview:'Overview',timeline:'Timeline',alternatives:'Alternatives studied',evidence:'Evidence & limits',speakers:'Who said what',meetings:'Meetings & documents',news:'News & commentary',search:'Search results',about:'About this guide'});
 const evidenceSections = Object.freeze(['local-counts','research','design-criteria','surveys','funding','unresolved','sources']);
-const descriptions={overview:'An independent guide to Pasadena’s Colorado Street Bridge barrier project, with a decision timeline and links to City records and recordings.',timeline:'Follow the Colorado Street Bridge barrier project’s decisions, planned dates, and what happened next, with links to supporting City records.',alternatives:'Read the local reviews of netting, landscaping, staffing, and cameras for the Colorado Street Bridge.',evidence:'Read the prevention evidence, local surveys, funding records, and their limits for the Colorado Street Bridge project.',meetings:'Find the Colorado Street Bridge project’s meeting records, presentations, minutes, recordings, and preserved City documents.',news:'Read historical reporting, project coverage, interviews, and commentary about the Colorado Street Bridge.',search:'Search the Colorado Street Bridge guide and paper. JavaScript is required for search.',about:'About this independent guide, its research scope, source verification, and corrections contact.'};
+const descriptions={overview:'An independent guide to Pasadena’s Colorado Street Bridge barrier project, with a decision timeline and links to City records and recordings.',timeline:'Follow the Colorado Street Bridge barrier project’s decisions, planned dates, and what happened next, with links to supporting City records.',alternatives:'Read the local reviews of netting, landscaping, staffing, and cameras for the Colorado Street Bridge.',evidence:'Read the prevention evidence, local surveys, funding records, and their limits for the Colorado Street Bridge project.',meetings:'Find the Colorado Street Bridge project’s meeting records, presentations, minutes, recordings, and preserved City documents.',news:'Read historical reporting, project coverage, interviews, and commentary about the Colorado Street Bridge.',search:'Search the Colorado Street Bridge guide and paper. JavaScript is required for search.',about:'Learn why Christopher Clark created this independent guide to the Colorado Street Bridge project and how to contact him with questions or corrections.'};
 const topicDescriptions={netting:'Follow Pasadena’s reviews of horizontal netting, engineering feasibility, and rescue access for the Colorado Street Bridge.',landscaping:'Read the Colorado Street Bridge discussions of trees, cacti, and landscaping, including the local terrain and access limits.',staffing:'Compare the Colorado Street Bridge discussions of patrols, staffing costs, response time, and the limits of continuous coverage.',technology:'Read proposals for cameras, motion detection, and ways to speak remotely with someone in crisis as possible additions to a Colorado Street Bridge barrier.'};
 function pageMetadata({view,arg}) {
   const isTopic=view==='alternatives'&&Object.hasOwn(topics,arg);
@@ -625,7 +625,7 @@ function readableSourceNote(note,remark={}) {
   if(/^(Excerpt read in the preserved City-hosted captions|Wording from the preserved working transcript|Summary of the recorded discussion retained|Discussion summary carried)/.test(note))return '';
   return note;
 }
-function sourceLegend(){return `<p class="source-legend">Each role is the one the speaker held at that meeting. To hear a passage, open the recording and go to the time shown. <a href="${esc(routeHref('about'))}#sources">How I use recordings, captions, and written records</a></p>`;}
+function sourceLegend(){return `<p class="source-legend">Each role is the one the speaker held at that meeting. To hear a passage, open the recording and go to the time shown. Recording times are approximate.</p>`;}
 
 function remarkExcerpt(remark) {
   if(!remark.quote)return '';
@@ -833,8 +833,8 @@ function searchIndex() {
   result.push({type:'Project process',title:decisionProcess.title,text:[decisionProcess.intro,...decisionProcess.roles.flat(),decisionProcess.remaining,decisionProcess.status].join(' '),route:'timeline/who-decides'});
   result.push({type:'Design gallery',title:designGalleryTitle,text:[designGalleryIntro,...designIllustrations.flatMap(([file,title,,,,alt,caption])=>[title,designStatuses[file],alt,caption])].join(' '),summary:designGalleryIntro,route:'alternatives/gallery'});
   result.push({type:'Directory',title:'Meetings & documents',text:meetingsIntro,route:'meetings'});
-  result.push({type:'About',title:'About this guide',text:aboutIdentity+' '+aboutIntro,route:'about'});
-  result.push({type:'About',title:'Questions and corrections',text:'Email contact@coloradostreetbridgeproject.com.',route:'about/corrections'});
+  result.push({type:'About',title:'About this guide',text:aboutIntro+' '+aboutIdentity,route:'about'});
+  result.push({type:'About',title:'Questions or corrections',text:aboutContact+' contact@coloradostreetbridgeproject.com.',route:'about/corrections'});
   for (const [key,t] of Object.entries(topics)) result.push({type:'Topic',title:t.name,text:[t.title,t.answer,...t.steps.flatMap(s=>[s.date,s.title,s.text]),t.limit].join(' '),route:'alternatives/'+key});
   timeline.forEach((t,i)=>result.push({type:'Timeline',title:t.date+' · '+t.title,aliases:searchDateAliases(t.id),text:[t.text,t.note,t.milestone?.bridge].filter(Boolean).join(' '),route:'timeline/'+(t.id??i)}));
   for (const [key,person] of Object.entries(speakerDirectory)) person.remarks.map(readableRemark).forEach(r=>result.push({type:'Selected remark',title:person.name+' · '+r.title,aliases:[...(speakerNameAliases[key]||[]),...searchDateAliases(r.sortDate)],text:[r.date,r.time,r.body,speakerTopicLabel(r.topic),r.quote,r.context,r.earlier,r.response,outcomeParts(r).event,...remarkSourceLinks(r).flatMap(l=>[l.label,l.time]),readableSourceNote(r.basis,r)].join(' '),metadata:[r.date+(r.time?' · '+r.time:''),r.body,speakerTopicLabel(r.topic)],previewFields:[{label:'Summary',text:r.context},{label:sourceType(r),text:r.quote},{label:'Background',text:r.earlier},{label:'Response',text:r.response},{label:'Later',text:outcomeParts(r).event},{label:'Supporting record',text:remarkSourceLinks(r).flatMap(l=>[l.label,l.time]).filter(Boolean).join(' · ')},{label:'Source note',text:readableSourceNote(r.basis,r)}],route:'speakers/'+key+'/'+r.id}));
@@ -940,18 +940,16 @@ function readRoute() {
   const order=params.get('order')==='newest'?'newest':'oldest';
   return {view,arg,detail,filter,year,order,query:(params.get('q')||'').slice(0,200),anchor:legacy?'':hash};
 }
-const aboutIdentity='I’m Christopher Clark, a longtime Pasadena resident and registered nurse with a background in urgent care, emergency care, and pediatric and adult trauma.';
-const aboutIntro='I research and maintain this independent guide to Pasadena’s effort to develop a permanent suicide prevention barrier for the Colorado Street Bridge. I run and fund the site myself and don’t represent the City or an organization involved in the project. I built it to help readers follow the decisions, alternatives, and schedule, and check the supporting records for themselves. The website brings together the paper, City reports, meeting minutes, presentations, and recordings.';
+const aboutIntro='Around 2021, I began following Pasadena’s plans for a permanent suicide prevention barrier on the Colorado Street Bridge. As I watched public meetings, I heard the same questions and concerns come up again. I researched the project and created this guide to make its progress easier to follow.';
+const aboutIdentity='I’m Christopher Clark, a longtime Pasadena resident and registered nurse with experience in urgent care, emergency care, and trauma care for children and adults. This site is independent of the City of Pasadena and the organizations involved in the project.';
+const aboutContact='If I’ve missed a decision, misquoted someone, or overlooked a record, please contact me at';
 function aboutView() {
   return `<div class="section-head"><div><h2>About this guide</h2></div></div>
-    <div class="info-copy">
-      <p>${aboutIdentity}</p>
-      <p>I have followed and researched the project since 2021. I wanted to understand why it was taking so long, so I began reading public comments, watching presentations, and going back through earlier meetings. As I continued following the project, I grew frustrated hearing the same questions come up repeatedly, sometimes from people who had participated in the earlier discussions. I wanted to understand what had already been considered, what remained unresolved, and how the decisions fit together.</p>
+    <div class="info-copy" id="sources" tabindex="-1">
       <p>${aboutIntro}</p>
-      <h2 id="sources" tabindex="-1">Sources and checks</h2>
-      <p>I include information that supports my conclusions and information that challenges them. Each entry links to its sources and explains where the wording came from. Notes say when I checked the words against a recording and point out anything missing or unclear. Recording times help you find the discussion but may not be exact.</p>
-      <h2 id="corrections" class="scroll-focus" tabindex="-1">Questions and corrections</h2>
-      <p>Email <a href="mailto:contact@coloradostreetbridgeproject.com">contact@coloradostreetbridgeproject.com</a>.</p>
+      <p>${aboutIdentity}</p>
+      <h2 id="corrections" class="scroll-focus" tabindex="-1">Questions or corrections</h2>
+      <p>${aboutContact} <a href="mailto:contact@coloradostreetbridgeproject.com">contact@coloradostreetbridgeproject.com</a>.</p>
     </div>`;
 }
 function forecastComparison(){return `<section aria-labelledby="forecast-heading"><h2 id="forecast-heading">Planned dates and what happened next</h2><div class="forecast-table" role="region" aria-label="Schedule comparison" tabindex="0"><table role="table" aria-labelledby="forecast-heading"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">What was planned</th><th role="columnheader" scope="col">What happened next</th></tr></thead><tbody role="rowgroup">

@@ -57,5 +57,5 @@ assert(read('news-and-commentary/index.html').includes('an interview with Didi H
 assert(read('about/index.html').includes('I’m Christopher Clark, a longtime Pasadena resident and registered nurse'));
 assert(!read('about/index.html').includes('Certified Crisis Specialist'));
 assert(!read('about/index.html').includes('suicidology.org'));
-assert(read('about/index.html').includes('I research and maintain this independent guide'));
+assert(read('about/index.html').includes('Around 2021, I began following Pasadena’s plans for a permanent suicide prevention barrier on the Colorado Street Bridge. As I watched public meetings, I heard the same questions and concerns come up again. I researched the project and created this guide to make its progress easier to follow.'));
 console.log(JSON.stringify({themeTests:'pre-paint preference, toggle, persistence, storage failure, cross-tab reset',contrastPairs:checks,minimumTextContrast:Number(minimum.toFixed(2)),recordLocators:6,limitations:'Token contrast and source checks are not physical-device or screen-reader tests.'}));
