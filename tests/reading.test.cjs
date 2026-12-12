@@ -77,8 +77,8 @@ assert(sources.indexOf('theme.js')<sources.indexOf('styles.css'),'Apply the save
 assert(sources.includes('class="skip" href="#content"'),'Readers can skip directly to the source list');
 for(const file of ['2017-07-19_Public_Safety_Committee_Minutes.pdf','2018-04-18_Public_Safety_Committee_Minutes.pdf','2019-04-17_Public_Safety_Committee_Minutes.pdf','2019-05-15_Public_Safety_Committee_Minutes.pdf','2020-02-03_Public_Safety_Committee_Minutes.pdf','2020-02-03_Public_Safety_Committee_Agenda_Packet.pdf'])assert(read('meetings-and-documents/index.html').includes(file));
 assert(read('news-and-commentary/index.html').includes('an interview with Didi Hirsch’s Kita Curry'));
-assert(read('index.html').includes('I’m Christopher Clark, a longtime Pasadena resident and registered nurse'));
+assert(!/I’m Christopher Clark|About this guide|Around 2021, I began following/.test(read('index.html')));
 assert(!read('index.html').includes('Certified Crisis Specialist'));
 assert(!read('index.html').includes('suicidology.org'));
-assert(read('index.html').includes('Around 2021, I began following Pasadena’s plans for a permanent suicide prevention barrier on the Colorado Street Bridge. As I watched public meetings, I heard the same questions and concerns come up again. I researched the project and created this guide to make its progress easier to follow.'));
+assert(read('index.html').includes('Questions or corrections') && read('index.html').includes('mailto:contact@coloradostreetbridgeproject.com'));
 console.log(JSON.stringify({themeTests:'pre-paint preference, toggle, persistence, storage failure, cross-tab reset',contrastPairs:checks,minimumTextContrast:Number(minimum.toFixed(2)),recordLocators:6,limitations:'Token contrast and source checks are not physical-device or screen-reader tests.'}));

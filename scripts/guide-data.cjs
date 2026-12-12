@@ -10,14 +10,15 @@ const sections = {
   designs:['alternatives-studied/','Alternatives studied'],
   speakers:['who-said-what/','Who said what'],
   data:['evidence-and-limits/','Evidence & limits'],
-  dedication:['','About']
+  photograph:['','Photograph'],
+  dedication:['','In memory']
 };
 function destination(slot){
   if (['netting','landscaping','staffing','technology'].includes(slot))
     return ['alternatives-studied/'+slot+'/',slot[0].toUpperCase()+slot.slice(1)];
   if (['history','delays','forecasts'].includes(slot)||slot.startsWith('timeline-')) return sections.chronology;
-  if (['evidence','local-counts','research','surveys','funding'].includes(slot)) return sections.data;
-  if (['questions','exchanges'].includes(slot)) return sections.speakers;
+  if (['evidence','local-counts','research','surveys','funding','spending'].includes(slot)) return sections.data;
+  if (['questions','exchanges','members'].includes(slot)) return sections.speakers;
   if (!Object.hasOwn(sections,slot)) throw Error('Invalid placement '+slot);
   return sections[slot];
 }
@@ -72,7 +73,16 @@ for(const group of groups)for(const entry of group.entries){
     for(const oldId of Object.keys(links))moved['ref-'+section+'-'+oldId]=legacy[section][oldId];
   }
 }
-const guideData={groups,sources,images,intro,credits,moved};
+// Keep links shared when these passages were part of the chronology.
+const timelineMoves={'who-decides':'#who-decides'};
+for(const group of groups){
+  if(!['district-three-2022','public-safety-members','design-budget-and-spending','research-on-place'].includes(group.anchor)&&group.slot!=='photograph')continue;
+  timelineMoves[group.anchor]=group.path+'#'+group.anchor;
+  for(const entry of group.entries){
+    for(const id of [...entry.ids,...entry.cites.map(cite=>cite.id)])timelineMoves[id]=group.path+'#'+id;
+  }
+}
+const guideData={groups,sources,images,intro,credits,moved,timelineMoves};
 const defaults={
   opening:'timeline/#bridge-history-heading','2017-2018':'timeline/#timeline/0','2018-2019':'timeline/#timeline/1',
   '2021':'timeline/#timeline/4','2022':'timeline/#timeline/5','2023':'timeline/#timeline/6',

@@ -20,6 +20,7 @@ const node=()=>({innerHTML:'',value:'',dataset:{view:'overview'},setAttribute:no
 const ctx=vm.createContext({document:{getElementById:node,querySelector:node,querySelectorAll:()=>[],addEventListener:noop},location:{hash:'',pathname:'/',href:'https://coloradostreetbridgeproject.com/'},history:{pushState:noop},URL,URLSearchParams,addEventListener:noop});
 vm.runInContext(script,ctx,{filename:'guide.js'});
 const get=expression=>vm.runInContext(expression,ctx);
+const dedication=get("esc(GuideData.groups.find(group=>group.slot==='dedication').entries[0].text)");
 const sections=JSON.parse(get('JSON.stringify(sectionPaths)'));
 const labels=JSON.parse(get('JSON.stringify(sectionLabels)'));
 const topicNames=JSON.parse(get('JSON.stringify(Object.fromEntries(Object.entries(topics).map(([key,t])=>[key,t.name])))'));
@@ -32,7 +33,7 @@ for(const page of pages){
   // Static links are relative to the deployment root, including GitHub project paths.
   markup=markup.replace(/(href|src)="\/(?!\/)([^"]*)"/g,(_,attr,value)=>attr+'="'+prefix+value+'"');
   const meta=JSON.parse(get('JSON.stringify(pageMetadata('+JSON.stringify(page)+'))'));
-  const values={ROOT:prefix,TITLE:get('esc('+JSON.stringify(meta.title)+')'),DESCRIPTION:get('esc('+JSON.stringify(meta.description)+')'),CANONICAL:meta.canonical,ROBOTS:meta.robots,SECTION_LABEL:get('esc('+JSON.stringify(labels[page.view])+')'),STYLE_VERSION:hash(read('styles.css')),THEME_VERSION:hash(read('theme.js')),SCRIPT_VERSION:hash(script),CONTENT:markup,BASELINE_DATE:get('formatDate(reviewDates.baseline)'),SITE_UPDATE_DATE:get('formatDate(reviewDates.siteUpdated)')};
+  const values={CONTACT:get('contactView()'),DEDICATION:dedication,ROOT:prefix,TITLE:get('esc('+JSON.stringify(meta.title)+')'),DESCRIPTION:get('esc('+JSON.stringify(meta.description)+')'),CANONICAL:meta.canonical,ROBOTS:meta.robots,SECTION_LABEL:get('esc('+JSON.stringify(labels[page.view])+')'),STYLE_VERSION:hash(read('styles.css')),THEME_VERSION:hash(read('theme.js')),SCRIPT_VERSION:hash(script),CONTENT:markup,BASELINE_DATE:get('formatDate(reviewDates.baseline)'),SITE_UPDATE_DATE:get('formatDate(reviewDates.siteUpdated)')};
   for(const [view,slug] of Object.entries(sections)){values['LINK_'+view.toUpperCase()]=prefix+(slug?slug+'/':'');values['CURRENT_'+view.toUpperCase()]=view===page.view?'page':'false';}
   const html=secureHtml(read('index.template.html').replace(/__([A-Z_]+)__/g,(match,key)=>values[key]??match));
   if(/__[A-Z_]+__/.test(html))throw new Error('Unresolved build placeholder: '+page.path);
@@ -41,13 +42,15 @@ for(const page of pages){
 }
 fs.mkdirSync(path.join(root,'assets'),{recursive:true});
 fs.writeFileSync(path.join(root,'assets/guide.js'),script);
-const errorValues={THEME_VERSION:hash(read('theme.js')),STYLE_VERSION:hash(read('styles.css'))};
+const errorValues={DEDICATION:dedication,THEME_VERSION:hash(read('theme.js')),STYLE_VERSION:hash(read('styles.css'))};
 fs.writeFileSync(path.join(root,'404.html'),secureHtml(read('404.template.html').replace(/__([A-Z_]+)__/g,(_,key)=>errorValues[key])));
 const tables=read('preserved-records/tables.html').replace(/href="tables\.css(?:\?v=[^"]+)?"/,'href="tables.css?v='+hash(read('preserved-records/tables.css'))+'"').replace(/src="\.\.\/print\.js(?:\?v=[^"]+)?"/,'src="../print.js?v='+hash(read('print.js'))+'"');
 fs.writeFileSync(path.join(root,'preserved-records/tables.html'),secureHtml(tables));
 fs.writeFileSync(path.join(root,'preserved-records/index.html'),secureHtml(read('preserved-records/index.html').replace(/href="tables\.css(?:\?v=[^"]+)?"/,'href="tables.css?v='+hash(read('preserved-records/tables.css'))+'"')));
 for(const file of ['preserved-records/index.html','preserved-records/tables.html']){
-  const html=read(file).replace(/src="\.\.\/theme\.js(?:\?v=[^"]+)?"/,'src="../theme.js?v='+hash(read('theme.js'))+'"')
+  const html=read(file)
+    .replace(/(<p id="in-memory"><strong>In memory<\/strong><br>)[^<]*/,(_,label)=>label+dedication)
+    .replace(/src="\.\.\/theme\.js(?:\?v=[^"]+)?"/,'src="../theme.js?v='+hash(read('theme.js'))+'"')
     .replace(/src="records-menu\.js(?:\?v=[^"]+)?"/,'src="records-menu.js?v='+hash(read('preserved-records/records-menu.js'))+'"');
   fs.writeFileSync(path.join(root,file),html.replace(/<p data-site-updated>[^<]*<\/p>/,'<p data-site-updated>Site updated: '+get('formatDate(reviewDates.siteUpdated)')+'</p>'));
 }
