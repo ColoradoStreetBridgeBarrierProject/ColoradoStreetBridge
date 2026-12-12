@@ -177,6 +177,9 @@ for(const base of ['https://coloradostreetbridgeproject.com/','https://example.o
  assert.equal(historical.run('readRoute().view'),'history','History destination survives route reload');
  assert.equal(historical.nodes['tab-history'].attributes['aria-current'],'page');
  for(const [from,to] of [
+  ['alternatives-studied/#keeping-the-temporary-fence','timeline/#full-length-fence'],
+  ['alternatives-studied/#passage-144','timeline/#full-length-fence'],
+  ['alternatives-studied/#ref-where-that-leaves-pasadena-citation-12','sources/#csb-source-28'],
   ['timeline/#bridge-history-heading','bridge-history/'],['timeline/#timeline/history','bridge-history/'],
   ['evidence-and-limits/#surveys','surveys/'],['evidence-and-limits/#evidence/surveys','surveys/'],
   ['evidence-and-limits/#funding','budget/'],['evidence-and-limits/#evidence/funding','budget/'],

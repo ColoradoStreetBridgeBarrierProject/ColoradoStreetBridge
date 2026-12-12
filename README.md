@@ -26,7 +26,7 @@ Edit `index.template.html`, `app.js`, `styles.css`, `search.js` and the data fil
 
 The five subject files in `guide/` assign each active passage to one location. Keep the existing anchors and IDs stable. `guide/records.json` holds the reference associations, source notes, credits and image descriptions. `guide/labels.json` supplies the source headings in order. `scripts/guide-data.cjs` validates the assignments and generates the data and old link destinations. Do not edit `guide/data.js`, `guide/legacy.js` or `assets/guide.js` directly.
 
-The original 13 sections contained 213 indexed passages, including headings and table cells. Several passages now share a paragraph. Repeated references in a paragraph use one visible link. Three retired passages forward to the local counts and their five reference links open the source notes. The build and tests check all 265 original references and preserve both chapter and continuous-reading links. Keep private working files and archives outside the published directory.
+The original 13 sections contained 213 indexed passages, including headings and table cells. Several passages now share a paragraph. Repeated references in a paragraph use one visible link. Six retired passages forward to the local counts or the September 2018 timeline entry. Their eleven reference links open the source notes. The build and tests check all 265 original references and preserve both chapter and continuous-reading links. Keep private working files and archives outside the published directory.
 
 ## Research scope
 

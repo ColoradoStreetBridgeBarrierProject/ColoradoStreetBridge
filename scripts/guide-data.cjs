@@ -66,7 +66,9 @@ for(const group of groups){
   }
 }
 // Previous Overview links include both paragraph IDs and citation IDs.
-const moved={'what-the-fence-means':'alternatives-studied/#keeping-the-temporary-fence'};
+const fenceHistory='timeline/#full-length-fence';
+const moved={'what-the-fence-means':fenceHistory};
+const alternativeMoves={'keeping-the-temporary-fence':fenceHistory};
 for(const group of groups)for(const entry of group.entries){
   for(const id of entry.ids){
     const {section,links}=passages[id];
@@ -84,19 +86,25 @@ const evidenceMoves={
   '8':'surveys/#surveys/8','4':'surveys/#surveys/4','6':'budget/#budget/6'
 };
 // Retired paragraphs have no search entries or source backlinks. Old bookmarks
-// open the police tables, and their citation bookmarks open the actual sources.
-for(const id of ['passage-140','passage-142','passage-147']){
-  if(seen.has(id))throw Error('Retired passage assigned to a group: '+id);
-  seen.add(id);
-  const {section,links}=passages[id];
-  const aliases=legacy[section];
-  aliases[id]=legacy.all['all-'+section+'-'+id]=moved[id]=evidenceMoves[id]=evidenceMoves['interpreting-local-counts'];
-  for(const [oldId,number] of Object.entries(links)){
-    if(!sources[number-1])throw Error('Missing retired reference at '+id);
-    const ref='ref-'+section+'-'+oldId;
-    aliases[oldId]=legacy.all['all-'+section+'-'+oldId]=moved[ref]=evidenceMoves[ref]='sources/#csb-source-'+number;
+// open the relevant record. Citation bookmarks go directly to the source notes.
+function retirePassages(ids,redirects,destination){
+  for(const id of ids){
+    if(seen.has(id))throw Error('Retired passage assigned to a group: '+id);
+    seen.add(id);
+    const {section,links,also=[]}=passages[id];
+    function forward(key,bookmark,link){
+      legacy[section][key]=legacy.all['all-'+section+'-'+key]=link;
+      moved[bookmark]=redirects[bookmark]=link;
+    }
+    for(const key of [id,...also])forward(key,key,destination);
+    for(const [oldId,number] of Object.entries(links)){
+      if(!sources[number-1])throw Error('Missing retired reference at '+id);
+      forward(oldId,'ref-'+section+'-'+oldId,'sources/#csb-source-'+number);
+    }
   }
 }
+retirePassages(['passage-140','passage-142','passage-147'],evidenceMoves,evidenceMoves['interpreting-local-counts']);
+retirePassages(['passage-139','passage-143','passage-146'],alternativeMoves,fenceHistory);
 if(seen.size!==Object.keys(passages).length||figures.size!==images.length)
   throw Error('Unassigned material: '+Object.keys(passages).filter(id=>!seen.has(id)));
 function forwardGroup(map,group){
@@ -109,7 +117,7 @@ for(const group of groups){
   if(['district-three-2022','public-safety-members','design-budget-and-spending','research-on-place'].includes(group.anchor)||['photograph','history'].includes(group.slot))forwardGroup(timelineMoves,group);
   if(['surveys','funding','spending'].includes(group.slot))forwardGroup(evidenceMoves,group);
 }
-const guideData={groups,sources,images,intro,credits,moved,timelineMoves,evidenceMoves};
+const guideData={groups,sources,images,intro,credits,moved,timelineMoves,evidenceMoves,alternativeMoves};
 const defaults={
   opening:'bridge-history/','2017-2018':'timeline/#timeline/0','2018-2019':'timeline/#timeline/1',
   '2021':'timeline/#timeline/4','2022':'timeline/#timeline/5','2023':'timeline/#timeline/6',

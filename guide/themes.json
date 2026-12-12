@@ -159,21 +159,6 @@
     ]
   },
   {
-    "anchor": "keeping-the-temporary-fence",
-    "slot": "designs",
-    "title": "What if Pasadena keeps the temporary fence?",
-    "entries": [
-      {
-        "ids": ["passage-139", "passage-143"],
-        "text": "In September 2018, Pasadena extended the chain-link fence along the entire bridge as an emergency measure. It stayed in place while the City considered how a permanent barrier could protect people and preserve the bridge’s historic character."
-      },
-      {
-        "ids": ["passage-146"],
-        "text": "How would the City maintain the temporary fence if it stays in place?"
-      }
-    ]
-  },
-  {
     "anchor": "in-memory",
     "slot": "dedication",
     "title": "In memory",

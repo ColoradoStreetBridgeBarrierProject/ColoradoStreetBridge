@@ -802,6 +802,12 @@ assert(index.some(x=>x.type==='Selected remark'&&x.text.includes('Speaker and pa
 assert(run('meetingsView()').includes('Automatically recognized text may contain errors.'));
 assert(tablePage.includes('Original documents, searchable copies, and how the copies were made'));
 assert(tablePage.includes('Project 73324 net appropriation'));
+const retiredFenceCopy=/what if pasadena keeps the temporary fence|pasadena extended the chain-link fence along the entire bridge as an emergency measure|how would the city maintain the temporary fence/i;
+assert(!retiredFenceCopy.test(JSON.stringify(index)),'Retired fence discussion must not appear in search');
+for(const html of [run('alternatives()'),fs.readFileSync(path.join(dir,'alternatives-studied/index.html'),'utf8')]){
+ assert(!retiredFenceCopy.test(strip(html))&&!html.includes('id="keeping-the-temporary-fence"'));
+ assert(html.includes('Why did Pasadena consider enclosing the bridge?')&&html.includes('Other approaches studied'));
+}
 const removedCopy=/can research tell pasadena|choosing a design for pasadena|The Swiss study Pasadena cited|how crews could build it|what would happen if pasadena removed|lower counts in 2019 and 2020|anyone crossing the bridge can see|without waiting for deaths|figures and approximate times|separate incident categories|spending total alone|available after outstanding commitments|whether construction costs fell|the wording and dates differ|formally changed the height|can’t tell|couldn’t tell|don’t tell us|we can’t combine/i;
 assert(!index.some(item=>item.route==='evidence/3'||item.href?.endsWith('#interpreting-local-counts')));
 assert(!removedCopy.test(JSON.stringify(index)), 'Removed commentary must stay out of search results');

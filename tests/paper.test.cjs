@@ -63,20 +63,24 @@ for(const group of guideData.groups){
     }
   }
 }
-assert.equal(ids.size,210);
-assert.equal(allCitations,260);
-for(const id of ['passage-140','passage-142','passage-147']){
-  const {section,links}=passages[id];
+assert.equal(ids.size,207);
+assert.equal(allCitations,254);
+for(const id of ['passage-140','passage-142','passage-147','passage-139','passage-143','passage-146']){
+  const {section,links,also=[]}=passages[id];
+  const fence=['passage-139','passage-143','passage-146'].includes(id);
+  const redirects=fence?guideData.alternativeMoves:guideData.evidenceMoves;
+  const previous=fence?'alternatives-studied/':'evidence-and-limits/';
   assert(!ids.has(id));
   const checkRetired=(key,bookmark,link)=>{
     assert.equal(legacy[section][key],link);
     assert.equal(legacy.all['all-'+section+'-'+key],link);
     assert.equal(guideData.moved[bookmark],link);
-    assert.equal(guideData.evidenceMoves[bookmark],link);
+    assert.equal(redirects[bookmark],link);
     target(link,bookmark);
-    assert(!notes.includes('evidence-and-limits/#'+bookmark+'"'));
+    assert(!notes.includes(previous+'#'+bookmark+'"'));
+    assert(!page(previous).includes('id="'+bookmark+'"'));
   };
-  checkRetired(id,id,'evidence-and-limits/#local-counts');
+  for(const key of [id,...also])checkRetired(key,key,fence?'timeline/#full-length-fence':'evidence-and-limits/#local-counts');
   ids.add(id);
   for(const [oldId,number] of Object.entries(links)){
     checkRetired(oldId,'ref-'+section+'-'+oldId,'sources/#csb-source-'+number);
