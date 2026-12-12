@@ -516,7 +516,7 @@ function timelineIllustration(id){
 function timelineView(){
   const path=esc(routeHref('timeline'));
   const years=Array.from(firstByYear.keys(),year=>`<a href="${path}#year-${year}">${year}</a>`).join('');
-  return head('02','Project timeline',`Pasadena has debated how to protect people at the bridge since the 1930s. Officials discussed <a href="${esc(routeHref('alternatives/landscaping'))}" data-route="alternatives/landscaping">landscaping</a> and <a href="${esc(routeHref('alternatives/staffing'))}" data-route="alternatives/staffing">patrols</a> in both 2017 and 2024.`,true)+
+  return head('02','Project timeline','',true)+
     `<nav class="timeline-shortcuts" aria-label="Jump to a year or topic">
       <div class="timeline-years">${years}</div>
       <div class="timeline-topics"><a href="${path}#early-safety">Before 2017</a><a href="${path}#forecast-heading">Schedule changes</a><a href="${path}#project-delays">Delays</a></div>
