@@ -1585,6 +1585,10 @@ function render(focus=false,page=null) {
     location.replace(siteBase+sourceHelpPath);
     return;
   }
+  if(view==='alternatives' && Object.hasOwn(GuideData.alternativeMoves,anchor||arg)){
+    location.replace(siteBase+GuideData.alternativeMoves[anchor||arg]);
+    return;
+  }
   if(view==='evidence' && Object.hasOwn(GuideData.evidenceMoves,anchor||arg)){
     location.replace(siteBase+GuideData.evidenceMoves[anchor||arg]);
     return;
