@@ -71,13 +71,33 @@ for(let n=1;n<=51;n++){
 }
 for(let n=1;n<=8;n++)assert(notes.includes('id="figure-'+n+'"'));
 for(const panel of ['A','B','C'])assert(page('alternatives-studied/').includes('class="mockup-'+panel+'"'));
-assert(page('about/').includes('This guide is dedicated'));
-assert(page('').includes('Its effect on the bridge is visible every day.'));
+assert(page('').includes('This guide is dedicated'));
+const redistributed=legacy['where-that-leaves-pasadena'];
+for(let n=139;n<=147;n++){
+  const passage='passage-'+n;
+  assert(redistributed[passage].split('#')[0],passage+' needs a subject page');
+  assert(!page('').includes('id="'+passage+'"'));
+}
+assert(new Set(Object.values(redistributed).map(link=>link.split('#')[0])).size>1,'Former closing passages should be integrated across topics');
+assert(!guideData.groups.some(g=>g.slot==='conclusion'));
 assert(page('timeline/').includes('I found no bridge record that ties the fire to a specific delay.'));
 assert(page('evidence-and-limits/').includes('Grafton Bridge'));
 for(const file of ['content.json','reader.css','sources.js','search-data.js'])assert(!fs.existsSync(path.join(root,'paper',file)));
 const code=new vm.Script(read('guide/legacy.js'));
 let tested=0;
+// Test the old About page separately from the 15 retired reading URLs.
+const about=read('about/index.html');
+const rootPrefix=about.match(/data-root="([^"]+)"/)[1];
+const aboutSection=about.match(/data-section="([^"]+)"/)[1];
+const fallbackHref=about.match(/id="destination" href="([^"]+)"/)[1];
+assert(about.includes('src="../guide/legacy.js'));
+for(const [hash,link] of Object.entries({'':'#about','#in-memory':'#in-memory','#corrections':'#corrections','#sources':'sources/','#//example.org':'#about'})){
+  const anchor={href:fallbackHref};let opened;
+  code.runInNewContext({document:{documentElement:{dataset:{root:rootPrefix,section:aboutSection}},getElementById:()=>anchor},
+    location:{hash,replace:value=>{opened=value;}}});
+  assert.equal(opened,'../'+link,'about/'+hash);
+  target(link,'about/'+hash);tested++;
+}
 for(const [section,fallback] of Object.entries(defaults)){
   const base=section==='opening'?'../':'../../';
   const stub=read('paper/'+(section==='opening'?'':section+'/')+'index.html');

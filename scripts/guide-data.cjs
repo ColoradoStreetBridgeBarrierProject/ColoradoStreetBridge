@@ -10,13 +10,13 @@ const sections = {
   designs:['alternatives-studied/','Alternatives studied'],
   speakers:['who-said-what/','Who said what'],
   data:['evidence-and-limits/','Evidence & limits'],
-  conclusion:['','Overview'],dedication:['about/','About']
+  dedication:['','About']
 };
 function destination(slot){
   if (['netting','landscaping','staffing','technology'].includes(slot))
     return ['alternatives-studied/'+slot+'/',slot[0].toUpperCase()+slot.slice(1)];
   if (['history','delays','forecasts'].includes(slot)||slot.startsWith('timeline-')) return sections.chronology;
-  if (['evidence','research','surveys','funding'].includes(slot)) return sections.data;
+  if (['evidence','local-counts','research','surveys','funding'].includes(slot)) return sections.data;
   if (['questions','exchanges'].includes(slot)) return sections.speakers;
   if (!Object.hasOwn(sections,slot)) throw Error('Invalid placement '+slot);
   return sections[slot];
@@ -62,23 +62,34 @@ for(const group of groups){
 }
 if(seen.size!==Object.keys(passages).length||figures.size!==images.length)
   throw Error('Unassigned material: '+Object.keys(passages).filter(id=>!seen.has(id)));
-const guideData={groups,sources,images,intro,credits};
+// Previous Overview links include both paragraph IDs and citation IDs.
+const moved={'what-the-fence-means':'alternatives-studied/#keeping-the-temporary-fence'};
+for(const group of groups)for(const entry of group.entries){
+  for(const id of entry.ids){
+    const {section,links}=passages[id];
+    if(section!=='where-that-leaves-pasadena')continue;
+    for(const alias of [id,...(passages[id].also||[])])moved[alias]=legacy[section][alias];
+    for(const oldId of Object.keys(links))moved['ref-'+section+'-'+oldId]=legacy[section][oldId];
+  }
+}
+const guideData={groups,sources,images,intro,credits,moved};
 const defaults={
   opening:'timeline/#bridge-history-heading','2017-2018':'timeline/#timeline/0','2018-2019':'timeline/#timeline/1',
   '2021':'timeline/#timeline/4','2022':'timeline/#timeline/5','2023':'timeline/#timeline/6',
   '2024':'timeline/#timeline/7','2025-2026':'timeline/#timeline/8',questions:'who-said-what/#questions-across-meetings',
-  forecasts:'timeline/#forecast-heading',delays:'timeline/#project-delays','where-that-leaves-pasadena':'#what-the-fence-means',
-  'in-memory':'about/#in-memory',all:'timeline/#bridge-history-heading',sources:'sources/'
+  forecasts:'timeline/#forecast-heading',delays:'timeline/#project-delays','where-that-leaves-pasadena':moved['what-the-fence-means'],
+  'in-memory':'#in-memory',all:'timeline/#bridge-history-heading',sources:'sources/'
 };
 for(const [slug,link] of Object.entries(defaults))legacy.all['section-'+slug]=link;
 for(const {number} of sources)legacy.all['csb-source-'+number]=legacy.sources['csb-source-'+number]='sources/#csb-source-'+number;
+legacy.about={...legacy['in-memory'],'in-memory':'#in-memory',corrections:'#corrections','about/corrections':'#corrections',sources:'sources/'};
 function writeRedirects(){
   // Only precomputed destinations may be opened. Never copy an arbitrary hash into a URL.
   const js="'use strict';\nconst routes="+JSON.stringify(legacy)+";\n"+fs.readFileSync(path.join(__dirname,'legacy.js'),'utf8');
   fs.writeFileSync(path.join(root,'guide/legacy.js'),js);
-  for(const [slug,destination] of Object.entries(defaults)){
-    const dir=slug==='opening'?'paper/':'paper/'+slug+'/';
-    const base=slug==='opening'?'../':'../../';
+  for(const [slug,destination] of Object.entries({...defaults,about:'#about'})){
+    const dir=slug==='about'?'about/':slug==='opening'?'paper/':'paper/'+slug+'/';
+    const base=slug==='opening'||slug==='about'?'../':'../../';
     const href=base+destination;
     const html=secureHtml('<!doctype html>\n<html lang="en" data-section="'+slug+'" data-root="'+base+'"><head><meta charset="utf-8">\n'+
       '<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, follow">\n'+

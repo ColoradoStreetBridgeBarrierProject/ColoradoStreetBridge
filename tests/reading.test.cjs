@@ -3,8 +3,13 @@ const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('ass
 const root=path.resolve(__dirname,'..'),read=file=>fs.readFileSync(path.join(root,file),'utf8');
 const key='csb-reading-theme';
 function themeContext(saved,blocked=false,systemLight=false){
-  const events={},storage=new Map([[key,saved]]),buttons=[{},{}],meta={};
+  const events={},storage=new Map([[key,saved]]),buttons=[{compact:true},{}],meta={};
   for(const button of buttons){button.hidden=true;button.removeAttribute=k=>delete button.attrs[k];button.attrs={};button.setAttribute=(k,v)=>button.attrs[k]=v;button.addEventListener=(event,fn)=>button[event]=fn;}
+  for(const button of buttons){
+    button.label={};
+    button.hasAttribute=name=>name==='data-compact'&&button.compact;
+    button.querySelector=selector=>selector==='span'?button.label:selector==='svg path'?{setAttribute:(_,path)=>button.icon=path}:null;
+  }
   const document={documentElement:{dataset:{}},querySelector:()=>({setAttribute:(k,v)=>meta[k]=v}),querySelectorAll:()=>buttons,addEventListener:(event,fn)=>events[event]=fn};
   const media={matches:systemLight,addEventListener:(event,fn)=>events['system-'+event]=fn};
   const context={document,matchMedia:()=>media,localStorage:{getItem:k=>{if(blocked)throw Error('Storage denied');return storage.get(k);},setItem:(k,v)=>{if(blocked)throw Error('Storage denied');storage.set(k,v);}},addEventListener:(event,fn)=>events[event]=fn};
@@ -13,9 +18,16 @@ function themeContext(saved,blocked=false,systemLight=false){
 for(const initial of [undefined,'dark','light','untrusted-value']){
   const app=themeContext(initial);assert.equal(app.document.documentElement.dataset.theme,initial==='light'?'light':'dark');
   app.events.DOMContentLoaded();assert(app.buttons.every(b=>!b.hidden));
-  app.buttons[0].click();
+  const before=app.buttons[0].icon;app.buttons[0].click();
   const expected=initial==='light'?'dark':'light';
-  assert.equal(app.storage.get(key),expected);assert(app.buttons.every(b=>b.textContent===(expected==='light'?'Use dark mode':'Use light mode')&&!('aria-pressed' in b.attrs)&&!('aria-label' in b.attrs)));
+  assert.equal(app.storage.get(key),expected);
+  const [mobile,sidebar]=app.buttons;
+  const action=expected==='light'?'Use dark mode':'Use light mode';
+  assert.equal(mobile.label.textContent,expected==='light'?'Dark':'Light');
+  assert.equal(mobile.attrs['aria-label'],action);
+  assert.equal(sidebar.label.textContent,action);
+  assert(mobile.icon&&mobile.icon===sidebar.icon&&mobile.icon!==before,'Both icons change with the action');
+  assert(app.buttons.every(b=>!('aria-pressed' in b.attrs)));
   assert.equal(app.meta.content,expected==='light'?'#f7f8fa':'#0c1420');
   assert.equal(themeContext(app.storage.get(key)).document.documentElement.dataset.theme,expected,'Choice survives a new document');
   app.events.storage({key,newValue:'light'});assert.equal(app.document.documentElement.dataset.theme,'light');
@@ -49,9 +61,13 @@ for(const [theme,palette] of [['dark',dark],['light',light]]){
 }
 const template=read('index.template.html');
 assert.equal((template.match(/data-theme-toggle hidden/g)||[]).length,2);
-assert.equal((template.match(/hidden>Use light mode/g)||[]).length,2,'Toggle labels describe the next action');
+const topbar=template.match(/<header class="topbar">([\s\S]*?)<\/header>/)[1];
+const sidebar=template.match(/<aside class="site-sidebar"([\s\S]*?)<\/aside>/)[1];
+assert(topbar.includes('data-theme-toggle')&&topbar.includes('<span>Light</span>'),'Phone readers can switch themes without opening Menu');
+assert(sidebar.includes('data-theme-toggle')&&sidebar.indexOf('data-theme-toggle')<sidebar.indexOf('id="search-form"'),'Desktop theme switch is above search');
+assert(sidebar.includes('<span>Use light mode</span>'));
 assert(template.indexOf('theme.js')<template.indexOf('styles.css'),'Saved preference applies before stylesheet paint');
-for(const file of ['preserved-records/tables.html','sources/index.html']){
+for(const file of ['preserved-records/index.html','preserved-records/tables.html','sources/index.html']){
   const page=read(file);
   assert(page.includes('../theme.js'),file+': apply the shared reading preference');
   assert(page.includes('data-theme-toggle'),file+': readers can switch themes');
@@ -61,8 +77,8 @@ assert(sources.indexOf('theme.js')<sources.indexOf('styles.css'),'Apply the save
 assert(sources.includes('class="skip" href="#content"'),'Readers can skip directly to the source list');
 for(const file of ['2017-07-19_Public_Safety_Committee_Minutes.pdf','2018-04-18_Public_Safety_Committee_Minutes.pdf','2019-04-17_Public_Safety_Committee_Minutes.pdf','2019-05-15_Public_Safety_Committee_Minutes.pdf','2020-02-03_Public_Safety_Committee_Minutes.pdf','2020-02-03_Public_Safety_Committee_Agenda_Packet.pdf'])assert(read('meetings-and-documents/index.html').includes(file));
 assert(read('news-and-commentary/index.html').includes('an interview with Didi Hirsch’s Kita Curry'));
-assert(read('about/index.html').includes('I’m Christopher Clark, a longtime Pasadena resident and registered nurse'));
-assert(!read('about/index.html').includes('Certified Crisis Specialist'));
-assert(!read('about/index.html').includes('suicidology.org'));
-assert(read('about/index.html').includes('Around 2021, I began following Pasadena’s plans for a permanent suicide prevention barrier on the Colorado Street Bridge. As I watched public meetings, I heard the same questions and concerns come up again. I researched the project and created this guide to make its progress easier to follow.'));
+assert(read('index.html').includes('I’m Christopher Clark, a longtime Pasadena resident and registered nurse'));
+assert(!read('index.html').includes('Certified Crisis Specialist'));
+assert(!read('index.html').includes('suicidology.org'));
+assert(read('index.html').includes('Around 2021, I began following Pasadena’s plans for a permanent suicide prevention barrier on the Colorado Street Bridge. As I watched public meetings, I heard the same questions and concerns come up again. I researched the project and created this guide to make its progress easier to follow.'));
 console.log(JSON.stringify({themeTests:'pre-paint preference, toggle, persistence, storage failure, cross-tab reset',contrastPairs:checks,minimumTextContrast:Number(minimum.toFixed(2)),recordLocators:6,limitations:'Token contrast and source checks are not physical-device or screen-reader tests.'}));
