@@ -445,7 +445,9 @@ const chronology=read('timeline/index.html');
 assert(!/who-decides|Who decides what\?/.test(chronology),'The decision process belongs on Overview');
 assert(!/assets\/paper\/image-01\.webp|Figure 1 credit|The bridge after its 1993 restoration/.test(chronology),'Omit the restored bridge photo and caption from Timeline');
 const chronologyStart=chronology.indexOf('id="chronology"');
-assert(chronologyStart!==-1&&chronologyStart<chronology.indexOf('id="timeline/0"'));
+assert(chronology.indexOf('id="early-safety"')<chronology.indexOf('id="timeline/1930s"'));
+assert(chronology.indexOf('id="timeline/1993"')<chronologyStart&&chronologyStart<chronology.indexOf('id="timeline/0"'));
+assert(read('index.html').includes('data-route="timeline/0">The 2017 fence</a>'),'Distinguish the temporary fence from the 1937 fence');
 const bridgeHistoryPage=read('bridge-history/index.html');
 assert(bridgeHistoryPage.includes('<h1 id="view-heading">Before the barrier project</h1>'));
 for(const id of ['bridge-history','earlier-fences','seating-alcoves']){
@@ -455,7 +457,7 @@ for(const entry of chronology.matchAll(/<article class="timeline-item"[^>]*>([\s
  assert(entry[1].includes('<h3>'),'Chronology entries belong beneath the chronology H2');
  assert(!entry[1].includes('<h2>'));
 }
-const stableTimelineIds=['0','1','2','3','2020-02-03','4','5','6','2023-12-05','7','8','2026-11-10-finance','9'];
+const stableTimelineIds=['1930s','1937','by-1956','1988-plan','1993','0','1','2','3','2020-02-03','4','5','6','2023-12-05','7','8','2026-11-10-finance','9'];
 assert.deepEqual(JSON.parse(metadataApp.run('JSON.stringify(timeline.map(t=>t.id))')),stableTimelineIds);
 for(const id of stableTimelineIds)assert(chronology.includes('id="timeline/'+id+'"'),'Native timeline destination '+id);
 for(const card of alternatives.matchAll(/<article class="approach-card">([\s\S]*?)<\/article>/g))assert(card[1].includes('<h3>'));

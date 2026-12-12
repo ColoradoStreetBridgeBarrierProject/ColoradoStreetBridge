@@ -168,7 +168,32 @@ const topics = {
 };
 
 const august2023Schedule = 'https://www.cityofpasadena.net/public-works/wp-content/uploads/sites/29/2023-08-29-Community-Engagement-Presentation.pdf#page=42';
-const timeline = [
+// The dates below distinguish the City's proposals, installed barriers and later accounts.
+const historicReport = 'https://www.cityofpasadena.net/commissions/wp-content/uploads/sites/31/HRTR-Colorado-Street-Bridge_11072019.pdf';
+const earlyTimeline = [
+  {id:'1930s',date:'1930s',title:'Pasadena stations police at the bridge',
+    text:'The City spent $20,000 a year to keep officers at the bridge. Around 1932, City engineers drew plans for a fence and a net.',
+    note:'In 2017, City staff reported that more than 150 people had died by suicide at the bridge since 1919. They estimated that 79 of those deaths occurred in the 1930s.',
+    figureId:'passage-11',summary:'Drawings and sources',refs:'2',history:'earlier-fences'},
+  {id:'1937',date:'1937',title:'Crews install a mesh fence',
+    text:'Pasadena put up a 7½-foot mesh fence topped with barbed wire. The Glendale News-Press later reported that concerns about the bridge’s appearance had slowed the City’s response.',
+    note:'In 1992, the Los Angeles Times reported that no one died by suicide at the bridge in the two years after crews installed the fence. Deaths later resumed.',
+    figureId:'passage-18',summary:'Photos and sources',
+    links:[['Glendale News-Press · 2013','https://www.latimes.com/socal/glendale-news-press/news/tn-gnp-xpm-2013-06-21-pasadenasu-pasadena-hopes-to-curb-suicides-from-colorado-street-bridge-with-messages-of-hope-20130621-story.html'],['Los Angeles Times · 1992','https://www.latimes.com/archives/la-xpm-1992-11-26-gl-1128-story.html']]},
+  {id:'by-1956',date:'By 1956',title:'An iron barrier replaces the mesh fence',
+    text:'The iron railing curved toward the sidewalk. Records disagree about whether crews also removed the original seating areas.',
+    note:'A 2019 draft report says crews removed the seating alcoves. A 1980 National Register nomination describes seating on both sidewalks. A 1988 federal photo caption identifies the alcoves as original and the iron railing as a later addition.',
+    history:'seating-alcoves',links:[['Historical report · 2019 draft · pp. 15–20',historicReport],['National Register nomination · 1980','https://npgallery.nps.gov/GetAsset/e11f37f9-bfe4-47a4-a457-699acb7bd3f8#page=2'],['Federal photo caption · 1988 · CA-58-13','https://tile.loc.gov/storage-services/master/pnp/habshaer/ca/ca1500/ca1502/data/ca1502cap.pdf#page=2']]},
+  {id:'1988-plan',date:'1987–1989',title:'A new plan keeps the shape of the seating areas',
+    text:'As Pasadena planned to strengthen the bridge against earthquakes, it considered replacing the curved seating areas with a smooth wall. The 1988 plan put a vehicle barrier at the curb so crews could rebuild the alcoves in their original shape.',
+    note:'In 1989, the Los Angeles Times reported that Pasadena also planned to change the outer fence to reduce the “tunnel effect.”',
+    links:[['Public hearing account · 1987','https://wpra.net/wp-content/uploads/1990/10/1987-9-WPRA-September.pdf#page=5'],['Bridge rehabilitation plan · 1988','https://tile.loc.gov/storage-services/master/pnp/habshaer/ca/ca1500/ca1502/data/ca1502data.pdf#page=16'],['Los Angeles Times · 1989','https://www.latimes.com/archives/la-xpm-1989-09-03-ga-2388-story.html']]},
+  {id:'1993',date:'1993',title:'The bridge reopens after restoration',
+    text:'Crews rebuilt the seating alcoves and concrete railings, installed wrought-iron fencing above the railings and restored the original lighting design.',
+    note:'Crews used original drawings and photographs to reconstruct the concrete railings and seating areas.',
+    links:[['Historical report · 2019 draft · pp. 15–20',historicReport],['City presentation · Slide 10',urls.p2017+'#page=10']]}
+];
+const projectTimeline = [
   {id:'0',date:'Jul 2017',title:'Pasadena fences the seating areas',text:'City staff reported a rise in deaths by suicide and suicide attempts in the first half of 2017. Pasadena put temporary fencing around the bridge’s 20 seating areas.',
     discussion:[
       ['At the July 19 Public Safety Committee meeting, several speakers suggested planting trees below the bridge. Councilmember Tyron Hampton backed the idea, along with cameras and patrols. In August, Public Works formed a task force to study the options.']
@@ -225,11 +250,12 @@ const timeline = [
 ];
 
 // Explicit IDs keep every published numeric timeline URL stable after future insertions.
-timeline.splice(4,0,{"id":"2020-02-03","date":"Feb 2020","title":"The committee reviews four options","text":"On February 3, the Public Safety Committee reviewed straight mesh, pickets, curved mesh and a hybrid design. Members wanted residents to see full-size models on the bridge. The pandemic delayed the planned March installation.","discussion":[["Councilmember John Kennedy asked what it would cost to add a roof to the barrier. The committee requested a fuller comparison before the Council considered the idea.",["add a roof","kennedy-enclosure"]]],"result":"The minutes record that the committee received and filed the information. The March–May dates were forecasts, not completed approvals.","page":8,"refs":"10","note":"The presentation ranked curved mesh first on slide 30. It did not identify the final mesh type. Slide 31 showed the proposed schedule. The minutes on pages 2–3 record Kennedy’s request and the committee’s decision to receive and file the report.",links:[['February 2020 presentation · Schedule · Slide 31',urls.p2020+'#page=31'],['Preserved February 2020 minutes · PDF',urls.minutes20200203],['Preserved February 2020 agenda packet · PDF',urls.agenda20200203],['September 2022 report · PDF p. 2',urls.r2022+'#page=2']]});
+projectTimeline.splice(4,0,{"id":"2020-02-03","date":"Feb 2020","title":"The committee reviews four options","text":"On February 3, the Public Safety Committee reviewed straight mesh, pickets, curved mesh and a hybrid design. Members wanted residents to see full-size models on the bridge. The pandemic delayed the planned March installation.","discussion":[["Councilmember John Kennedy asked what it would cost to add a roof to the barrier. The committee requested a fuller comparison before the Council considered the idea.",["add a roof","kennedy-enclosure"]]],"result":"The minutes record that the committee received and filed the information. The March–May dates were forecasts, not completed approvals.","page":8,"refs":"10","note":"The presentation ranked curved mesh first on slide 30. It did not identify the final mesh type. Slide 31 showed the proposed schedule. The minutes on pages 2–3 record Kennedy’s request and the committee’s decision to receive and file the report.",links:[['February 2020 presentation · Schedule · Slide 31',urls.p2020+'#page=31'],['Preserved February 2020 minutes · PDF',urls.minutes20200203],['Preserved February 2020 agenda packet · PDF',urls.agenda20200203],['September 2022 report · PDF p. 2',urls.r2022+'#page=2']]});
 
-// The first entry for each year is a native jump target, even without scripts.
+const timeline = [...earlyTimeline, ...projectTimeline];
+// Keep one shortcut for the early years and a native jump target for each project year.
 const firstByYear=new Map();
-for(const entry of timeline){
+for(const entry of projectTimeline){
   const year=entry.date.match(/\d{4}/)?.[0];
   if(year&&!firstByYear.has(year))firstByYear.set(year,entry.id);
 }
@@ -267,11 +293,14 @@ function guideEntry(entry) {
   if(!entry.text)return `<span ${attrs}>${anchors}</span>`;
   const text=esc(entry.text)+guideCites(entry);
   if(!entry.images)return `<p ${attrs}>${anchors}${text}</p>`;
+  return guideFigure(entry,attrs,anchors,text,'eager');
+}
+function guideFigure(entry,attrs,anchors,text,loading) {
   const figure=[1,2,2,3,4,5,6,7,8,8][entry.images[0]-1];
   const illustrations=entry.images.map(n=>{
     const {file,alt,width,height}=GuideData.images[n-1];
     const image=esc(siteBase+'assets/paper/'+file);
-    return `<a href="${image}" target="_blank" rel="noopener noreferrer"><img src="${image}" width="${width}" height="${height}" loading="eager" decoding="async" alt="${esc(alt)}"><span>Open full image ↗</span></a>`;
+    return `<a href="${image}" target="_blank" rel="noopener noreferrer"><img src="${image}" width="${width}" height="${height}" loading="${loading}" decoding="async" alt="${esc(alt)}"><span>Open full image ↗</span></a>`;
   }).join('');
   const details=figure===6?mockupDetails(esc(siteBase+'assets/paper/image-07.webp')):'';
   return `<figure ${attrs}>${anchors}${illustrations}<figcaption>${text} <a href="${esc(siteBase)}sources/#figure-${figure}">Figure ${figure} credit</a></figcaption></figure>${details}`;
@@ -328,16 +357,23 @@ function sourceView(){
     <p class="quick-links"><a href="${esc(siteBase)}sources/#illustrations">Illustration sources</a></p>${notes}<section id="illustrations" class="scroll-focus" tabindex="-1">${figures}</section></div>`;
 }
 
+// Reuse the history images, captions and credits. Passage IDs stay on Bridge history.
+function timelineIllustration(id){
+  const entry=GuideData.groups.find(g=>g.anchor==='earlier-fences').entries.find(e=>e.ids.includes(id));
+  return guideFigure(entry,'class="guide-passage"','',esc(entry.text),'lazy');
+}
 function timelineView(){
   const path=esc(routeHref('timeline'));
   const years=Array.from(firstByYear.keys(),year=>`<a href="${path}#year-${year}">${year}</a>`).join('');
-  return head('02','Project timeline',`In 2017, speakers suggested <a href="${esc(routeHref('alternatives/landscaping'))}" data-route="alternatives/landscaping">planting trees</a> and <a href="${esc(routeHref('alternatives/staffing'))}" data-route="alternatives/staffing">adding patrols</a>. Seven years later, the Public Safety Committee was still discussing both ideas.`)+
+  return head('02','Project timeline',`Pasadena has debated how to protect people at the bridge since the 1930s. Ideas such as <a href="${esc(routeHref('alternatives/landscaping'))}" data-route="alternatives/landscaping">planting trees</a> and <a href="${esc(routeHref('alternatives/staffing'))}" data-route="alternatives/staffing">adding patrols</a> came up in both 2017 and 2024.`)+
     `<nav class="timeline-shortcuts" aria-label="Jump to a year or topic">
       <div class="timeline-years">${years}</div>
-      <div class="timeline-topics"><a href="${path}#forecast-heading">Schedule changes</a><a href="${path}#project-delays">Delays</a></div>
+      <div class="timeline-topics"><a href="${path}#early-safety">Before 2017</a><a href="${path}#forecast-heading">Schedule changes</a><a href="${path}#project-delays">Delays</a></div>
     </nav>
-    <h2 id="chronology" class="scroll-focus" tabindex="-1">Project decisions</h2>`+
-    steps(timeline,true)+forecastComparison()+
+    <h2 id="early-safety" class="scroll-focus" tabindex="-1">Early safety measures</h2>`+
+    steps(earlyTimeline,true)+
+    `<h2 id="chronology" class="scroll-focus" tabindex="-1">The current barrier project</h2>`+
+    steps(projectTimeline,true)+forecastComparison()+
     `<section id="project-delays" class="scroll-focus" tabindex="-1"><h2>What delayed the project?</h2>${extras('delays')}</section>`;
 }
 function historyView(){
@@ -359,11 +395,13 @@ function steps(items, year=false){
       return `<p>${paragraph}</p>`;
     }).join('');
     const note=s.note?s.note.split('\n\n').map(p=>`<p>${esc(p)}</p>`).join(''):'';
+    const illustration=s.figureId?timelineIllustration(s.figureId):'';
+    const historyLink=s.history?`<p><a href="${esc(routeHref('history'))}#${esc(s.history)}">${s.history==='earlier-fences'?'Bridge history · Early safety measures':'Bridge history · The original seating areas'}</a></p>`:'';
     const designs=year&&s.id==='7'?`<p><a href="${esc(routeHref('alternatives/gallery'))}" data-route="alternatives/gallery">Compare the designs</a></p>`:'';
     return `<article class="timeline-item"${year?` id="timeline/${esc(s.id)}" tabindex="-1"`:''} data-timeline-id="${esc(s.id??'')}">
       <div class="timeline-date${jump?' scroll-focus':''}"${jump}>${esc(s.date)}</div>
       <div class="timeline-entry"><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p>${discussion}
-        <details><summary>${year?'Details and sources':'Read the supporting record'}</summary>${note}${s.support || ''}${year&&s.id==='9'?`<p>${designReview}</p><p>After the Council approves a concept, the City still has to finish the plans and environmental review, secure funding and award a construction contract.</p>`:''}${citations(s.page,s.refs,s.links)}${designs}${year?extras('timeline-'+s.id):''}</details>
+        <details><summary>${year?esc(s.summary||'Details and sources'):'Read the supporting record'}</summary>${note}${illustration}${historyLink}${s.support || ''}${year&&s.id==='9'?`<p>${designReview}</p><p>After the Council approves a concept, the City still has to finish the plans and environmental review, secure funding and award a construction contract.</p>`:''}${citations(s.page,s.refs,s.links)}${designs}${year?extras('timeline-'+s.id):''}</details>
       </div></article>`;
   }).join('')}</div>`;
 }
@@ -387,7 +425,7 @@ function overview(){return `
       <div>
         <p>In April 2018, the City Council voted unanimously to pursue a permanent barrier.</p>
         <p>Four people died by suicide at the bridge in the first eight months of 2018. On September 2, first responders spent hours helping another person to safety. The City Manager then ordered emergency fencing for the rest of the bridge.</p>
-        <div class="overview-links"><a href="${esc(routeHref('timeline/0'))}" data-route="timeline/0">The first fence</a><a href="${esc(routeHref('timeline/2'))}" data-route="timeline/2">The emergency order</a><a href="${esc(routeHref('evidence/research'))}" data-route="evidence/research">How barriers can help</a></div>
+        <div class="overview-links"><a href="${esc(routeHref('timeline/0'))}" data-route="timeline/0">The 2017 fence</a><a href="${esc(routeHref('timeline/2'))}" data-route="timeline/2">The emergency order</a><a href="${esc(routeHref('evidence/research'))}" data-route="evidence/research">How barriers can help</a></div>
       </div>
     </section>
     <section class="overview-row">
@@ -576,7 +614,7 @@ const views = ['overview','timeline','alternatives','evidence','surveys','budget
 const sectionPaths = Object.freeze({overview:'',timeline:'timeline',alternatives:'alternatives-studied',evidence:'evidence-and-limits',surveys:'surveys',budget:'budget',history:'bridge-history',speakers:'who-said-what',meetings:'meetings-and-documents',news:'news-and-commentary',search:'search',sources:'sources'});
 const sectionLabels = Object.freeze({overview:'Overview',timeline:'Timeline',alternatives:'Alternatives studied',evidence:'Evidence & limits',surveys:'Surveys',budget:'Budget',history:'Bridge history',speakers:'Who said what',meetings:'Meetings & documents',news:'News & commentary',search:'Search results',sources:'Sources'});
 const evidenceSections = Object.freeze(['local-counts','research','design-criteria']);
-const descriptions={sources:'Read the source notes, meeting references, research and image credits for the Colorado Street Bridge project guide.',overview:'An independent guide to Pasadena’s Colorado Street Bridge barrier project, with a decision timeline and links to City records and recordings.',timeline:'Follow the Colorado Street Bridge barrier project’s decisions, planned dates, and what happened next, with links to supporting City records.',alternatives:'Read the local reviews of netting, landscaping, staffing, and cameras for the Colorado Street Bridge.',evidence:'Compare local records for the Colorado Street Bridge with research on suicide prevention barriers.',surveys:'See the results of Pasadena’s 2021 and 2024 surveys on barrier designs for the Colorado Street Bridge.',budget:'Compare the approved design budget, spending and construction estimates for Pasadena’s Colorado Street Bridge barrier.',history:'Explore the history of the Colorado Street Bridge, its restoration and Pasadena’s early prevention efforts before 2017.',meetings:'Find the Colorado Street Bridge project’s meeting records, presentations, minutes, recordings, and preserved City documents.',news:'Read historical reporting, project coverage, interviews, and commentary about the Colorado Street Bridge.',search:'Search the Colorado Street Bridge guide and its sources by name, date or topic. JavaScript is required for search.'};
+const descriptions={sources:'Read the source notes, meeting references, research and image credits for the Colorado Street Bridge project guide.',overview:'An independent guide to Pasadena’s Colorado Street Bridge barrier project, with a decision timeline and links to City records and recordings.',timeline:'Trace Pasadena’s efforts to prevent suicide at the Colorado Street Bridge from the 1930s to the current barrier project, with records and meeting excerpts.',alternatives:'Read the local reviews of netting, landscaping, staffing, and cameras for the Colorado Street Bridge.',evidence:'Compare local records for the Colorado Street Bridge with research on suicide prevention barriers.',surveys:'See the results of Pasadena’s 2021 and 2024 surveys on barrier designs for the Colorado Street Bridge.',budget:'Compare the approved design budget, spending and construction estimates for Pasadena’s Colorado Street Bridge barrier.',history:'Explore the history of the Colorado Street Bridge, its restoration and Pasadena’s early prevention efforts before 2017.',meetings:'Find the Colorado Street Bridge project’s meeting records, presentations, minutes, recordings, and preserved City documents.',news:'Read historical reporting, project coverage, interviews, and commentary about the Colorado Street Bridge.',search:'Search the Colorado Street Bridge guide and its sources by name, date or topic. JavaScript is required for search.'};
 const topicDescriptions={netting:'Follow Pasadena’s reviews of horizontal netting, engineering feasibility, and rescue access for the Colorado Street Bridge.',landscaping:'Read the Colorado Street Bridge discussions of trees, cacti, and landscaping, including the local terrain and access limits.',staffing:'Compare the Colorado Street Bridge discussions of patrols, staffing costs, response time, and the limits of continuous coverage.',technology:'Read proposals for cameras, motion detection, and ways to speak remotely with someone in crisis as possible additions to a Colorado Street Bridge barrier.'};
 function pageMetadata({view,arg}) {
   const isTopic=view==='alternatives'&&Object.hasOwn(topics,arg);

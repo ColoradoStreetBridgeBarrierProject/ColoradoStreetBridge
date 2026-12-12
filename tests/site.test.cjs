@@ -91,7 +91,7 @@ const fenceEntry = json('timeline.find(t=>t.id==="2")');
 assert(fenceEntry.text.includes('On August 27, Public Works asked for a bid'));
 assert(run('extras("timeline-2")').includes('began fabricating the fence on September 4'));
 assert(fenceEntry.text.includes('On September 2, first responders')&&fenceEntry.text.includes('The City Manager then issued'));
-assert(run('timeline[0].text').includes('rise in deaths by suicide and suicide attempts in the first half of 2017'));
+assert(run('timeline.find(t=>t.id==="0").text').includes('rise in deaths by suicide and suicide attempts in the first half of 2017'));
 assert(run('timelineView()').includes(run('urls.p2017')+'#page=11'));
 assert(fenceEntry.links.some(([,url])=>url.endsWith('Sep_17_18/AR%207.pdf#page=1')));
 
@@ -187,9 +187,12 @@ const guideSections=index.filter(item=>item.entries);
 const guideSources=index.filter(item=>item.type==='Sources');
 assert.equal(guideSections.length,run('GuideData.groups.length'),'One search record for every added section');
 assert.equal(guideSources.length,run('GuideData.sources.length'),'Every source has a search record');
-assert.equal(index.length-guideSections.length-guideSources.length,171,'Exclude the retired biography and unresolved questions from search');
+assert.equal(index.length-guideSections.length-guideSources.length,176,'Exclude the retired biography and unresolved questions from search');
 assert.equal(new Set(index.map(item=>item.route)).size,index.length,'Each search destination occurs once');
 assert(!index.some(item=>item.type==='Paper'||item.route.startsWith('paper/')));
+for (const [query,id] of [['1932','1930s'],['mesh fence','1937'],['1956','by-1956'],['1988','1988-plan'],['1993','1993']]) {
+  assert(run('searchView('+JSON.stringify(query)+')').includes('data-route="timeline/'+id+'"'),'Find the early timeline by '+query);
+}
 const historyResult=index.find(item=>item.route==='history');
 assert(historyResult&&historyResult.text.includes('Scoville'));
 assert.equal(historyResult.text,run('bridgeHistory.paragraphs.join(" ")'),'Search and Bridge history share the same historical introduction');

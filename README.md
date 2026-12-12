@@ -16,7 +16,7 @@ The website is titled **Colorado Street Bridge Project Guide**. It is an indepen
 
 ## Reading the guide
 
-The Overview explains why Pasadena put up temporary fencing, what the City decided and what remains open. The footer has the Sources link, corrections contact, dedication and crisis support. Older links to `/about/` still work. The timeline follows project decisions and links recurring proposals to the people who raised them. Alternatives studied follows each proposal across meetings. Evidence & limits covers the local counts and prevention research. Surveys, Budget and Bridge history each have their own page. Who said what compares five recurring questions.
+The Overview explains why Pasadena put up temporary fencing, what the City decided and what remains open. The footer has the Sources link, corrections contact, dedication and crisis support. Older links to `/about/` still work. The timeline starts with early safety measures from the 1930s through 1993. The project entries begin in 2017 and link recurring proposals to the people who raised them. Alternatives studied follows each proposal across meetings. Evidence & limits covers the local counts and prevention research. Surveys, Budget and Bridge history each have their own page. Who said what compares five recurring questions.
 
 Sources provides numbered references, links to the passages they support and image credits. Readers can open the guide and source notes without JavaScript. Search, filtering and automatic forwarding of old bookmarks require JavaScript. Older pages under `/paper/` contain only a link and a redirect. Keep those paths out of the sitemap. The original image URLs under `assets/paper/` stay available for older links.
 

@@ -11,13 +11,15 @@ for(const file of process.argv.includes('--bundle')?['assets/guide.js']:['search
 const run=code=>vm.runInContext(code,context);
 const entries=JSON.parse(run('JSON.stringify(timeline)'));
 const groups=JSON.parse(run('JSON.stringify(GuideData.groups.filter(group=>group.slot.startsWith("timeline-")).map(({slot,anchor})=>({slot,anchor})))'));
-assert.equal(entries.length,13,'Keep the chronology complete');
+const earlyIds=['1930s','1937','by-1956','1988-plan','1993'];
+assert.deepEqual(entries.slice(0,5).map(entry=>entry.id),earlyIds);
+assert.equal(entries.length,18,'Keep the early measures and project chronology complete');
 const years=Array.from({length:10},(_,i)=>'year-'+(2017+i));
-const targets=[...years,'forecast-heading','project-delays'];
+const targets=['early-safety',...years,'forecast-heading','project-delays'];
 for(const html of [read('timeline/index.html'),nodes.content.innerHTML]){
   assert(!/data-milestone=|milestone-explorer|milestone-detail/.test(html),'Keep a single chronology');
   const nav=html.match(/<nav [^>]*class="[^"]*timeline-shortcuts[^"]*"[^>]*>([\s\S]*?)<\/nav>/);
-  assert(nav&&nav.index<html.indexOf('id="timeline/0"'),'Shortcuts precede the dated entries');
+  assert(nav&&nav.index<html.indexOf('id="timeline/1930s"'),'Shortcuts precede the dated entries');
   const links=[...nav[1].matchAll(/href="([^"]+)"/g)].map(match=>new URL(match[1],context.location));
   assert.equal(links.length,targets.length,'Only include shortcuts within the chronology');
   let previous=-1;
@@ -43,7 +45,7 @@ for(const html of [read('timeline/index.html'),nodes.content.innerHTML]){
     visible[entry.id]=article.split('<details')[0];
     assert(visible[entry.id].includes(entry.date));
     const year=entry.date.match(/\d{4}/)?.[0];
-    if(year&&entries.find(e=>e.date.match(/\d{4}/)?.[0]===year)===entry){
+    if(year&&!earlyIds.includes(entry.id)&&entries.find(e=>e.date.match(/\d{4}/)?.[0]===year)===entry){
       assert(visible[entry.id].includes('id="year-'+year+'"'),'Link '+year+' to its first dated entry');
     }
     assert(visible[entry.id].includes(run('esc('+JSON.stringify(entry.title)+')')));
@@ -65,7 +67,15 @@ for(const html of [read('timeline/index.html'),nodes.content.innerHTML]){
     assert.equal(depth,0,'Close every disclosure in '+entry.id);
     assert.equal(outer,1,'Group the supporting records for '+entry.id);
     const details=article.slice(visible[entry.id].length,article.lastIndexOf('</details>'));
-    assert(/^<details[^>]*>\s*<summary>Details and sources<\/summary>/.test(details),'One clearly labeled disclosure for '+entry.id);
+    const label=entry.id==='1930s'?'Drawings and sources':entry.id==='1937'?'Photos and sources':'Details and sources';
+    assert(details.startsWith('<details><summary>'+label+'</summary>'),'One clearly labeled disclosure for '+entry.id);
+    const images=entry.id==='1930s'?['02','03']:entry.id==='1937'?['04']:[];
+    if(earlyIds.includes(entry.id))assert.deepEqual([...article.matchAll(/<img src="[^"]*assets\/paper\/image-(\d+)\.webp"/g)].map(m=>m[1]),images);
+    for(const n of images)assert(details.includes('image-'+n+'.webp')&&details.includes('loading="lazy"'),'Keep images inside the disclosure');
+    if(entry.id==='1930s'||entry.id==='by-1956'){
+      const anchor=entry.id==='1930s'?'earlier-fences':'seating-alcoves';
+      assert(details.includes('bridge-history/#'+anchor),'Link to the corresponding history section');
+    }
     assert(details.includes('class="evidence-links"')&&details.includes('href="https://'),'The supporting record is available for '+entry.id);
     assert.equal(details.includes('data-route="alternatives/gallery"'),entry.id==='7','Connect the design comparison to the 2024 review');
     for(const group of groups.filter(g=>g.slot==='timeline-'+entry.id)){
@@ -73,6 +83,11 @@ for(const html of [read('timeline/index.html'),nodes.content.innerHTML]){
     }
     assert(!article.includes('class="guide-detail'),'Avoid a second set of disclosures for '+entry.id);
   }
+  assert(visible['1930s'].includes('Around 1932')&&visible['1930s'].includes('a fence and a net'));
+  assert(visible['1937'].includes('mesh fence'));
+  assert(visible['by-1956'].includes('By 1956')&&visible['by-1956'].includes('Records disagree'));
+  assert(visible['1988-plan'].includes('vehicle barrier'));
+  assert(visible['1993'].includes('rebuilt the seating alcoves'));
   assert(visible['4'].includes('March 2021')&&visible['4'].includes('August 18'),'Show both the installation and committee review dates');
   // Anchor recurring proposals to the right meeting and speaker.
   for(const [id,remarks] of Object.entries({
