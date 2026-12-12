@@ -176,10 +176,12 @@ assert.equal(snippetText('<h3>Heading</h3><p>Body.</p><ul><li>First</li><li>Seco
 assert.equal(snippetText('<p>2017<strong>–2021</strong>, $<em>1.48</em> million.</p>'),'2017–2021, $1.48 million.','Do not split inline punctuation or numbers');
 assert.equal(snippetText('<p>First<br>Second<br />Third</p>'),'First Second Third');
 assert.equal(snippetText('<P>One.</P><P>Two.</P>'),'One. Two.');
-const sourceSnippet=index.find(x=>x.route==='evidence/7').text;
-assert(sourceSnippet.includes('begins. Selected remarks'),'Adjacent paragraphs must stay separated in the actual index');
-assert(!sourceSnippet.includes('begins.Selected'));
-assert(run('searchView("How to use the sources")').replace(/<[^>]*>/g,'').includes('begins. Selected'),'Rendered search excerpt must preserve the paragraph boundary, including around search highlights');
+const countSnippet=index.find(x=>x.route==='evidence/9').text;
+assert(/the work\.\s+The police table/.test(countSnippet),'Adjacent paragraphs must stay separated in the actual index');
+assert(!countSnippet.includes('the work.The police table'));
+const sourcePreview=run('searchView("How to use the sources")');
+assert(sourcePreview.includes('href="/sources/#using-sources"'));
+assert(sourcePreview.replace(/<[^>]*>/g,'').includes('listen to a meeting. Site search'),'Source help must be readable in search results');
 const guideSections=index.filter(item=>item.entries);
 const guideSources=index.filter(item=>item.type==='Sources');
 assert.equal(guideSections.length,run('GuideData.groups.length'),'One search record for every added section');
@@ -428,7 +430,7 @@ for(const query of ['Julianna Delgado','J. Delgado','J Delgado','Delgado']){
 assert(run('searchView("Julianna Delgado cacti")').includes('delgado-cacti'),'Full name and topic must combine');
 assert(index.filter(i=>i.route.startsWith('speakers/delgado/')).every(i=>i.title.startsWith('Julianna Delgado · ')),'Display the full name while retaining the initial-based search aliases');
 assert.equal(index.find(i=>i.route==='evidence/5').title,'What remains unresolved');
-assert.equal(index.find(i=>i.route==='evidence/7').title,'How to use the sources');
+assert.equal(index.find(i=>i.route==='sources/#using-sources').title,'How to use the sources');
 assert(!run('evidence()').includes('<h3>What the record leaves open</h3>'));
 assert(!run('evidence()').includes('<h3>How to use the source links</h3>'));
 assert(!run('evidence()').includes('The records also show an unexplained disagreement between two 2017 counts.'));
@@ -537,7 +539,7 @@ for(const html of [page,run('overview()')]){
  assert(!/overview-schedule|December (31, )?2027|June 30, 2028|author-view|The fence everyone can see|Christopher Clark’s perspective/i.test(html));
  assert(html.includes('Pasadena budgeted $2.874 million for design.'));
  assert(html.includes('The committee can recommend a design. The City Council decides whether to approve it.'));
- assert(html.indexOf('id="about"')>html.indexOf('What still needs to happen?'));
+ assert(!html.split('<footer')[0].includes('id="about"'));
  assert(!html.includes('Sources and image credits')&&!html.includes('About this guide'));
  assert(!html.includes('City project page checked:'),'Keep the dated project-page reference with the funding evidence');
  assert(!html.includes('overview-sources'),'Remove the separate homepage source block');
@@ -630,7 +632,14 @@ for(const view of ['timeline','alternatives','speakers']){
  assert(!run('viewMarkup('+JSON.stringify({view})+')').includes('Record note'),view+': record-note blocks removed');
 }
 assert(run('speakerView()').includes('<strong>Later</strong>'));
-assert(run('speakerView()').includes('<summary>Sources</summary>'));
+const remarkCards=[...run('speakerView()').matchAll(/<article class="remark-card"[^>]*>([\s\S]*?)<\/article>/g)];
+assert.equal(remarkCards.length,76);
+for(const [,card] of remarkCards){
+ const label=card.includes('class="earlier-work"')?'Background and records':'Supporting records';
+ const title=card.match(/<h4>(.*?)<\/h4>/)[1];
+ assert.equal((card.match(/<details\b/g)||[]).length,1,title+' has one disclosure for background and records');
+ assert(card.includes(`<summary aria-label="${label} for ${title}">${label}</summary>`));
+}
 assert(!run('searchIndex().map(r=>r.text).join(" ")').includes('This exchange records the intended distinction'));
 assert(!run('steps([{date:"2026",title:"Test",text:"Visible",result:"Hidden record note"}])').includes('Hidden record note'));
 assert(run('searchView("final mesh type")').includes('timeline/2020-02-03'),'Search includes the February source note');
@@ -711,7 +720,8 @@ console.log('September 17 audit regression checks passed');
 const plainTimeline=run('viewMarkup({view:"timeline"})');
 for(const phrase of ['Project timeline','Planned dates and what happened next','if the City approved additional funding'])assert(plainTimeline.includes(phrase),phrase);
 assert(!plainTimeline.includes('These dates were estimates.'));
-for(const phrase of ['What does the evidence tell us?','Would deaths move elsewhere?','It couldn’t tell us whether one worked better than the other.','Both surveys were voluntary.','The records don’t say how many people answered each question.','available after outstanding commitments','federal American Rescue Plan Act','approximately where each discussion begins'])assert(run('evidence()').includes(phrase),phrase);
+for(const phrase of ['What does the evidence tell us?','Would deaths move elsewhere?','It couldn’t tell us whether one worked better than the other.','Both surveys were voluntary.','The records don’t say how many people answered each question.','available after outstanding commitments','federal American Rescue Plan Act'])assert(run('evidence()').includes(phrase),phrase);
+assert(run('speakerView()').includes('Recording times are approximate.'));
 assert(!run('overview()').includes('What does December 2027 mean?'));
 assert(run('alternatives("netting")').includes('Engineers had not designed the connections'));
 assert(run('contactView()').includes('If I’ve missed a decision, misquoted someone, or overlooked a record, please contact me at'));
@@ -768,7 +778,7 @@ assert(run('evidence()').includes('Read the prevention studies, local surveys, a
 assert(!run('evidence()').includes('READING THE MONEY AND DATES'));
 assert(run('speakerView()').includes('Follow questions about the bridge through meeting recordings, minutes and interviews.'));
 assert(!run('contactView()').includes('Source notes explain whether the words are'));
-assert(run('contactView()').includes('<h2 id="corrections" class="scroll-focus" tabindex="-1">Questions or corrections</h2>'));
+assert(run('contactView()').includes('<summary>Questions or corrections</summary>'));
 assert(!run('contactView()').includes('Sources and checks</h2>'));
 assert(!/The guide and the paper|The fence everyone can see|the author’s/.test(run('contactView()')),'Keep contact focused on corrections');
 console.log('Focused repetition and qualification-preservation checks passed');
@@ -807,7 +817,7 @@ const overviewMarkup=run('viewMarkup({view:"overview"})');
 assert(!overviewMarkup.includes('paper-feature'));
 assert(!overviewMarkup.includes('Read from the beginning →'));
 assert(overviewMarkup.includes('href="/timeline/#project-delays"'));
-assert(page.includes('id="nav-sources" href="./sources/"'));
+assert(page.includes('id="sources" href="./sources/"'));
 assert(!overviewMarkup.includes('href="/sources/"'));
 assert(!overviewMarkup.includes('id="what-the-fence-means"'));
 console.log('Search refinement, visible meeting navigation, PDF labels, and narrow comparison checks passed');

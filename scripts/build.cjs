@@ -33,7 +33,7 @@ for(const page of pages){
   // Static links are relative to the deployment root, including GitHub project paths.
   markup=markup.replace(/(href|src)="\/(?!\/)([^"]*)"/g,(_,attr,value)=>attr+'="'+prefix+value+'"');
   const meta=JSON.parse(get('JSON.stringify(pageMetadata('+JSON.stringify(page)+'))'));
-  const values={DEDICATION:dedication,ROOT:prefix,TITLE:get('esc('+JSON.stringify(meta.title)+')'),DESCRIPTION:get('esc('+JSON.stringify(meta.description)+')'),CANONICAL:meta.canonical,ROBOTS:meta.robots,SECTION_LABEL:get('esc('+JSON.stringify(labels[page.view])+')'),STYLE_VERSION:hash(read('styles.css')),THEME_VERSION:hash(read('theme.js')),SCRIPT_VERSION:hash(script),CONTENT:markup,BASELINE_DATE:get('formatDate(reviewDates.baseline)'),SITE_UPDATE_DATE:get('formatDate(reviewDates.siteUpdated)')};
+  const values={CONTACT:get('contactView()'),DEDICATION:dedication,ROOT:prefix,TITLE:get('esc('+JSON.stringify(meta.title)+')'),DESCRIPTION:get('esc('+JSON.stringify(meta.description)+')'),CANONICAL:meta.canonical,ROBOTS:meta.robots,SECTION_LABEL:get('esc('+JSON.stringify(labels[page.view])+')'),STYLE_VERSION:hash(read('styles.css')),THEME_VERSION:hash(read('theme.js')),SCRIPT_VERSION:hash(script),CONTENT:markup,BASELINE_DATE:get('formatDate(reviewDates.baseline)'),SITE_UPDATE_DATE:get('formatDate(reviewDates.siteUpdated)')};
   for(const [view,slug] of Object.entries(sections)){values['LINK_'+view.toUpperCase()]=prefix+(slug?slug+'/':'');values['CURRENT_'+view.toUpperCase()]=view===page.view?'page':'false';}
   const html=secureHtml(read('index.template.html').replace(/__([A-Z_]+)__/g,(match,key)=>values[key]??match));
   if(/__[A-Z_]+__/.test(html))throw new Error('Unresolved build placeholder: '+page.path);

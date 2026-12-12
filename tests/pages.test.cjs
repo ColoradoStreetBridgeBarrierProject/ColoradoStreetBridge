@@ -22,7 +22,7 @@ function checkFooter(html,page,base){
  const footer=html.match(/<footer\b[\s\S]*?<\/footer>/)[0];
  assert(footer.includes('aria-label="Sources and contact"'),page+': footer navigation label');
  assert(!/About this guide|Around 2021, I began following|I’m Christopher Clark|href="[^"]*#about"/i.test(html),page+': removed About text or link');
- assert(!/\bAbout\b/i.test(footer),page+': removed About footer label');
+ assert(!/\bAbout\b/i.test(footer.replace(/<[^>]+>/g,'')),page+': removed About footer label');
  const required=['In memory','This guide is dedicated to the people who died by suicide at the Colorado Street Bridge','href="tel:988"','href="sms:988"','988 Suicide &amp; Crisis Lifeline'];
  if(pages.includes(page))required.push('id="in-memory"');
  for(const token of required){
@@ -30,7 +30,7 @@ function checkFooter(html,page,base){
   assert.equal(html.split(token).length,2,page+': only one occurrence of '+token);
  }
  for(const [label,destination] of [['Sources','sources/'],['Email','mailto:contact@coloradostreetbridgeproject.com']]){
-  const href=[...footer.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].find(([,_,text])=>text===label||(label==='Email'&&text==='Email with questions or corrections'))?.[1];
+  const href=[...footer.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].find(([,_,text])=>text===label||(label==='Email'&&['Email with questions or corrections','contact@coloradostreetbridgeproject.com'].includes(text)))?.[1];
   assert(href&&new URL(href,base+page).href===new URL(destination,base).href,page+': direct footer link to '+label);
  }
 }
@@ -43,15 +43,15 @@ for(const base of ['https://coloradostreetbridgeproject.com/','https://example.o
   assert(html.includes('rel="canonical" href="https://coloradostreetbridgeproject.com/'+page+'"'));
   assert(!html.includes('role="tab"'),'Navigation is ordinary links');
   const guideNav=html.match(/<nav class="view-nav" aria-label="Guide sections">([\s\S]*?)<\/nav>/)[1];
-  assert.deepEqual([...guideNav.matchAll(/<a id="([^"]+)"/g)].map(match=>match[1]),['tab-overview','tab-timeline','tab-alternatives','tab-evidence','tab-speakers','tab-meetings','tab-news','nav-sources'],'Sources must be the last guide-menu link');
+  assert.deepEqual([...guideNav.matchAll(/<a id="([^"]+)"/g)].map(match=>match[1]),['tab-overview','tab-timeline','tab-alternatives','tab-evidence','tab-speakers','tab-meetings','tab-news'],'The guide menu contains only the seven project sections');
   assert(!guideNav.includes('About'),'The retired About link must stay out of navigation');
-  const sourceNav=guideNav.match(/<a id="nav-sources"([^>]*)>([\s\S]*?)<\/a>/);
-  assert(sourceNav[1].includes('data-view="sources"'),'Sources belongs in keyboard navigation');
-  assert.equal(new URL(sourceNav[1].match(/href="([^"]+)"/)[1],url).href,base+'sources/');
-  assert.equal(sourceNav[2].replace(/<[^>]*>/g,'').trim(),'Sources');
-  assert.equal((html.match(/data-view="/g)||[]).length,8);
-  assert.equal((html.match(/data-view="[^"]+" aria-current="page"/g)||[]).length,page==='search/'?0:1);
-  assert.equal((guideNav.match(/aria-current="page"/g)||[]).length,page==='search/'?0:1,'Only the active section is marked');
+  const main=html.match(/<main\b[\s\S]*?<\/main>/)[0];
+  assert(!/mailto:|id="corrections"|id="about"|href="[^"]*\/sources\/">Sources<|id="in-memory"|href="(?:tel|sms):988"/.test(main),'Footer tools must stay out of the article on '+page);
+  assert.equal((html.match(/href="mailto:/g)||[]).length,1);
+  assert.equal((html.match(/>Sources<\/a>/g)||[]).length,1);
+  assert.equal((html.match(/data-view="/g)||[]).length,7);
+  assert.equal((guideNav.match(/aria-current="page"/g)||[]).length,['search/','sources/'].includes(page)?0:1);
+  assert.equal(html.match(/<footer\b[\s\S]*?<\/footer>/)[0].includes('aria-current="page"'),page==='sources/','Only the Sources page marks its footer link as current');
   assert.equal(html.includes('<header class="intro">'),page==='');
   checkFooter(html,page,base);
   assert(!html.includes('data-route="changes">Changes</a>'),'The Changes link must not appear in the footer');
@@ -73,7 +73,7 @@ for(const base of ['https://coloradostreetbridgeproject.com/','https://example.o
    assert(!file.startsWith('paper/')&&!file.startsWith('about/'),page+': links must go directly to the new section, without a redirect');
    checkedLinks++;
   }
-  const persistent=app.links.filter(link=>link.attributes['data-view']||link.attributes.id==='nav-sources');
+  const persistent=app.links.filter(link=>link.attributes['data-view']||link.attributes.id==='sources');
   const before=persistent.map(link=>link.attributes.href);
   app.run('navigate("timeline")');
   app.run('navigate("alternatives/landscaping")');
@@ -154,14 +154,18 @@ for(const base of ['https://coloradostreetbridgeproject.com/','https://example.o
  const source=load(base+'sources/#csb-source-30',read('sources/index.html'));
  assert.equal(source.run('readRoute().view'),'sources');
  assert(source.nodes['csb-source-30'].focused&&source.nodes['csb-source-30'].scrolled,'A direct source link reveals its record');
- for(const [path,view] of [['','overview'],['evidence-and-limits/','evidence']]){
-  const native=load(base+path+'#sources',read(path+'index.html'));
-  assert.equal(native.run('readRoute().view'),view,'Existing #sources links must stay on '+path);
-  assert(native.nodes.sources.focused&&native.nodes.sources.scrolled,path+': reveal the original #sources anchor');
+ const native=load(base+'#sources',read('index.html'));
+ assert.equal(native.run('readRoute().view'),'overview');
+ assert(native.nodes.sources.focused&&native.nodes.sources.scrolled,'Reveal the original Overview #sources anchor');
+ for(const hash of ['#sources','#evidence/sources','#evidence/7']){
+  const moved=load(base+'evidence-and-limits/'+hash,read('evidence-and-limits/index.html'));
+  assert.deepEqual(moved.replacements,[base+'sources/#using-sources'],'Forward the previous Evidence link '+hash);
  }
- assert.equal(source.nodes['nav-sources'].attributes['aria-current'],'page');
+ const help=load(base+'sources/#using-sources',read('sources/index.html'));
+ assert(help.nodes['using-sources'].focused&&help.nodes['using-sources'].scrolled,'Reach the source guide directly');
+ assert.equal(source.nodes.sources.attributes['aria-current'],'page');
  source.run('navigate("timeline")');
- assert.equal(source.nodes['nav-sources'].attributes['aria-current'],'false','The source label must not stay selected after navigation');
+ assert.equal(source.nodes.sources.attributes['aria-current'],'false','The source label must not stay selected after navigation');
  const historical=load(base+'search/#search?q=Scoville',read('search/index.html'));
  historical.run('navigate("timeline/history")');
  assert.equal(historical.context.location.href,base+'timeline/#bridge-history-heading');
@@ -191,11 +195,11 @@ console.log('Skip-link route/filter preservation and decision-process destinatio
 assert(!/Christopher Clark’s perspective|The fence everyone can see|Where I think that leaves Pasadena|What does December 2027 mean/i.test(overview));
 assert(!overview.includes('class="author-view"'));
 assert(overview.indexOf('id="about"')>overview.indexOf('<header class="intro">'));
-const about=overview.match(/<section\b[^>]*id="about"[^>]*>[\s\S]*?<\/section>/)[0];
+const about=overview.match(/<footer\b[\s\S]*?<\/footer>/)[0];
 assert(/<section\b[^>]*id="who-decides"/.test(overview),'The decision process is a section on Overview');
-assert(/<h2\b[^>]*id="corrections"[^>]*>Questions or corrections<\/h2>/.test(about));
+assert(/<details\b[^>]*id="corrections"[^>]*>\s*<summary>Questions or corrections<\/summary>/.test(about));
 assert(about.includes('href="mailto:contact@coloradostreetbridgeproject.com"'));
-assert(about.includes('id="sources"')&&!about.includes('href="./sources/"'),'Keep the old anchor and avoid repeating the footer source link');
+assert(about.includes('id="sources"')&&about.includes('href="./sources/"'),'Keep the old anchor and avoid repeating the footer source link');
 assert(!read('sitemap.xml').includes('/about/'));
 const oldAbout=read('about/index.html');
 assert(oldAbout.includes('noindex')&&!oldAbout.includes('I’m Christopher Clark'));
@@ -255,7 +259,7 @@ assert(read('timeline/index.html').includes('printed p. 203 · PDF p. 207'));
 assert(read('timeline/index.html').includes('CRPT-119hrpt686.pdf#page=207'));
 for(const file of ['preserved-records/index.html','preserved-records/tables.html']){
   const html=read(file),nav=html.match(/<nav aria-label="Guide sections"[\s\S]*?<\/nav>/)[0];
-  assert(nav.includes('href="../sources/">Sources'));
+  assert(!nav.includes('href="../sources/">Sources'));
   assert(!nav.includes('href="../search/"'));
   assert(!nav.includes('About'));
   checkFooter(html,file,'https://coloradostreetbridgeproject.com/');
@@ -388,7 +392,8 @@ for(const page of [...pages.map(p=>p+"index.html"),"preserved-records/index.html
 
 // Evidence shortcuts have real static destinations and retain the older routes.
 const evidencePage=read('evidence-and-limits/index.html');
-const evidenceIds=['local-counts','research','design-criteria','surveys','funding','unresolved','sources'];
+const evidenceIds=['local-counts','research','design-criteria','surveys','funding','unresolved'];
+assert(!/Using the sources|How to use the sources|data-evidence-id="7"/.test(evidencePage));
 for(const base of ['https://coloradostreetbridgeproject.com/','https://example.org/ColoradoStreetBridge/']){
  for(const id of evidenceIds){
   assert(evidencePage.includes('id="'+id+'"'),'Missing native section '+id);
@@ -457,7 +462,7 @@ for(const page of pages){
   }
 }
 const keyboard=load('https://coloradostreetbridgeproject.com/',overview);
-for(const [from,key,to,id] of [['news','ArrowRight','sources','nav-sources'],['sources','ArrowRight','overview','tab-overview'],['overview','End','sources','nav-sources']]){
+for(const [from,key,to,id] of [['news','ArrowRight','overview','tab-overview'],['overview','ArrowLeft','news','tab-news'],['overview','End','news','tab-news']]){
  const selected=keyboard.nodes[id];selected.focused=false;selected.scrolled=false;
  keyboard.events['.view-nav keydown']({key,preventDefault:noop,target:{closest:()=>({dataset:{view:from}})}});
  assert.equal(keyboard.run('readRoute().view'),to);

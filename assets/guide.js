@@ -326,6 +326,8 @@ function extras(slot) {
     return `<details id="${key}" class="guide-detail scroll-focus"><summary>${esc(title)}</summary>${body}</details>`;
   }).join('')+'<!--/guide-extra-->';
 }
+const sourceHelpPath='sources/#using-sources';
+const sourceHelp='Follow a link to read the original record or listen to a meeting. Site search covers the guide and source notes. To search a linked document, open it first.';
 function sourceView(){
   const {groups,sources,intro,credits}=GuideData;
   const local=html=>html.replaceAll('href="#csb-source-',`href="${esc(siteBase)}sources/#csb-source-`)
@@ -358,7 +360,7 @@ function sourceView(){
   });
   return head('','Sources','Choose a source to see the original record and where the guide uses it.')+
     `<div class="source-notes">
-    <details class="guide-detail"><summary>How I checked these records and what I couldn’t verify</summary><p>I reviewed the project records through ${formatDate(reviewDates.baseline)}. I’ve dated later additions and checks separately.</p>${local(intro)}</details>
+    <details class="guide-detail" id="using-sources" tabindex="-1"><summary>How I checked these records and what I couldn’t verify</summary><p>${esc(sourceHelp)}</p><p>I reviewed the project records through ${formatDate(reviewDates.baseline)}. I’ve dated later additions and checks separately.</p>${local(intro)}</details>
     <p class="quick-links"><a href="${esc(siteBase)}sources/#illustrations">Illustration sources</a></p>${notes}<section id="illustrations" class="scroll-focus" tabindex="-1">${figures}</section></div>`;
 }
 
@@ -428,7 +430,6 @@ function overview(){return `
       </div>
     </section>
   </article>
-  ${contactView()}
   `;}
 
 const designStatuses = Object.freeze({
@@ -518,7 +519,7 @@ function localCounts(){return `<section class="evidence-section" id="local-count
 <p class="quiet">The figures and approximate times were checked against the official recording. Adding the report’s separate incident categories to the death counts would give a misleading total.</p></article>${extras('local-counts')}</section>`;}
 
 function evidence(){return head('04','What does the evidence tell us?','Read the prevention studies, local surveys, and financial records, with the limits of each.')+`
-  <nav class="section-jumps evidence-jumps" aria-label="On this page"><a href="${esc(routeHref('evidence/local-counts'))}" data-route="evidence/local-counts">Local death counts</a><a href="${esc(routeHref('evidence/research'))}" data-route="evidence/research">Research findings</a><a href="${esc(routeHref('evidence/design-criteria'))}" data-route="evidence/design-criteria">Design questions</a><a href="${esc(routeHref('evidence/surveys'))}" data-route="evidence/surveys">Local surveys</a><a href="${esc(routeHref('evidence/funding'))}" data-route="evidence/funding">Funding and schedule</a><a href="${esc(routeHref('evidence/unresolved'))}" data-route="evidence/unresolved">Unresolved questions</a><a href="${esc(routeHref('evidence/sources'))}" data-route="evidence/sources">Using the sources</a></nav>
+  <nav class="section-jumps evidence-jumps" aria-label="On this page"><a href="${esc(routeHref('evidence/local-counts'))}" data-route="evidence/local-counts">Local death counts</a><a href="${esc(routeHref('evidence/research'))}" data-route="evidence/research">Research findings</a><a href="${esc(routeHref('evidence/design-criteria'))}" data-route="evidence/design-criteria">Design questions</a><a href="${esc(routeHref('evidence/surveys'))}" data-route="evidence/surveys">Local surveys</a><a href="${esc(routeHref('evidence/funding'))}" data-route="evidence/funding">Funding and schedule</a><a href="${esc(routeHref('evidence/unresolved'))}" data-route="evidence/unresolved">Unresolved questions</a></nav>
   <div class="evidence-copy">${localCounts()}
 <section class="evidence-section" id="research" tabindex="-1"><h2 id="research-title">How can a barrier help?</h2>
 <article data-evidence-id="1" data-search-title="How can a barrier help?" aria-labelledby="research-title" class="feature-card lead">
@@ -567,13 +568,13 @@ ${extras('spending')}
 <p class="budget-plan">The ${link("adopted FY 2027–2031 capital plan · project 73324 · PDF p. 10",urls.cip2027)} carries the reduced budget forward with no new appropriation. It lists $774,000 from the General Fund, $100,000 in Gas Tax funding and $2 million under ARPA. The plan says design and environmental work will continue in fiscal year 2027.</p>
 <p class="quiet">In May 2023, Council assigned the General Fund to cover unpaid ARPA commitments. The federal reports give no spending figure for this bridge. The City’s records do not establish how much is currently available after outstanding commitments. <a href="${esc(siteBase)}sources/#csb-source-41">Funding records in Source 41</a>.</p><p><a class="source-link" href="https://www.cityofpasadena.net/public-works/wp-content/uploads/sites/29/04-Streets-and-Streetscapes-2.pdf#page=8" target="_blank" rel="noopener noreferrer">FY2023 adopted capital budget, project 73324, PDF p. 8</a> <a class="source-link" href="https://ww2.cityofpasadena.net/2025%20Agendas/Jun_09_25/AR%203.pdf#page=2" target="_blank" rel="noopener noreferrer">June 9, 2025 staff report, p. 2</a> <a class="source-link" href="https://ww2.cityofpasadena.net/2025%20Agendas/CC%20MINUTES/2025%2006%2009%20CC%20MIN.pdf#page=4" target="_blank" rel="noopener noreferrer">June 9 approved Council minutes, pp. 4 and 6</a> <a class="source-link" href="https://ww2.cityofpasadena.net/2025%20Agendas/Jul_21_25/AR%2014.pdf#page=2" target="_blank" rel="noopener noreferrer">July 21, 2025 staff report, pp. 2–4</a> <a class="source-link" href="https://ww2.cityofpasadena.net/2025%20Agendas/CC%20MINUTES/2025%2007%2021%20CC%20MIN.pdf#page=8" target="_blank" rel="noopener noreferrer">July 21 approved Council minutes, pp. 8–9 and 12</a></p><p class="quiet">${link("City project page",urls.project)} · Checked ${formatDate(reviewDates.projectPage)}.</p><p class="quiet">Financial activity through ${formatDate(financePeriod)}. Source row checked ${formatDate(reviewDates.financeRow)}.</p>${citations(20,'41',[['Finance & Audit · August 24, 2026 · PDF p. 184 excerpt',urls.financeExcerpt],['Public Safety · August 18, 2021 · Fiscal section · PDF p. 5',urls.r2021+'#page=5'],['Checked financial table',urls.transcriptions+'#finance-2026']])}</details></article>${extras('funding')}</section>
 <section class="evidence-section" id="unresolved" tabindex="-1"><h2 id="unresolved-title">What remains unresolved</h2><article data-evidence-id="5" data-search-title="What remains unresolved" aria-labelledby="unresolved-title" class="feature-card wide"><ul class="limit-list"><li><strong>Complete year-by-year death counts for recent years</strong><span>The reviewed records include only partial counts for 2021 and 2023 and do not supply counts for 2024–2026.</span> ${link('2021 staff report · p. 2',urls.r2021+'#page=2')}</li><li><strong>What caused each delay, and how long it lasted</strong><span>The pandemic delayed materials and work on the full-size models. Later, no one submitted a proposal when the City first sought a new consultant. I found no record tying a specific delay to the Eaton Fire. We can’t tell how much time repeated discussions added.</span> ${link('August 2021 recording · 00:14:14',urls.v2021)}</li><li><strong>Construction funding</strong><span>In April 2026, staff discussed a $4.5 million “shortlist.” The records don’t identify the program or explain how it relates to the congressional request.</span> ${link('April 2026 Finance recording',urls.v2026)} · ${link('House committee report',urls.house)}</li></ul></article></section>
-<section class="evidence-section" id="sources" tabindex="-1"><h2 id="sources-title">How to use the sources</h2><article data-evidence-id="7" data-search-title="How to use the sources" aria-labelledby="sources-title" class="feature-card wide"><p>Follow the links to read City records and original studies or to hear a meeting. For a recording, the time shown is approximately where each discussion begins.</p><p class="quiet">Selected remarks identify quotations, caption excerpts and transcript excerpts. Each selection explains what I checked. Search covers the guide and its <a href="${esc(siteBase)}sources/">source notes</a>. It skips the contents of linked reports, articles and recordings.</p></article></section></div>`;}
+</div>`;}
 
 
-const views = ['overview','timeline','alternatives','evidence','speakers','meetings','news','sources'];
+const views = ['overview','timeline','alternatives','evidence','speakers','meetings','news'];
 const sectionPaths = Object.freeze({overview:'',timeline:'timeline',alternatives:'alternatives-studied',evidence:'evidence-and-limits',speakers:'who-said-what',meetings:'meetings-and-documents',news:'news-and-commentary',search:'search',sources:'sources'});
 const sectionLabels = Object.freeze({overview:'Overview',timeline:'Timeline',alternatives:'Alternatives studied',evidence:'Evidence & limits',speakers:'Who said what',meetings:'Meetings & documents',news:'News & commentary',search:'Search results',sources:'Sources'});
-const evidenceSections = Object.freeze(['local-counts','research','design-criteria','surveys','funding','unresolved','sources']);
+const evidenceSections = Object.freeze(['local-counts','research','design-criteria','surveys','funding','unresolved']);
 const descriptions={sources:'Read the source notes, meeting references, research and image credits for the Colorado Street Bridge project guide.',overview:'An independent guide to Pasadena’s Colorado Street Bridge barrier project, with a decision timeline and links to City records and recordings.',timeline:'Follow the Colorado Street Bridge barrier project’s decisions, planned dates, and what happened next, with links to supporting City records.',alternatives:'Read the local reviews of netting, landscaping, staffing, and cameras for the Colorado Street Bridge.',evidence:'Read the prevention evidence, local surveys, funding records, and their limits for the Colorado Street Bridge project.',meetings:'Find the Colorado Street Bridge project’s meeting records, presentations, minutes, recordings, and preserved City documents.',news:'Read historical reporting, project coverage, interviews, and commentary about the Colorado Street Bridge.',search:'Search the Colorado Street Bridge guide and its sources by name, date or topic. JavaScript is required for search.'};
 const topicDescriptions={netting:'Follow Pasadena’s reviews of horizontal netting, engineering feasibility, and rescue access for the Colorado Street Bridge.',landscaping:'Read the Colorado Street Bridge discussions of trees, cacti, and landscaping, including the local terrain and access limits.',staffing:'Compare the Colorado Street Bridge discussions of patrols, staffing costs, response time, and the limits of continuous coverage.',technology:'Read proposals for cameras, motion detection, and ways to speak remotely with someone in crisis as possible additions to a Colorado Street Bridge barrier.'};
 function pageMetadata({view,arg}) {
@@ -610,6 +611,7 @@ function routeHref(route) {
   if(view==='timeline' && arg==='history' && !query)return base+'#bridge-history-heading';
   if(view==='alternatives' && arg==='gallery' && !query)return base+'#design-gallery-title';
   if(raw==='about')return siteBase+(arg==='corrections'?'#corrections':'#about');
+  if(view==='evidence' && (arg==='sources'||arg==='7'))return siteBase+sourceHelpPath;
   if(view==='evidence' && evidenceSections.includes(arg) && !query)return base+'#'+arg;
   return base+(arg||query?'#'+route:'');
 }
@@ -938,6 +940,7 @@ function remarkExcerpt(remark) {
 function remarkCard(key, person, remark) {
   remark=readableRemark(remark);
   const outcome=outcomeParts(remark), sourceNote=readableSourceNote(remark.basis,remark);
+  const recordsLabel=remark.earlier?'Background and records':'Supporting records';
   return `<article class="remark-card" id="${esc(remark.id)}" tabindex="-1">
     <div class="remark-top"><p class="remark-person">${esc(person.name)}<span class="speaker-role">${esc(speakerRole(person,remark))}</span></p><time class="remark-date" datetime="${esc(remark.sortDate)}">${esc(remark.date)}</time></div>
     <h4>${esc(remark.title)}</h4>
@@ -946,9 +949,13 @@ function remarkCard(key, person, remark) {
     <p>${esc(remark.context)}</p>
     ${remark.meeting ? `<div class="recording-link">${link(remark.recordingLabel||'Open recording · go to '+remark.time,urls[remark.meeting])}${remark.recordingLabel?'':'<span class="approx-label">Approximate start time</span>'}</div>` : '<p class="recording-link">Written source. Open the supporting records below.</p>'}
     ${remark.response?`<p class="remark-response">${esc(remark.response)}</p>`:''}
-    ${remark.earlier?`<details class="earlier-work"><summary>Background</summary><p>${esc(remark.earlier)}</p></details>`:''}
     ${outcome.event?`<p class="remark-followup"><strong>Later</strong> ${esc(outcome.event)}</p>`:''}
-    <details class="exchange-records"><summary>Sources</summary><ul>${remarkLinks(remark)}</ul>${sourceNote?`<p class="source-note">${esc(sourceNote)}</p>`:''}</details>
+    <details class="exchange-records">
+      <summary aria-label="${recordsLabel} for ${esc(remark.title)}">${recordsLabel}</summary>
+      ${remark.earlier?`<p class="earlier-work">${esc(remark.earlier)}</p>`:''}
+      <ul>${remarkLinks(remark)}</ul>
+      ${sourceNote?`<p class="source-note">${esc(sourceNote)}</p>`:''}
+    </details>
   </article>`.replace(/^[\t ]+$/gm,'');
 }
 function speakerEntries(key='all', topic='all', year='all') {
@@ -1179,6 +1186,7 @@ function searchIndex() {
   for (const [key,person] of Object.entries(speakerDirectory)) person.remarks.map(readableRemark).forEach(r=>result.push({type:'Selected remark',title:person.name+' · '+r.title,aliases:[...(speakerNameAliases[key]||[]),...searchDateAliases(r.sortDate)],text:[r.date,r.time,r.body,speakerTopicLabel(r.topic),r.quote,r.context,r.earlier,r.response,outcomeParts(r).event,...remarkSourceLinks(r).flatMap(l=>[l.label,l.time]),readableSourceNote(r.basis,r)].join(' '),metadata:[r.date+(r.time?' · '+r.time:''),r.body,speakerTopicLabel(r.topic)],previewFields:[{label:'Summary',text:r.context},{label:sourceType(r),text:r.quote},{label:'Background',text:r.earlier},{label:'Response',text:r.response},{label:'Later',text:outcomeParts(r).event},{label:'Supporting record',text:remarkSourceLinks(r).flatMap(l=>[l.label,l.time]).filter(Boolean).join(' · ')},{label:'Source note',text:readableSourceNote(r.basis,r)}],route:'speakers/'+key+'/'+r.id}));
   meetingRecords.forEach(m=>result.push({type:'Meeting & documents',title:formatDate(m.date)+' · '+m.body,aliases:searchDateAliases(m.date),text:[m.title,m.kind,m.note,...m.links.flatMap(l=>[l.label,...(preservedFileNames[l.source]||[])])].filter(Boolean).join(' · '),summary:[m.title,m.kind,m.note].filter(Boolean).map(text=>/[.!?]$/.test(text)?text:text+'.').join(' '),metadata:meetingSearchMetadata(m),route:'meetings/'+m.id}));
   newsRecords.forEach(n=>result.push({type:'News & commentary',title:n.publisher+' · '+n.title,aliases:searchDateAliases(n.date),text:[formatDate(n.date),n.kind,newsHeadings[n.id],newsRelevance[n.id],n.note].filter(Boolean).join(' '),route:'news/'+n.id}));
+  result.push({type:'Guide',title:'How to use the sources',text:sourceHelp,route:sourceHelpPath,href:sourceHelpPath});
   result.push({type:'Source collection',title:'Preserved City records',text:'Agendas, minutes, and preserved official records supporting the project history.',route:'meetings/source-folder'});
   for (const [view,html] of [['evidence',evidence()],['overview',overview()]]) {
     // The expanded sections below have their own search records and anchors.
@@ -1309,12 +1317,10 @@ function readRoute() {
 }
 const aboutContact='If I’ve missed a decision, misquoted someone, or overlooked a record, please contact me at';
 function contactView() {
-  return `<section id="about" class="overview-row scroll-focus" tabindex="-1">
-    <h2 id="corrections" class="scroll-focus" tabindex="-1">Questions or corrections</h2>
-    <div class="info-copy" id="sources" tabindex="-1">
-      <p>${aboutContact} <a href="mailto:contact@coloradostreetbridgeproject.com">contact@coloradostreetbridgeproject.com</a>.</p>
-    </div>
-  </section>`;
+  return `<details id="corrections" class="scroll-focus" tabindex="-1">
+          <summary>Questions or corrections</summary>
+          <p>${aboutContact} <a href="mailto:contact@coloradostreetbridgeproject.com">contact@coloradostreetbridgeproject.com</a>.</p>
+        </details>`;
 }
 function forecastComparison(){
   const {anchor:key,title,entries}=GuideData.groups.find(g=>g.slot==='forecasts');
@@ -1345,6 +1351,10 @@ function viewMarkup({view,arg,filter='all',year='all',order='oldest',query=''}) 
 function render(focus=false) {
   const route=readRoute();
   const {view,arg,detail,query,filter,year,anchor}=route;
+  if(view==='evidence' && (anchor==='sources'||arg==='sources'||arg==='7')){
+    location.replace(siteBase+sourceHelpPath);
+    return;
+  }
   if(view==='timeline' && Object.hasOwn(GuideData.timelineMoves,anchor||arg)){
     location.replace(siteBase+GuideData.timelineMoves[anchor||arg]);
     return;
@@ -1355,6 +1365,7 @@ function render(focus=false) {
   }
 
   if(mobileView)mobileView.textContent=sectionLabels[view];
+  document.getElementById('sources')?.setAttribute('aria-current',view==='sources'?'page':'false');
   // A longer section label can wrap. Measure it before scrolling to the target.
   syncHeaderHeight();
   document.querySelectorAll('.view-nav [data-view]').forEach(b=>{
@@ -1444,7 +1455,7 @@ document.querySelector('.view-nav').addEventListener('keydown',e=>{
   const current=e.target.closest('[data-view]');if(!current)return;e.preventDefault();
   let i=views.indexOf(current.dataset.view);i=e.key==='Home'?0:e.key==='End'?views.length-1:(i+(['ArrowRight','ArrowDown'].includes(e.key)?1:-1)+views.length)%views.length;
   navigate(views[i],true,true);
-  const selected=document.getElementById(views[i]==='sources'?'nav-sources':'tab-'+views[i]);
+  const selected=document.getElementById('tab-'+views[i]);
   selected.focus({preventScroll:true});
   selected.scrollIntoView({block:'nearest',inline:'nearest'});
 });
