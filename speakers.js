@@ -24,7 +24,7 @@ const speakers = {
       "quote": null,
       "context": "Melbourn said staff would probably return to the Public Safety Committee in May or June 2024 with public comments.",
       "earlier": "In August 2023, Public Works expected the committee to make a recommendation in January 2024. It expected the Council to approve a design in February 2024.",
-      "response": "Melbourn gave no new date for Council approval. He did not say who changed the schedule or why.",
+      "response": "Melbourn gave no new date for Council approval.",
       "outcome": "The Public Safety Committee reviewed the designs in July 2024.",
       "links": [
         {"label": "August 29 presentation · Schedule on slide 42", "url": "https://www.cityofpasadena.net/public-works/wp-content/uploads/sites/29/2023-08-29-Community-Engagement-Presentation.pdf#page=42"},
@@ -48,7 +48,7 @@ const speakers = {
       "context": "Hawkesworth raised the possibility of redirecting unspent Bridge money to other priorities. He also said the City had made a shortlist for a possible $4.5 million federal earmark in the next budget cycle.",
       "earlier": "The Council had funded the design-phase project. Two approved transfers in 2025 had reduced its budget to $2,874,000. Construction required separate funding.",
       "response": "Public Works Director Greg de Vinck responded that redirecting the remaining money would leave the City without the matching funds needed for the shortlisted application. This exchange discussed a possible reallocation, not an adopted decision to abandon the project.",
-      "outcome": "The records reviewed do not identify April’s federal program or reconcile its $4.5 million with Rep. Chu’s separate $4 million disclosure.",
+      "outcome": "Hawkesworth mentioned $4.5 million in April. Rep. Judy Chu’s published request for fiscal year 2027 listed $4 million for the bridge.",
       "links": [{"label":"de Vinck’s response","source":"v2026","time":"00:09:15"},{"label":"Available-balance sheet","source":"balance2026","page":2},{"label":"Approved budget and transfers","source":"fundingRecords"}],
       "refs": "31, 41", "kind": "Discussion summary",
       "basis": "Summary of the official recording. The speaker and approximate starting time were checked in the earlier April recording review. The shortlist was not a funding award.",
@@ -64,7 +64,7 @@ const speakers = {
       "meeting": "v2026", "time": "00:09:15", "topic": "funding", "quote": null,
       "context": "de Vinck described a shortlisted grant application and said redirecting the Bridge money would leave Pasadena without the required matching funds.",
       "earlier": "Hawkesworth had just raised possible reallocation and described a $4.5 million federal earmark shortlist. The existing project budget covered design-phase work, not a funded construction contract.",
-      "response": "The April available-balance sheet associates project 73324 with $1,336,791 and a note about retaining funds for a match and final design. It does not identify the federal program, establish the required matching amount, or explain how the balance was calculated.",
+      "response": "The April available-balance sheet associates project 73324 with $1,336,791 and a note about retaining funds for a match and final design.",
       "outcome": "The funding-program linkage and project-level balance calculation remain unresolved.",
       "links": [{"label":"Hawkesworth’s preceding discussion","source":"v2026","time":"00:08:10"},{"label":"Available-balance sheet","source":"balance2026","page":2},{"label":"Design and construction explanation","source":"v2026","time":"02:00:24"}],
       "refs": "31", "kind": "Discussion summary",
@@ -98,7 +98,7 @@ const speakers = {
       "meeting": "v2026", "time": "02:00:24", "topic": "funding", "quote": null,
       "context": "Maue said the remaining balance was expected to finish design, not build the permanent barrier. He then gave a construction estimate of roughly $4 million at 02:00:54 and discussed the $4.5 million shortlist at 02:01:11.",
       "earlier": "Cole had asked whether the money left in the project account would deliver a finished barrier. Earlier in the meeting, staff had raised the need to retain matching funds.",
-      "response": "The design balance, construction estimate, and possible federal funding were different amounts at different stages. The reviewed records do not identify April’s federal program or establish that its $4.5 million was the same request as Rep. Chu’s published $4 million request.",
+      "response": "The design balance, construction estimate, and possible federal funding were different amounts at different stages.",
       "outcome": "A later House committee report recommended $1 million, which was not an award or secured construction funding.",
       "links": [{"label":"Cole’s question","source":"v2026","time":"01:59:13"},{"label":"Construction estimate","source":"v2026","time":"02:00:54"},{"label":"Shortlist discussion","source":"v2026","time":"02:01:11"},{"label":"Available-balance sheet","source":"balance2026","page":2}],
       "refs": "31, 34", "kind": "Discussion summary",
@@ -317,7 +317,7 @@ const speakers = {
         "context": "After the discussion of netting and landscaping, Madison said a substantial change in community sentiment would be needed for him to support one of the designs. He had suggested the temporary fence might be preferable.",
         "earlier": "Staff had explained the prior alternatives work and site-specific constraints. The new design cycle had brought three concepts.",
         "response": "Olmos proposed completing commission review, presenting survey results, and returning with additional information about netting and other questions.",
-        "outcome": "This was an explicit statement about the presented designs. It does not establish that Madison rejected every research finding discussed at the meeting.",
+        "outcome": "This was an explicit statement about the presented designs.",
         "links": [
           {
             "label": "Preceding alternatives exchange",
@@ -506,7 +506,7 @@ const speakers = {
         "context": "Madison proposed more than one layer of netting with ground cover. After hearing about cost and engineering complexity, he said his question concerned effectiveness and whether the idea had been considered.",
         "earlier": "The committee had received the site-specific review of a horizontal net and Fire’s rescue concerns. Earlier landscaping findings did not evaluate this exact layered configuration.",
         "response": "Markarian described the added structural reach. The architect described cost, appearance, and engineering complexity and said the concept was not impossible.",
-        "outcome": "The exchange supplied further design information but did not establish a feasible or approved system. No permanent design was sent to the full Council.",
+        "outcome": "No permanent design was sent to the full Council.",
         "links": [
           {
             "label": "Question about layers",
@@ -904,7 +904,7 @@ const speakers = {
         "quote": "get this right",
         "context": "Hampton said the temporary structure was working and continued considering alternatives for a permanent approach. His proposal for around-the-clock staffing followed at 01:26:44.",
         "outcome": "Mermell responded that staffing had been considered and was not feasible as a replacement. Further examination of a complementary staffing role remained in the discussion.",
-        "basis": "Quoted phrase and locator retained in the reviewed source note. The phrase alone does not establish that the requested consideration was redundant.",
+        "basis": "Quoted phrase and locator retained in the reviewed source note.",
         "refs": "11",
         "topic": "design",
         "earlier": "The meeting followed commission review and full-scale mockups. Staff had also developed an enclosure concept in response to earlier direction.",
@@ -1097,7 +1097,7 @@ const speakers = {
         "context": "After Fire described the limits of its rescue cushion, Hampton asked whether equipment rated for a greater height existed.",
         "earlier": "Fire had said its cushion was rated for roughly 100 feet, while portions of the bridge reached roughly 150 feet, with positioning constraints below.",
         "response": "Fire did not know whether a higher-capacity cushion was available and agreed to investigate.",
-        "outcome": "This was a question the City had not already answered. A May 2026 presentation listed a rescue cushion without a capacity rating, so it did not resolve the question.",
+        "outcome": "A May 2026 presentation listed a rescue cushion without a capacity rating.",
         "links": [
           {
             "label": "Initial cushion question and Fire response",
@@ -1311,7 +1311,7 @@ const speakers = {
         "context": "Jones asked whether any expert or task-force participant was recommending horizontal netting.",
         "earlier": "The July meeting had presented the expanded engineering and rescue review. Fire had explained why it could not recommend a net from a public-safety standpoint.",
         "response": "Markarian answered that horizontal netting was unanimously not recommended.",
-        "outcome": "Jones accepted that clarification in the exchange and expressed support for pursuing one of the two remaining designs. This does not establish that nets are ineffective at other bridges.",
+        "outcome": "Jones accepted that clarification in the exchange and expressed support for pursuing one of the two remaining designs.",
         "links": [
           {
             "label": "Fire’s recommendation",

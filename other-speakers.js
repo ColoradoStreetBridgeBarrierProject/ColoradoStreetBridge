@@ -122,7 +122,7 @@ const otherSpeakers = {
         "quote": "I’m having a problem too with all three of these solutions",
         "context": "Delgado said she was having a problem with all three solutions and discussed their materials, appearance, and relationship to the bridge.",
         "earlier": "The replacement design team had developed three concepts through the 2023 review process. The Council’s original safety direction remained separate from design approval.",
-        "response": "Her objection concerned the presented solutions. It does not establish rejection of every finding about suicide prevention.",
+        "response": "Her objection concerned the presented solutions.",
         "outcome": "The Design Commission reached no consensus. The project returned to further review rather than receiving a final design approval.",
         "links": [
           {
@@ -191,7 +191,7 @@ const otherSpeakers = {
         "quote": "get it right",
         "context": "Kennedy’s preceding discussion, beginning at 01:39:01, raised liability and intervention concerns about staffing. He acknowledged the effort to save lives while questioning how personnel could safely intervene.",
         "outcome": "He called for another round of consideration. Earlier in the meeting, he had been ready to move away from his enclosure concept and narrow the field to vertical-barrier options.",
-        "basis": "Quoted phrase and approximate locator retained in the reviewed source note. These selected remarks do not identify a private motive or measure how much delay any individual caused.",
+        "basis": "Quoted phrase and approximate locator retained in the reviewed source note.",
         "refs": "9, 11",
         "sortDate": "2021-08-18",
         "body": "Public Safety Committee",
@@ -839,7 +839,7 @@ const otherSpeakers = {
         "context": "Olmos proposed continuing the planned meetings and returning with survey results, responses to the committee’s questions, and Public Health and other expert input.",
         "earlier": "The committee had discussed the three designs, previously studied alternatives, staffing, and the interpretation of suicide-prevention research.",
         "response": "Jones had supported continuing the commission reviews and survey. Olmos’s closing proposal collected those next steps into a return plan.",
-        "outcome": "The record shows a stated plan for further work. It does not establish that a permanent design was approved or that all later milestones were completed.",
+        "outcome": "The record shows a stated plan for further work.",
         "links": [
           {
             "label": "Question about continuing or pausing",
@@ -1024,7 +1024,7 @@ const otherSpeakers = {
         "context": "Augustin discussed the safety of the person in crisis and responding crews, access to a net, the use of two ladder trucks, extended operations, and training requirements.",
         "earlier": "The City had consulted about netting and developed a preliminary local engineering assessment.",
         "response": "At approximately 00:35:48, he said he could not recommend horizontal netting from a public-safety standpoint.",
-        "outcome": "The recommendation was about local rescue operations. It does not establish that nets are universally ineffective or that all engineering questions had been resolved.",
+        "outcome": "The recommendation was about local rescue operations.",
         "links": [
           {
             "label": "Fire’s recommendation",
@@ -1087,7 +1087,7 @@ const otherSpeakers = {
         "context": "Augustin described a roughly 100-foot cushion rating, bridge portions reaching roughly 150 feet, and constraints on positioning equipment below the bridge.",
         "earlier": "Hampton had returned to below-bridge measures after the netting and rescue presentation.",
         "response": "Hampton then asked whether higher-capacity equipment existed. Fire did not know and agreed to investigate.",
-        "outcome": "The reviewed record does not establish that a higher-capacity cushion was acquired. The May 2026 Fire equipment list names a cushion but supplies no rating.",
+        "outcome": "The May 2026 Fire equipment list names a cushion but supplies no rating.",
         "links": [
           {
             "label": "Higher-capacity question",

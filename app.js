@@ -38,7 +38,6 @@ const urls = {
   balance2026: 'https://www.cityofpasadena.net/commissions/wp-content/uploads/sites/31/2026-04-20-Finance-Committee-and-or-City-Council-Agenda-Supplemental-Correspondence-Item-1-FY26-CIP-Available-Balance.pdf',
   project: 'https://www.cityofpasadena.net/public-works/engineering-and-construction/construction/colorado-street-bridge/',
   rfp: 'https://www.cityofpasadena.net/city-manager/wp-content/uploads/sites/2/2023-02-09-CM-Weekly-Newsletter.pdf#page=2',
-  hemmer: 'https://doi.org/10.1371/journal.pone.0169625',
   review: 'https://www.cochrane.org/evidence/CD013543_means-restriction-prevent-suicide-jumping',
   too: 'https://doi.org/10.1017/S0033291725100792',
   clifton: 'https://academic.oup.com/eurpub/article/21/2/204/498489',
@@ -167,7 +166,7 @@ const topics = {
       {date:'Jul 2024',title:'Gordo asks about speaking to someone on the bridge',text:'Mayor Victor Gordo asked whether someone watching the video could speak to a person on the bridge in real time. He said, “I’d ask the experts to look at that technology.”',
         note:'Kris Markarian of Public Works questioned how well technology alone would protect people. Staff also raised concerns about privacy and the ongoing cost of monitoring the cameras.',refs:'16, 18',remarks:['gordo-remote-intervention']}
     ],
-    limit:'The records describe a proposal. They do not say who would monitor the cameras, who would respond or how the City would pay for the service.',limitPage:19,limitRefs:'16, 18, 20'
+    limit:'Hampton proposed live monitoring alongside vertical mesh. Staff raised concerns about privacy and the cost of monitoring.',limitPage:19,limitRefs:'16, 18, 20'
   }
 };
 
@@ -229,7 +228,7 @@ const projectTimeline = [
     result:'The return came after the original September 2023 target but within the later year-end forecast. Commission reviews and a survey continued. No permanent design was selected.',page:13,refs:'13–15',links:[['Public Safety · November 15, 2023 · Concepts',urls.p2023],['February 2023 forecast · PDF p. 2',urls.rfp],['Meeting recording · November 15, 2023',urls.v2023]]},
   {
     id:'2023-12-05',date:'Dec 2023',title:'The schedule changes',
-    text:'In August 2023, Public Works expected the Public Safety Committee to recommend a design in January 2024. Staff expected City Council approval in February. On December 5, Hayden Melbourn, a principal engineer with Public Works, spoke to the Historic Preservation Commission. He said staff would probably return to the committee in May or June 2024 with public comments. He gave no new date for Council approval. He did not say who changed the schedule or why.',
+    text:'In August 2023, Public Works expected the Public Safety Committee to recommend a design in January 2024. Staff expected City Council approval in February. On December 5, Hayden Melbourn, a principal engineer with Public Works, spoke to the Historic Preservation Commission. He said staff would probably return to the committee in May or June 2024 with public comments. He gave no new date for Council approval.',
     links:[
       ['December 5 recording · Forecast starts at 24:21',urls.dec2023Forecast],
       ['August 29 presentation · Schedule on slide 42',august2023Schedule]
@@ -254,7 +253,7 @@ const projectTimeline = [
 ];
 
 // Explicit IDs keep every published numeric timeline URL stable after future insertions.
-projectTimeline.splice(4,0,{"id":"2020-02-03","date":"Feb 2020","title":"The committee reviews four options","text":"On February 3, the Public Safety Committee reviewed straight mesh, pickets, curved mesh and a hybrid design. Members wanted residents to see full-size models on the bridge. The pandemic delayed the planned March installation.","discussion":[["Councilmember John Kennedy asked what it would cost to add a roof to the barrier. The committee requested a fuller comparison before the Council considered the idea.",["add a roof","kennedy-enclosure"]]],"result":"The minutes record that the committee received and filed the information. The March–May dates were forecasts, not completed approvals.","page":8,"refs":"10","note":"The presentation ranked curved mesh first on slide 30. It did not identify the final mesh type. Slide 31 showed the proposed schedule. The minutes on pages 2–3 record Kennedy’s request and the committee’s decision to receive and file the report.",links:[['February 2020 presentation · Schedule · Slide 31',urls.p2020+'#page=31'],['Preserved February 2020 minutes · PDF',urls.minutes20200203],['Preserved February 2020 agenda packet · PDF',urls.agenda20200203],['September 2022 report · PDF p. 2',urls.r2022+'#page=2']]});
+projectTimeline.splice(4,0,{"id":"2020-02-03","date":"Feb 2020","title":"The committee reviews four options","text":"On February 3, the Public Safety Committee reviewed straight mesh, pickets, curved mesh and a hybrid design. Members wanted residents to see full-size models on the bridge. The pandemic delayed the planned March installation.","discussion":[["Councilmember John Kennedy asked what it would cost to add a roof to the barrier. The committee requested a fuller comparison before the Council considered the idea.",["add a roof","kennedy-enclosure"]]],"result":"The minutes record that the committee received and filed the information. The March–May dates were forecasts, not completed approvals.","page":8,"refs":"10","note":"The presentation ranked curved mesh first on slide 30. Slide 31 showed the proposed schedule. The minutes on pages 2–3 record Kennedy’s request and the committee’s decision to receive and file the report.",links:[['February 2020 presentation · Schedule · Slide 31',urls.p2020+'#page=31'],['Preserved February 2020 minutes · PDF',urls.minutes20200203],['Preserved February 2020 agenda packet · PDF',urls.agenda20200203],['September 2022 report · PDF p. 2',urls.r2022+'#page=2']]});
 
 const timeline = [...earlyTimeline, ...projectTimeline];
 // Keep one shortcut for the early years and a native jump target for each project year.
@@ -462,7 +461,7 @@ const designStatuses = Object.freeze({
   'canted-webmesh':'Listed as eliminated in the July 2024 review'
 });
 const designIllustrations=[
-['temporary-fence','Temporary chain-link fence',6,1389,525,'Photograph looking along the bridge roadway, with chain-link fencing on both sides.','The presentation does not say when the photograph was taken.'],
+['temporary-fence','Temporary chain-link fence',6,1389,525,'Photograph looking along the bridge roadway, with chain-link fencing on both sides.','Undated photograph.'],
 ['metal-pickets','Metal picket concept',12,734,820,'City concept rendering with closely spaced vertical metal pickets beside the bridge lamps.','The metal pickets are closely spaced upright bars.'],
 ['vertical-webmesh','Vertical webmesh concept',13,734,820,'City concept rendering with upright posts supporting fine mesh along the balustrade.','Upright posts support the vertical mesh.'],
 ['canted-webmesh','Canted webmesh concept',14,734,820,'City concept rendering with angled posts supporting mesh over the edge of the sidewalk.','Angled posts support the mesh. The summary of commission feedback on slide 16 says this option was eliminated.']
@@ -547,41 +546,35 @@ function alternatives(key){
 
 function localCounts(){return `<section class="evidence-section" id="local-counts" tabindex="-1"><h2 id="counts-title">What do the Pasadena records show?</h2>
 <article data-evidence-id="9" data-search-title="Local death counts and gaps in the record" aria-labelledby="counts-title" class="feature-card wide">
-<p>The records do not give a complete total for deaths at the bridge since the temporary fence went up. Police recorded two deaths by suicide in 2016 and ten in 2017. Pasadena fenced the seating areas in 2017 and extended the fence in September 2018. The annual counts for 2017 and 2018 each include months before and after the work.</p>
 <p>The police table ends on June 13, 2021. Police Lieutenant Brad May later gave counts for 2022 and part of 2023. The records reviewed give no counts for 2024 through 2026.</p>
+<p>Police recorded two deaths by suicide in 2016 and ten in 2017. Pasadena fenced the seating areas in 2017 and extended the fence in September 2018. The annual counts for 2017 and 2018 each include months before and after the work.</p>
 <table class="local-counts-table"><caption>Police Department table presented August 18, 2021</caption><thead><tr><th scope="col">Year or period</th><th scope="col">Deaths</th></tr></thead><tbody><tr><th scope="row">2015</th><td>4</td></tr><tr><th scope="row">2016</th><td>2</td></tr><tr><th scope="row">2017</th><td>10</td></tr><tr><th scope="row">2018</th><td>4</td></tr><tr><th scope="row">2019</th><td>1</td></tr><tr><th scope="row">2020</th><td>0</td></tr><tr><th scope="row">2021 through June 13 only</th><td>1</td></tr></tbody></table>
 <p class="quiet">The table covers January 1, 2015 through June 13, 2021. Its last row is not a full-year 2021 count.</p>
-<p>The ${link('September 2018 Public Works report',urls.fenceReport2018+'#page=1')} lists nine deaths in 2017. The later police table lists ten. The records don’t explain the difference. This guide uses the police count. <a href="${esc(siteBase)}sources/#csb-source-3">See both accounts in Source 3</a>.</p>
+<p>The ${link('September 2018 Public Works report',urls.fenceReport2018+'#page=1')} lists nine deaths in 2017. The later police table lists ten. This guide uses the police count. <a href="${esc(siteBase)}sources/#csb-source-3">See both accounts in Source 3</a>.</p>
 <p>${link('2021 staff report · Police tables · p. 2',urls.r2021+'#page=2')} ${link('Transcribed death and incident tables',urls.transcriptions+'#police-2021')}</p>
 <table class="local-counts-table"><caption>Counts reported to the Public Safety Committee on November 15, 2023</caption><thead><tr><th scope="col">Year or period reported</th><th scope="col">Deaths reported</th></tr></thead><tbody><tr><th scope="row">2022</th><td>4</td></tr><tr><th scope="row">2023 as of the November 15 meeting</th><td>2</td></tr></tbody></table>
-<p>May distinguished deaths from attempts. Public Works Director Tony Olmos repeated the figures later in the meeting and confirmed they referred to the bridge.</p><p>${link('May’s oral update · Open the recording, then skip to 00:25:22',urls.v2023)} ${link('Olmos’s clarification · Open the recording, then skip to 00:56:12',urls.v2023)}</p>
-<p class="quiet">The figures and approximate times were checked against the official recording. Adding the report’s separate incident categories to the death counts would give a misleading total.</p></article>${extras('local-counts')}</section>`;}
+<p>May distinguished deaths from attempts. Public Works Director Tony Olmos repeated the figures later in the meeting and confirmed they referred to the bridge.</p><p>${link('May’s oral update · Open the recording, then skip to 00:25:22',urls.v2023)} ${link('Olmos’s clarification · Open the recording, then skip to 00:56:12',urls.v2023)}</p></article></section>`;}
 
 function evidence(){return head('04','What does the evidence tell us?','Compare local records with research on how barriers can help.')+`
-  <nav class="section-jumps evidence-jumps" aria-label="On this page"><a href="${esc(routeHref('evidence/local-counts'))}" data-route="evidence/local-counts">Local death counts</a><a href="${esc(routeHref('evidence/research'))}" data-route="evidence/research">Research findings</a><a href="${esc(routeHref('evidence/design-criteria'))}" data-route="evidence/design-criteria">Design questions</a></nav>
+  <nav class="section-jumps evidence-jumps" aria-label="On this page"><a href="${esc(routeHref('evidence/local-counts'))}" data-route="evidence/local-counts">Local death counts</a><a href="${esc(routeHref('evidence/research'))}" data-route="evidence/research">Research findings</a><a href="${esc(routeHref('evidence/design-criteria'))}" data-route="evidence/design-criteria">Barrier height</a></nav>
   <div class="evidence-copy">${localCounts()}
 <section class="evidence-section" id="research" tabindex="-1"><h2 id="research-title">How can a barrier help?</h2>
 <article data-evidence-id="1" data-search-title="How can a barrier help?" aria-labelledby="research-title" class="feature-card lead">
-<p>At England’s Clifton Suspension Bridge, staff said they had more time to reach people after the barriers went up. Fewer people died even though the number of incidents didn’t fall.</p>
-<p>The bridge also had cameras and patrols. The study couldn’t tell how much of a difference the extra time made on its own. Other studies give no single duration for a crisis that applies to everyone.</p>
+<p>At England’s Clifton Suspension Bridge, staff said they had more time to reach people after the barriers went up. Fewer people died even though the number of incidents didn’t fall. The bridge also had cameras and patrols.</p>
 ${citations(18,'19, 29',[['Bennewith, Nowers & Gunnell · 2011 · European Journal of Public Health',urls.clifton],['2024 presentation · p. 43',urls.p2024+'#page=43']])}</article>
 <article data-evidence-id="2" class="feature-card"><h3>Would deaths move elsewhere?</h3>
 <p>After Toronto put up a barrier at the <a href="${esc(siteBase)}sources/#csb-source-30">Bloor Viaduct</a>, deaths by suicide at bridges fell across the city. The length of the study mattered. When researchers followed the trend for 17 years, they found no clear rebound.</p>
 <p>A 2025 review of several studies found no clear increase at other sites. Overall, fewer people died by the same method. When the researchers counted deaths by all methods together, they found no clear decrease. They also had limited data for some sites.</p>
 ${citations(32,'30',[['Bloor Viaduct follow-up · 2025','https://pmc.ncbi.nlm.nih.gov/articles/PMC11562882/'],['2025 review',urls.too]])}</article>${extras('research')}</section>
-<section class="evidence-section" id="design-criteria" tabindex="-1"><h2 id="design-criteria-title">Can research tell Pasadena which design to choose?</h2>
-<article data-evidence-id="3" data-search-title="Choosing a design for Pasadena" aria-labelledby="design-criteria-title" class="feature-card">
-<p>The Swiss study Pasadena cited found no statistically significant difference between nets and vertical barriers. That doesn’t prove they work equally well. The researchers found larger reductions in deaths where protection covered the entire site.</p>
-<p>Pasadena also considered how each design would look, how crews could build it and how it might affect emergency responders. In 2024, engineers still had questions about using netting at this bridge.</p>
-${citations(26,'5, 16–17',[['Swiss study',urls.hemmer],['Preliminary assessment · p. 37',urls.p2024+'#page=37']])}</article>
-<article data-evidence-id="0" class="feature-card wide"><h3>Height depends on the measurement point</h3><p>In April 2018, the task force recommended a minimum height of 7 feet 6 inches above the highest foothold. The City FAQ, checked ${formatDate(reviewDates.heightFAQ)}, describes a range of 8 to 11 feet above the nearest toehold. It says the designs the City presented use 10 feet.</p>
-<p>Both measurements start at a place where someone could put a foot. The wording and dates differ. These records alone don’t tell us whether the City formally changed the height requirement.</p><p>${link('Public Safety · April 18, 2018 · Presentation · PDF p. 34',urls.p2018+'#page=34')} ${link('City height FAQ',urls.project)}</p></article></section>
+<section class="evidence-section" id="design-criteria" tabindex="-1"><h2 id="design-criteria-title">Height depends on the measurement point</h2>
+<article data-evidence-id="0" data-search-title="Height depends on the measurement point" aria-labelledby="design-criteria-title" class="feature-card wide"><p>In April 2018, the task force recommended a minimum height of 7 feet 6 inches above the highest foothold. The City FAQ, checked ${formatDate(reviewDates.heightFAQ)}, describes a range of 8 to 11 feet above the nearest toehold. It says the designs the City presented use 10 feet.</p>
+<p>Both measurements start at a place where someone could put a foot.</p><p>${link('Public Safety · April 18, 2018 · Presentation · PDF p. 34',urls.p2018+'#page=34')} ${link('City height FAQ',urls.project)}</p></article></section>
 </div>`;}
 
 function surveysView(){
   return head('','What did people say in the surveys?','Pasadena asked for feedback on barrier designs in 2021 and again in 2023–2024.')+`
 <div class="evidence-copy"><section class="evidence-section" id="surveys" aria-labelledby="view-heading">
-<p id="survey-limits">Both surveys were voluntary. The results reflect the views of those who replied. The questions changed between surveys, so the results can’t tell us whether public opinion changed.</p>
+<p id="survey-limits">Both surveys were voluntary. The results reflect the views of those who replied. The two surveys asked different questions.</p>
 <article data-evidence-id="8" data-search-title="2021 survey results" aria-labelledby="survey-2021-title" aria-describedby="survey-limits" class="feature-card wide">
 <h2 id="survey-2021-title"><span id="surveys/8" class="route-anchor">2021 survey results</span></h2>
 <p>From March 4 to May 31, 2021, the City received 2,268 responses. Of the 1,038 people who ranked the designs, 462 (44.5%) put Option B first. That design curved inward along the entire bridge.</p>
@@ -592,7 +585,7 @@ function surveysView(){
 <p>On April 20, 2021, the Historic Preservation Commission voted to recommend Option B with changes. Eight members voted in favor, none voted against and one was absent. The commission’s role was advisory.</p>
 ${citations(9,'9',[['Public Safety · August 18, 2021 · Survey · PDF p. 3',urls.r2021+'#page=3'],['Historic Preservation · April 20, 2021 · Minutes · PDF p. 2',urls.hpc2021],['Survey table',urls.transcriptions+'#survey-2021']])}${extras('surveys','rankings-and-comments-2021')}</article>
 <article data-evidence-id="4" data-search-title="2024 survey results" class="feature-card" aria-labelledby="survey-2024-title" aria-describedby="survey-limits"><h2 id="survey-2024-title"><span id="surveys/4" class="route-anchor">2024 survey results</span></h2>
-<p>From October 27, 2023 to February 29, 2024, the City received 678 responses. The records don’t say how many people answered each question.</p>
+<p>From October 27, 2023 to February 29, 2024, the City received 678 responses.</p>
 <p>Among those who answered whether the bridge needed a vertical barrier, 57% said no and 43% said yes. Asked whether one would help prevent suicides, 40% said yes, 33% said no and 27% were unsure.</p>
 <p>Some people skipped the design ranking. Metal pickets ranked first for material and design. The City reported 81% support for added lighting. Separately, the Historic Preservation Commission unanimously supported lighting under the bridge railing.</p>
 <p>${link('Public Safety · July 17, 2024 · Survey summary · PDF p. 18',urls.p2024+'#page=18')} ${link('Survey charts · PDF p. 19',urls.p2024+'#page=19')} ${link('Commission feedback · PDF p. 16',urls.p2024+'#page=16')}</p>${extras('surveys','survey-education-july-2024')}</article></section></div>`;
@@ -607,14 +600,14 @@ function budgetView(){
   <div><span class="context">Spending through ${formatDate(financePeriod)}</span> <b>$1,475,508</b> <span>The report through September 30, 2026, showed the same budget and spending totals for project 73324.</span></div>
   <div><span class="context">Target for the design phase</span> <b>December 31, 2027</b> <span>The November 10, 2026 Finance Committee packet lists the project as “Planning.” Staff still needed direction on a design. The report gives no presentation dates or construction start date.</span></div>
 </div>
-<p>Pasadena used part of the design budget for temporary fencing, full-size models and public outreach. The spending total alone doesn’t show how much of the remaining money the City has already committed.</p>
+<p>Pasadena used part of the design budget for temporary fencing, full-size models and public outreach.</p>
 <h2>How much would construction cost?</h2>
-<p>In April 2026, City Engineer Brent Maue estimated it would cost about $4 million to build the barrier. That estimate covered construction alone. The City’s 2021 estimate of $4 million to $6 million also included finishing the design. We can’t tell from those estimates whether construction costs fell.</p>
+<p>In April 2026, City Engineer Brent Maue estimated it would cost about $4 million to build the barrier. That estimate covered construction alone. The City’s 2021 estimate of $4 million to $6 million also included finishing the design.</p>
 <div class="evidence-links">${link('Year-end report through June 30, 2026 · PDF p. 184',urls.q426)}${link('First-quarter report through September 30, 2026 · PDF p. 77',urls.q127)}${link('April 2026 Finance recording',urls.v2026)}</div>
 <details class="funding-detail"><summary>Budget details and supporting records</summary>
 ${extras('spending')}
 <p class="budget-plan">The ${link("adopted FY 2027–2031 capital plan · project 73324 · PDF p. 10",urls.cip2027)} carries the reduced budget forward with no new appropriation. It lists $774,000 from the General Fund, $100,000 in Gas Tax funding and $2 million under ARPA. The plan says design and environmental work will continue in fiscal year 2027.</p>
-<p class="quiet">In May 2023, Council assigned the General Fund to cover unpaid ARPA commitments. The federal reports give no spending figure for this bridge. The City’s records do not establish how much is currently available after outstanding commitments. <a href="${esc(siteBase)}sources/#csb-source-41">Funding records in Source 41</a>.</p><p><a class="source-link" href="https://www.cityofpasadena.net/public-works/wp-content/uploads/sites/29/04-Streets-and-Streetscapes-2.pdf#page=8" target="_blank" rel="noopener noreferrer">FY2023 adopted capital budget, project 73324, PDF p. 8</a> <a class="source-link" href="https://ww2.cityofpasadena.net/2025%20Agendas/Jun_09_25/AR%203.pdf#page=2" target="_blank" rel="noopener noreferrer">June 9, 2025 staff report, p. 2</a> <a class="source-link" href="https://ww2.cityofpasadena.net/2025%20Agendas/CC%20MINUTES/2025%2006%2009%20CC%20MIN.pdf#page=4" target="_blank" rel="noopener noreferrer">June 9 approved Council minutes, pp. 4 and 6</a> <a class="source-link" href="https://ww2.cityofpasadena.net/2025%20Agendas/Jul_21_25/AR%2014.pdf#page=2" target="_blank" rel="noopener noreferrer">July 21, 2025 staff report, pp. 2–4</a> <a class="source-link" href="https://ww2.cityofpasadena.net/2025%20Agendas/CC%20MINUTES/2025%2007%2021%20CC%20MIN.pdf#page=8" target="_blank" rel="noopener noreferrer">July 21 approved Council minutes, pp. 8–9 and 12</a></p><p class="quiet">${link("City project page",urls.project)} · Checked ${formatDate(reviewDates.projectPage)}.</p><p class="quiet">Financial activity through ${formatDate(financePeriod)}. Source row checked ${formatDate(reviewDates.financeRow)}.</p>${citations(20,'41',[['Finance & Audit · August 24, 2026 · PDF p. 184 excerpt',urls.financeExcerpt],['Public Safety · August 18, 2021 · Fiscal section · PDF p. 5',urls.r2021+'#page=5'],['Checked financial table',urls.transcriptions+'#finance-2026']])}</details></article>${extras('funding')}</section>
+<p class="quiet">In May 2023, Council assigned the General Fund to cover unpaid ARPA commitments. The federal reports give no spending figure for this bridge. <a href="${esc(siteBase)}sources/#csb-source-41">Funding records in Source 41</a>.</p><p><a class="source-link" href="https://www.cityofpasadena.net/public-works/wp-content/uploads/sites/29/04-Streets-and-Streetscapes-2.pdf#page=8" target="_blank" rel="noopener noreferrer">FY2023 adopted capital budget, project 73324, PDF p. 8</a> <a class="source-link" href="https://ww2.cityofpasadena.net/2025%20Agendas/Jun_09_25/AR%203.pdf#page=2" target="_blank" rel="noopener noreferrer">June 9, 2025 staff report, p. 2</a> <a class="source-link" href="https://ww2.cityofpasadena.net/2025%20Agendas/CC%20MINUTES/2025%2006%2009%20CC%20MIN.pdf#page=4" target="_blank" rel="noopener noreferrer">June 9 approved Council minutes, pp. 4 and 6</a> <a class="source-link" href="https://ww2.cityofpasadena.net/2025%20Agendas/Jul_21_25/AR%2014.pdf#page=2" target="_blank" rel="noopener noreferrer">July 21, 2025 staff report, pp. 2–4</a> <a class="source-link" href="https://ww2.cityofpasadena.net/2025%20Agendas/CC%20MINUTES/2025%2007%2021%20CC%20MIN.pdf#page=8" target="_blank" rel="noopener noreferrer">July 21 approved Council minutes, pp. 8–9 and 12</a></p><p class="quiet">${link("City project page",urls.project)} · Checked ${formatDate(reviewDates.projectPage)}.</p><p class="quiet">Financial activity through ${formatDate(financePeriod)}. Source row checked ${formatDate(reviewDates.financeRow)}.</p>${citations(20,'41',[['Finance & Audit · August 24, 2026 · PDF p. 184 excerpt',urls.financeExcerpt],['Public Safety · August 18, 2021 · Fiscal section · PDF p. 5',urls.r2021+'#page=5'],['Checked financial table',urls.transcriptions+'#finance-2026']])}</details></article>${extras('funding')}</section>
 </div>`;}
 
 
@@ -837,13 +830,12 @@ const datedFollowups = {
   'madison-staffing-2021':'first', 'madison-health-expertise':'all',
   'kennedy-enclosure':'first', 'markarian-staffing':'all',
   'olmos-health':'all', 'mossman-preservation':'all',
-  'hampton-cushion':'last', 'augustin-cushion':'last'
+  'hampton-cushion':'all', 'augustin-cushion':'all'
 };
 function outcomeParts(remark) {
   const mode=datedFollowups[remark.id], text=remark.outcome, split=text.indexOf('. ')+2;
   if(mode==='all')return {event:text,note:''};
   if(mode==='first')return {event:text.slice(0,split).trimEnd(),note:text.slice(split)};
-  if(mode==='last')return {event:text.slice(split),note:text.slice(0,split).trimEnd()};
   return {event:'',note:text};
 }
 // Roles for the represented meetings; the selector spans both offices.
@@ -937,7 +929,7 @@ const remarkCopyEdits=Object.freeze({
   },
   "devinck-matching-funds": {
     "earlier": "Hawkesworth had just raised possible reallocation and described a $4.5 million federal earmark shortlist.",
-    "response": "The April available-balance sheet associates project 73324 with $1,336,791 and a note about retaining funds for a match and final design. The sheet gives no program name, matching amount, or calculation of the balance."
+    "response": "The April available-balance sheet associates project 73324 with $1,336,791 and a note about retaining funds for a match and final design."
   },
   "cole-spending-and-completion": {
     "earlier": "The meeting’s earlier discussion had addressed possible reallocation and matching funds. The design-phase account also covered earlier fencing, maintenance, mockups, environmental assessment, and outreach.",
@@ -945,7 +937,7 @@ const remarkCopyEdits=Object.freeze({
   },
   "maue-design-not-construction": {
     "context": "Maue said the remaining balance was expected to finish design. He then gave a construction estimate of roughly $4 million at 02:00:54 and discussed the $4.5 million shortlist at 02:01:11.",
-    "response": "April’s federal program remains unidentified. Its relationship to Rep. Chu’s published $4 million request is unresolved."
+    "response": "Rep. Judy Chu’s published request for fiscal year 2027 listed $4 million for the bridge."
   },
   "masuda-access": {
     "title": "Could the City close the bridge to pedestrians?",
@@ -1455,7 +1447,7 @@ const searchQuestions = Object.freeze([
   {queries:['why did they extend the fence','why did the city extend the fence','emergency order'],routes:['timeline/2']},
   {queries:['delay','delays','project delays','why so long','why is it taking so long','why has it taken so long','why is the temporary fence still up','why is the fence still there','why is the temporary fence still there',"why haven't they finished",'why have they not finished',"why isn't it finished",'why is it not finished'],routes:['overview/0','timeline/#delays-design-and-funding']},
   {queries:['displacement','displacement effect','move elsewhere','would deaths move elsewhere','do deaths move elsewhere','will people just go somewhere else','they will go somewhere else','substitution'],routes:['evidence/2'],relatedQuery:'displacement'},
-  {queries:['do barriers work','do suicide barriers work','does a barrier work','do fences work','barrier effectiveness','barriers effectiveness','why would a barrier help','means restriction','does fencing save lives'],routes:['evidence/1','evidence/2','evidence/3']},
+  {queries:['do barriers work','do suicide barriers work','does a barrier work','do fences work','barrier effectiveness','barriers effectiveness','why would a barrier help','means restriction','does fencing save lives'],routes:['evidence/1','evidence/2']},
   {queries:['where did the money go','money spent','how much has been spent','who is paying','how much did this cost','how much does it cost','how much will it cost','what is the cost','how much has it cost','who is paying for this','who is paying for it','who pays for this','where is the money coming from','how much money','how much has pasadena spent'],routes:['budget/6'],relatedQuery:'funding'},
   {queries:['current status','what happens next','when will it be finished','when will the fence come down','when are they taking the fence down','when is the fence coming down','when will the project be finished','when will it be done','what is the current status','what is next','when will construction start','when will construction begin','when does construction begin','when does construction start','when will the construction start','when will the barrier be built','when will the next meeting be','when is the next meeting','what is the schedule'],routes:['overview/0','timeline/#schedule-forecasts'],showStatus:true},
   {queries:['who decides','who decides what','who approves the design','who is responsible','who is in charge'],routes:['timeline/who-decides']},

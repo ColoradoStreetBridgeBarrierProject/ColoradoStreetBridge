@@ -483,7 +483,7 @@ const meetingRecords = [
         "url": "https://ww2.cityofpasadena.net/2023%20Agendas/Sep_11_23/2023%2009%2011%20CC%20MIN.pdf#page=5"
       }
     ],
-    "note": "The Council raised the contract limit from $74,900 to $138,100. The increase covered $43,200 in additional services and a $20,000 contingency. The amendment does not show how much the City paid.",
+    "note": "The Council raised the contract limit from $74,900 to $138,100. The increase covered $43,200 in additional services and a $20,000 contingency.",
     "kind": "Design contract"
   },
   {
@@ -553,7 +553,7 @@ const meetingRecords = [
         "url": "https://www.cityofpasadena.net/commissions/wp-content/uploads/sites/31/2023-12-05-Historic-Preservation-Commission-Minutes.pdf"
       }
     ],
-    "note": "Hayden Melbourn, a principal engineer with Public Works, said staff would probably return to the Public Safety Committee in May or June 2024 with public comments. He gave no date for Council approval. He did not say who changed the schedule or why.",
+    "note": "Hayden Melbourn, a principal engineer with Public Works, said staff would probably return to the Public Safety Committee in May or June 2024 with public comments. He gave no date for Council approval.",
     "kind": "Project meeting"
   },
   {
@@ -709,7 +709,7 @@ const meetingRecords = [
         "url": "https://www.cityofpasadena.net/commissions/wp-content/uploads/sites/31/2026-04-20-Finance-Committee-and-or-City-Council-Agenda-Supplemental-Correspondence-Item-1-FY26-CIP-Available-Balance.pdf#page=2"
       }
     ],
-    "note": "Relevant parts of the recording begin around 00:08:10, 00:09:15, 01:59:13, 02:00:24, 02:00:54, and 02:01:11. Visual review on September 21, 2026 confirmed that the $1,336,791 available balance and $4.5 million federal-earmark shortlist note belong to Bridge project 73324. The records do not identify the federal program, establish the required matching amount, or explain the available-balance calculation. The dated balance is not a statement of money available today.",
+    "note": "Relevant parts of the recording begin around 00:08:10, 00:09:15, 01:59:13, 02:00:24, 02:00:54, and 02:01:11. Visual review on September 21, 2026 confirmed that the $1,336,791 available balance and $4.5 million federal-earmark shortlist note belong to Bridge project 73324.",
     "kind": "Funding discussion"
   },
   {
@@ -737,7 +737,7 @@ const meetingRecords = [
         "source": "fire2026"
       }
     ],
-    "note": "The equipment list names a rescue cushion but gives no height rating. It does not answer the 2024 higher-capacity question.",
+    "note": "The equipment list names a rescue cushion but gives no height rating.",
     "kind": "Related operational record"
   },
   {
