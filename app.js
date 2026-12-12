@@ -264,7 +264,8 @@ function extras(slot) {
   return '<!--guide-extra-->'+groups.map(group=>{
     const {anchor:key,title,entries}=group;
     const body=entries.map(guideEntry).join('');
-    if(slot==='dedication'||key==='questions-across-meetings'){
+    if(slot==='dedication')return `<section id="${key}" class="guide-section scroll-focus"><h3>${esc(title)}</h3>${body}</section>`;
+    if(key==='questions-across-meetings'){
       return `<section id="${key}" class="guide-section scroll-focus"><h2>${esc(title)}</h2>${body}</section>`;
     }
     return `<details id="${key}" class="guide-detail scroll-focus"><summary>${esc(title)}</summary>${body}</details>`;
@@ -314,37 +315,40 @@ function overview(){return `
   <article class="feature-card lead overview-summary">
     <header class="intro">
       <div class="intro-copy">
-        <p class="eyebrow">Independent guide to Pasadena’s barrier project</p>
-        <h1>Why is the fence still there?</h1>
-        <p class="large">In April 2018, the Pasadena City Council voted unanimously to pursue a permanent suicide prevention barrier on the Colorado Street Bridge. That September, crews extended the temporary fence along the entire bridge. Eight years later, Pasadena was still deciding what to build.</p>
-        <nav class="shortcut" aria-label="Project topics">
-          <a href="${esc(routeHref('timeline'))}" data-go="timeline">Timeline</a>
-          <a href="${esc(routeHref('alternatives/gallery'))}" data-route="alternatives/gallery">Designs</a>
-          <a href="${esc(routeHref('evidence/funding'))}" data-route="evidence/funding">Funding</a>
-        </nav>
+        <p class="eyebrow">Pasadena · Colorado Street Bridge</p>
+        <h1>Why is the temporary fence still up?</h1>
+        <p class="large">In September 2018, Pasadena extended the fence along the entire Colorado Street Bridge to help prevent suicide. By November 2026, the City still hadn’t chosen a permanent design.</p>
       </div>
       <div class="bridge-figure-group">
         <figure class="bridge-image"><a href="${esc(siteBase)}bridge.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Open the larger bridge photograph"><img src="${esc(siteBase)}bridge-preview.webp" alt="The Colorado Street Bridge after its 1993 restoration, with concrete arches following the curve across the Arroyo Seco." width="620" height="250"></a><figcaption>After the 1993 restoration. BCA Associates.</figcaption></figure>
         <div class="figure-links"><a href="${esc(siteBase)}bridge.jpeg" target="_blank" rel="noopener noreferrer">Enlarge photograph</a><a href="https://www.cityofpasadena.net/commissions/wp-content/uploads/sites/31/HRTR-Colorado-Street-Bridge_11072019.pdf#page=20" target="_blank" rel="noopener noreferrer">Image source</a></div>
       </div>
     </header>
-    <h2>Why has it taken so long?</h2>
-    <p>The pandemic delayed work on three full-size models. Crews installed them on the bridge in March 2021. That August, the Public Safety Committee reviewed the designs and asked for more work.</p>
-    <p>When Pasadena first sought a new design consultant, no one submitted a proposal. A new team later developed three more designs. By July 2024, two were still under consideration. The committee sent neither to the Council for approval.</p>
-    <div class="overview-links"><a href="${esc(routeHref('timeline/1'))}" data-route="timeline/1">The 2018 vote and records</a><a href="${esc(siteBase)}timeline/#project-delays">Documented delays</a></div>
-    <h2>What still needs to happen?</h2>
-    <p>The Public Safety Committee can recommend a design to the City Council. The Council decides whether to approve it. <a href="${esc(routeHref('timeline/who-decides'))}" data-route="timeline/who-decides">See each body’s role</a>.</p>
-    <p>Pasadena’s ${link('adopted capital plan',urls.cip2027)} sets aside $2.874 million for the design phase. As of ${formatDate(reviewDates.statusCheck)}, I found no record that the City had approved a final design, secured funding for construction or set a date to start building. <a href="${esc(routeHref('evidence/funding'))}" data-route="evidence/funding">See the funding record</a>.</p>
-    <h2 class="overview-schedule">What does December 2027 mean?</h2>
-    <p>The City moved its target for finishing the design phase from ${link('June 30, 2028',urls.q426)} to ${link('December 31, 2027',urls.q127)}. In the report posted for the November 10, 2026 Finance Committee meeting, staff still needed guidance on which design to pursue. The report gave no construction date.</p>
+    <section class="overview-row">
+      <h2>What did the City decide?</h2>
+      <div>
+        <p>In April 2018, the City Council voted unanimously to pursue a permanent barrier. The Council asked staff to come back with a proposal and an environmental review.</p>
+        <div class="overview-links"><a href="${esc(routeHref('timeline/1'))}" data-route="timeline/1">Read the 2018 decision</a><a href="${esc(routeHref('evidence/research'))}" data-route="evidence/research">How barriers can help</a></div>
+      </div>
+    </section>
+    <section class="overview-row">
+      <h2>What delayed the project?</h2>
+      <div>
+        <p>The pandemic delayed work on three full-size models of the proposed barriers. In 2021, the Public Safety Committee asked for more design work. When the City first sought a new consultant, no one applied.</p>
+        <p>By July 2024, the committee had two designs to consider. One used vertical mesh and the other used metal pickets. The committee did not recommend either design to the Council.</p>
+        <div class="overview-links"><a href="${esc(siteBase)}timeline/#project-delays">See the timeline</a><a href="${esc(routeHref('alternatives/gallery'))}" data-route="alternatives/gallery">Compare the designs</a></div>
+      </div>
+    </section>
+    <section class="overview-row">
+      <h2>What still needs to happen?</h2>
+      <div>
+        <p>In a ${link('November 2026 report',urls.q127)}, City staff said they still needed direction from the Public Safety Committee. The committee can recommend a design. The City Council decides whether to approve it.</p>
+        <p>Pasadena budgeted $2.874 million for design. Construction needs separate funding. City records reviewed through ${formatDate(reviewDates.statusCheck)} show no confirmed funding or start date for construction.</p>
+        <div class="overview-links"><a href="${esc(routeHref('timeline/who-decides'))}" data-route="timeline/who-decides">Who decides</a><a href="${esc(routeHref('evidence/funding'))}" data-route="evidence/funding">Funding and costs</a></div>
+      </div>
+    </section>
   </article>
-  <nav class="next-cards" aria-label="Explore the project">
-    <a class="next-card" href="${esc(routeHref('timeline/forecast-heading'))}" data-route="timeline/forecast-heading"><strong>How did the schedule change?</strong><span>In May 2019, Public Works said construction could begin in August 2020 if the City approved additional funding.</span></a>
-    <a class="next-card" href="${esc(routeHref('alternatives'))}" data-go="alternatives"><strong>What else did Pasadena consider?</strong><span>The City also looked at nets, trees, patrols and cameras.</span></a>
-    <a class="next-card" href="${esc(routeHref('evidence/research'))}" data-route="evidence/research"><strong>How can a barrier help?</strong><span>Studies at other bridges help explain why time matters in a crisis.</span></a>
-  </nav>
-  <section class="author-view"><p class="eyebrow">Christopher Clark’s perspective</p><h2>The fence everyone can see</h2>${extras('conclusion')}</section>
-  <p class="dek">This independent guide to the Colorado Street Bridge Barrier Enhancements Project draws on City reports, meeting minutes and recordings dating back to 2017. <a href="${esc(routeHref('about'))}" data-route="about">About this guide</a></p>
+  ${aboutView()}
   `;}
 
 const designStatuses = Object.freeze({
@@ -431,7 +435,7 @@ function localCounts(){return `<section class="evidence-section" id="local-count
 <p>${link('2021 staff report · Police tables · p. 2',urls.r2021+'#page=2')} ${link('Transcribed death and incident tables',urls.transcriptions+'#police-2021')}</p>
 <table class="local-counts-table"><caption>Counts reported to the Public Safety Committee on November 15, 2023</caption><thead><tr><th scope="col">Year or period reported</th><th scope="col">Deaths reported</th></tr></thead><tbody><tr><th scope="row">2022</th><td>4</td></tr><tr><th scope="row">2023 as of the November 15 meeting</th><td>2</td></tr></tbody></table>
 <p>May distinguished deaths from attempts. Public Works Director Tony Olmos repeated the figures later in the meeting and confirmed they referred to the bridge.</p><p>${link('May’s oral update · go to 00:25:22',urls.v2023)} ${link('Olmos’s clarification · go to 00:56:12',urls.v2023)}</p>
-<p class="quiet">The figures and approximate times were checked against the official recording. Adding the report’s separate incident categories to the death counts would give a misleading total.</p></article></section>`;}
+<p class="quiet">The figures and approximate times were checked against the official recording. Adding the report’s separate incident categories to the death counts would give a misleading total.</p></article>${extras('local-counts')}</section>`;}
 
 function evidence(){return head('04','What does the evidence tell us?','Read the prevention studies, local surveys, and financial records, with the limits of each.')+`
   <nav class="section-jumps evidence-jumps" aria-label="On this page"><a href="${esc(routeHref('evidence/local-counts'))}" data-route="evidence/local-counts">Local death counts</a><a href="${esc(routeHref('evidence/research'))}" data-route="evidence/research">Research findings</a><a href="${esc(routeHref('evidence/design-criteria'))}" data-route="evidence/design-criteria">Design questions</a><a href="${esc(routeHref('evidence/surveys'))}" data-route="evidence/surveys">Local surveys</a><a href="${esc(routeHref('evidence/funding'))}" data-route="evidence/funding">Funding and schedule</a><a href="${esc(routeHref('evidence/unresolved'))}" data-route="evidence/unresolved">Unresolved questions</a><a href="${esc(routeHref('evidence/sources'))}" data-route="evidence/sources">Using the sources</a></nav><p class="crisis-resource quiet">For support, contact the 988 Suicide &amp; Crisis Lifeline: <a href="tel:988">call 988</a> or <a href="sms:988">text 988</a>.</p>
@@ -487,11 +491,11 @@ ${citations(9,'9',[['Public Safety · August 18, 2021 · Survey · PDF p. 3',url
 <section class="evidence-section" id="sources" tabindex="-1"><h2 id="sources-title">How to use the sources</h2><article data-evidence-id="7" data-search-title="How to use the sources" aria-labelledby="sources-title" class="feature-card wide"><p>Follow the links to read City records and original studies or to hear a meeting. For a recording, the time shown is approximately where each discussion begins.</p><p class="quiet">Selected remarks identify quotations, caption excerpts and transcript excerpts. Each selection explains what I checked. Search covers the guide and its <a href="${esc(siteBase)}sources/">source notes</a>. It skips the contents of linked reports, articles and recordings.</p></article></section></div>`;}
 
 
-const views = ['overview','timeline','alternatives','evidence','speakers','meetings','news','about'];
-const sectionPaths = Object.freeze({overview:'',timeline:'timeline',alternatives:'alternatives-studied',evidence:'evidence-and-limits',speakers:'who-said-what',meetings:'meetings-and-documents',news:'news-and-commentary',search:'search',about:'about',sources:'sources'});
-const sectionLabels = Object.freeze({overview:'Overview',timeline:'Timeline',alternatives:'Alternatives studied',evidence:'Evidence & limits',speakers:'Who said what',meetings:'Meetings & documents',news:'News & commentary',search:'Search results',about:'About this guide',sources:'Sources'});
+const views = ['overview','timeline','alternatives','evidence','speakers','meetings','news','sources'];
+const sectionPaths = Object.freeze({overview:'',timeline:'timeline',alternatives:'alternatives-studied',evidence:'evidence-and-limits',speakers:'who-said-what',meetings:'meetings-and-documents',news:'news-and-commentary',search:'search',sources:'sources'});
+const sectionLabels = Object.freeze({overview:'Overview',timeline:'Timeline',alternatives:'Alternatives studied',evidence:'Evidence & limits',speakers:'Who said what',meetings:'Meetings & documents',news:'News & commentary',search:'Search results',sources:'Sources'});
 const evidenceSections = Object.freeze(['local-counts','research','design-criteria','surveys','funding','unresolved','sources']);
-const descriptions={sources:'Read the source notes, meeting references, research and image credits for the Colorado Street Bridge project guide.',overview:'An independent guide to Pasadena’s Colorado Street Bridge barrier project, with a decision timeline and links to City records and recordings.',timeline:'Follow the Colorado Street Bridge barrier project’s decisions, planned dates, and what happened next, with links to supporting City records.',alternatives:'Read the local reviews of netting, landscaping, staffing, and cameras for the Colorado Street Bridge.',evidence:'Read the prevention evidence, local surveys, funding records, and their limits for the Colorado Street Bridge project.',meetings:'Find the Colorado Street Bridge project’s meeting records, presentations, minutes, recordings, and preserved City documents.',news:'Read historical reporting, project coverage, interviews, and commentary about the Colorado Street Bridge.',search:'Search the Colorado Street Bridge guide and its sources by name, date or topic. JavaScript is required for search.',about:'Learn why Christopher Clark created this independent guide to the Colorado Street Bridge project and how to contact him with questions or corrections.'};
+const descriptions={sources:'Read the source notes, meeting references, research and image credits for the Colorado Street Bridge project guide.',overview:'An independent guide to Pasadena’s Colorado Street Bridge barrier project, with a decision timeline and links to City records and recordings.',timeline:'Follow the Colorado Street Bridge barrier project’s decisions, planned dates, and what happened next, with links to supporting City records.',alternatives:'Read the local reviews of netting, landscaping, staffing, and cameras for the Colorado Street Bridge.',evidence:'Read the prevention evidence, local surveys, funding records, and their limits for the Colorado Street Bridge project.',meetings:'Find the Colorado Street Bridge project’s meeting records, presentations, minutes, recordings, and preserved City documents.',news:'Read historical reporting, project coverage, interviews, and commentary about the Colorado Street Bridge.',search:'Search the Colorado Street Bridge guide and its sources by name, date or topic. JavaScript is required for search.'};
 const topicDescriptions={netting:'Follow Pasadena’s reviews of horizontal netting, engineering feasibility, and rescue access for the Colorado Street Bridge.',landscaping:'Read the Colorado Street Bridge discussions of trees, cacti, and landscaping, including the local terrain and access limits.',staffing:'Compare the Colorado Street Bridge discussions of patrols, staffing costs, response time, and the limits of continuous coverage.',technology:'Read proposals for cameras, motion detection, and ways to speak remotely with someone in crisis as possible additions to a Colorado Street Bridge barrier.'};
 function pageMetadata({view,arg}) {
   const isTopic=view==='alternatives'&&Object.hasOwn(topics,arg);
@@ -526,7 +530,7 @@ function routeHref(route) {
   if(view==='timeline' && arg==='forecast-heading' && !query)return base+'#forecast-heading';
   if(view==='timeline' && arg==='history' && !query)return base+'#bridge-history-heading';
   if(view==='alternatives' && arg==='gallery' && !query)return base+'#design-gallery-title';
-  if(view==='about' && arg==='corrections' && !query)return base+'#corrections';
+  if(raw==='about')return siteBase+(arg==='corrections'?'#corrections':'#about');
   if(view==='evidence' && evidenceSections.includes(arg) && !query)return base+'#'+arg;
   return base+(arg||query?'#'+route:'');
 }
@@ -1135,8 +1139,7 @@ const searchSummaryRoutes = Object.freeze({funding:'evidence/6',netting:'alterna
 // substring triggers: a speaker name, date or quotation added to a query keeps
 // the ordinary relevance rules. No claims or keywords are added to source text.
 const searchQuestions = Object.freeze([
-  {queries:['the fence everyone can see'],routes:['overview/0'],homepage:true},
-  {queries:['delay','delays','project delays','why so long','why is it taking so long','why has it taken so long','why is the fence still there','why is the temporary fence still there',"why haven't they finished",'why have they not finished',"why isn't it finished",'why is it not finished'],routes:['overview/0','timeline/#delays-design-and-funding','evidence/5']},
+  {queries:['delay','delays','project delays','why so long','why is it taking so long','why has it taken so long','why is the temporary fence still up','why is the fence still there','why is the temporary fence still there',"why haven't they finished",'why have they not finished',"why isn't it finished",'why is it not finished'],routes:['overview/0','timeline/#delays-design-and-funding','evidence/5']},
   {queries:['displacement','displacement effect','move elsewhere','would deaths move elsewhere','do deaths move elsewhere','will people just go somewhere else','they will go somewhere else','substitution'],routes:['evidence/2'],relatedQuery:'displacement'},
   {queries:['do barriers work','do suicide barriers work','does a barrier work','do fences work','barrier effectiveness','barriers effectiveness','why would a barrier help','means restriction','does fencing save lives'],routes:['evidence/1','evidence/2','evidence/3']},
   {queries:['where did the money go','money spent','how much has been spent','who is paying','how much did this cost','how much does it cost','how much will it cost','what is the cost','how much has it cost','who is paying for this','who is paying for it','who pays for this','where is the money coming from'],routes:['evidence/6'],relatedQuery:'funding'},
@@ -1175,10 +1178,7 @@ function rankedSearchResults(query) {
     const relatedScore=relatedQuery?SearchText.score(item,SearchText.terms(relatedQuery),relatedQuery):0;
     const score=Math.max(SearchText.score(item,words,literalQuery),relatedScore)+(position<0?0:(explanations.length-position)*1000);
     const result=score>0 && item.entries && position<0 ? SearchText.guideResult(item,words,literalQuery) : {...item};
-    if(position>=0){
-      result.explanationMatch=true;
-      if(group.homepage)result.href='';
-    }
+    if(position>=0)result.explanationMatch=true;
     return {item:result,score};
   }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score || (preferred ? Number(b.item.route===preferred)-Number(a.item.route===preferred) : 0));
 }
@@ -1216,7 +1216,7 @@ function readRoute() {
   const [slug,topic]=relative.split('/');
   const pathView=Object.keys(sectionPaths).find(key=>sectionPaths[key]===slug)||'overview';
   const fallback=pathView+(pathView==='alternatives'&&Object.hasOwn(topics,topic)?'/'+topic:'');
-  const hash=(location.hash||'').slice(1);
+  const hash=location.hash==='#about/corrections'?'corrections':(location.hash||'').slice(1);
   const legacy=hash!=='sources'&&Object.hasOwn(sectionPaths,hash.split(/[/?]/)[0]);
   const [path,queryString='']=(legacy?hash:fallback).split('?');
   const [raw,arg,detail]=path.split('/');
@@ -1231,14 +1231,17 @@ const aboutIntro='Around 2021, I began following Pasadena’s plans for a perman
 const aboutIdentity='I’m Christopher Clark, a longtime Pasadena resident and registered nurse with experience in urgent care, emergency care, and trauma care for children and adults. This site is independent of the City of Pasadena and the organizations involved in the project.';
 const aboutContact='If I’ve missed a decision, misquoted someone, or overlooked a record, please contact me at';
 function aboutView() {
-  return `<div class="section-head"><div><h2>About this guide</h2></div></div>
+  return `<section id="about" class="overview-row scroll-focus" tabindex="-1">
+    <h2>About this guide</h2>
     <div class="info-copy" id="sources" tabindex="-1">
       <p>${aboutIntro}</p>
       <p>${aboutIdentity}</p>
-      <h2 id="corrections" class="scroll-focus" tabindex="-1">Questions or corrections</h2>
+      <h3 id="corrections" class="scroll-focus" tabindex="-1">Questions or corrections</h3>
       <p>${aboutContact} <a href="mailto:contact@coloradostreetbridgeproject.com">contact@coloradostreetbridgeproject.com</a>.</p>
+      <p class="about-links"><a href="${esc(siteBase)}sources/">Sources and image credits</a></p>
       ${extras('dedication')}
-    </div>`;
+    </div>
+  </section>`;
 }
 function forecastComparison(){
   const {anchor:key,title,entries}=GuideData.groups.find(g=>g.slot==='forecasts');
@@ -1258,7 +1261,7 @@ function forecastComparison(){
 function viewMarkup({view,arg,filter='all',year='all',order='oldest',query=''}) {
   const topic=Object.hasOwn(topics,arg)?arg:'netting';
   const person=arg==='other'||Object.hasOwn(speakerDirectory,arg)?arg:'all';
-  let markup=view==='overview'?overview():view==='timeline'?timelineView():view==='alternatives'?alternatives(Object.hasOwn(topics,arg)?arg:undefined):view==='evidence'?evidence():view==='speakers'?speakerView(person,filter,year):view==='meetings'?meetingsView(year,order):view==='news'?newsView(year,order):view==='about'?aboutView():view==='sources'?sourceView():searchView(query);
+  let markup=view==='overview'?overview():view==='timeline'?timelineView():view==='alternatives'?alternatives(Object.hasOwn(topics,arg)?arg:undefined):view==='evidence'?evidence():view==='speakers'?speakerView(person,filter,year):view==='meetings'?meetingsView(year,order):view==='news'?newsView(year,order):view==='sources'?sourceView():searchView(query);
   if(view!=='overview')markup=markup.replace('<h2>','<h1>').replace('</h2>','</h1>');
   if(['meetings','search'].includes(view))markup=markup.replace(/<h3([^>]*)>([\s\S]*?)<\/h3>/g,(_,attributes,text)=>`<h2${attributes}>${text}</h2>`);
   if(view==='alternatives' && Object.hasOwn(topics,arg))markup=markup.replace('<h3 id="topic-title"','<h2 id="topic-title"').replace(/(<h2 id="topic-title"[^>]*>[\s\S]*?)<\/h3>/,'$1</h2>');
@@ -1269,7 +1272,11 @@ function viewMarkup({view,arg,filter='all',year='all',order='oldest',query=''}) 
 function render(focus=false) {
   const route=readRoute();
   const {view,arg,detail,query,filter,year,anchor}=route;
-  document.getElementById('nav-sources')?.setAttribute('aria-current',view==='sources'?'page':'false');
+  if(view==='overview' && Object.hasOwn(GuideData.moved,anchor)){
+    location.replace(siteBase+GuideData.moved[anchor]);
+    return;
+  }
+
   if(mobileView)mobileView.textContent=sectionLabels[view];
   // A longer section label can wrap. Measure it before scrolling to the target.
   syncHeaderHeight();
@@ -1368,7 +1375,7 @@ document.querySelector('.view-nav').addEventListener('keydown',e=>{
   const current=e.target.closest('[data-view]');if(!current)return;e.preventDefault();
   let i=views.indexOf(current.dataset.view);i=e.key==='Home'?0:e.key==='End'?views.length-1:(i+(['ArrowRight','ArrowDown'].includes(e.key)?1:-1)+views.length)%views.length;
   navigate(views[i],true,true);
-  const selected=document.getElementById('tab-'+views[i]);
+  const selected=document.getElementById(views[i]==='sources'?'nav-sources':'tab-'+views[i]);
   selected.focus({preventScroll:true});
   selected.scrollIntoView({block:'nearest',inline:'nearest'});
 });

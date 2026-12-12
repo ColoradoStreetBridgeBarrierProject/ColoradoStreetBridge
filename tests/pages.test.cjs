@@ -2,13 +2,16 @@
 const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('assert');
 const root=path.resolve(__dirname,'..');
 const read=file=>fs.readFileSync(path.join(root,file),'utf8');
-const pages=['','timeline/','alternatives-studied/','evidence-and-limits/','who-said-what/','meetings-and-documents/','news-and-commentary/','search/','about/','sources/',...['netting','landscaping','staffing','technology'].map(key=>'alternatives-studied/'+key+'/')];
+const pages=['','timeline/','alternatives-studied/','evidence-and-limits/','who-said-what/','meetings-and-documents/','news-and-commentary/','search/','sources/',...['netting','landscaping','staffing','technology'].map(key=>'alternatives-studied/'+key+'/')];
 const noop=()=>{};
 function load(url,html){
   const nodes={},events={};
-  const node=key=>nodes[key]??={innerHTML:'',value:'',dataset:{},attributes:{},setAttribute(k,v){this.attributes[k]=v;},getAttribute(k){return this.attributes[k];},addEventListener:noop,querySelector:()=>node('heading'),querySelectorAll:()=>[],focus(){this.focused=true;},scrollIntoView(){this.scrolled=true;}};
+  const node=key=>nodes[key]??={innerHTML:'',value:'',dataset:{},attributes:{},setAttribute(k,v){this.attributes[k]=v;},getAttribute(k){return this.attributes[k];},addEventListener(name,fn){events[key+' '+name]=fn;},querySelector:()=>node('heading'),querySelectorAll:()=>[],focus(){this.focused=true;},scrollIntoView(){this.scrolled=true;}};
   const links=[...html.matchAll(/<(a|img)\b([^>]+)>/g)].map(([,tag,attrs])=>{const element={...node('link-'+Object.keys(nodes).length),tagName:tag.toUpperCase(),attributes:{}};for(const [,name,value] of attrs.matchAll(/([\w-]+)="([^"]*)"/g))element.attributes[name]=value.replaceAll('&amp;','&');return element;});
-  const document={getElementById:node,querySelector:node,querySelectorAll:selector=>selector==='a[href],img[src]'?links:[],createElement:()=>({innerHTML:'',querySelector:()=>null,querySelectorAll:()=>[]}),addEventListener:(name,fn)=>{events[name]=fn;},documentElement:{dataset:{siteRoot:html.match(/data-site-root="([^"]+)"/)[1]},style:{setProperty:noop},classList:{add:noop,remove:noop,toggle:noop}}};
+  const menu=links.filter(link=>link.attributes['data-view']).map(({attributes})=>{
+    const element=node(attributes.id);element.dataset.view=attributes['data-view'];return element;
+  });
+  const document={getElementById:node,querySelector:node,querySelectorAll:selector=>selector==='a[href],img[src]'?links:selector==='.view-nav [data-view]'?menu:[],createElement:()=>({innerHTML:'',querySelector:()=>null,querySelectorAll:()=>[]}),addEventListener:(name,fn)=>{events[name]=fn;},documentElement:{dataset:{siteRoot:html.match(/data-site-root="([^"]+)"/)[1]},style:{setProperty:noop},classList:{add:noop,remove:noop,toggle:noop}}};
   const context={document,location:new URL(url),URL,URLSearchParams,addEventListener:(name,fn)=>{events[name]=fn;},history:{pushState(_,__,href){context.location=new URL(href,context.location);}}};
   vm.createContext(context);vm.runInContext(read('assets/guide.js'),context);
   return {context,nodes,events,links,run:code=>vm.runInContext(code,context)};
@@ -22,19 +25,23 @@ for(const base of ['https://coloradostreetbridgeproject.com/','https://example.o
   assert(html.includes('rel="canonical" href="https://coloradostreetbridgeproject.com/'+page+'"'));
   assert(!html.includes('role="tab"'),'Navigation is ordinary links');
   const guideNav=html.match(/<nav class="view-nav" aria-label="Guide sections">([\s\S]*?)<\/nav>/)[1];
-  assert.deepEqual([...guideNav.matchAll(/<a id="([^"]+)"/g)].map(match=>match[1]),['tab-overview','tab-timeline','tab-alternatives','tab-evidence','tab-speakers','tab-meetings','tab-news','tab-about','nav-sources'],'Sources must be the last guide-menu link');
-  assert(/id="nav-sources"[\s\S]*?<\/a>\s*<\/nav>\s*<button class="theme-toggle"/.test(html),'The Sources link must sit immediately above the reading-mode control');
+  assert.deepEqual([...guideNav.matchAll(/<a id="([^"]+)"/g)].map(match=>match[1]),['tab-overview','tab-timeline','tab-alternatives','tab-evidence','tab-speakers','tab-meetings','tab-news','nav-sources'],'Sources must be the last guide-menu link');
+  assert(!guideNav.includes('About'),'About belongs at the bottom of Overview');
   const sourceNav=guideNav.match(/<a id="nav-sources"([^>]*)>([\s\S]*?)<\/a>/);
-  assert(!sourceNav[1].includes('data-view=')&&!sourceNav[1].includes('data-route='),'Sources opens as a regular page');
+  assert(sourceNav[1].includes('data-view="sources"'),'Sources belongs in keyboard navigation');
   assert.equal(new URL(sourceNav[1].match(/href="([^"]+)"/)[1],url).href,base+'sources/');
   assert.equal(sourceNav[2].replace(/<[^>]*>/g,'').trim(),'Sources');
   assert.equal((html.match(/data-view="/g)||[]).length,8);
-  assert.equal((html.match(/data-view="[^"]+" aria-current="page"/g)||[]).length,['search/','sources/'].includes(page)?0:1);
+  assert.equal((html.match(/data-view="[^"]+" aria-current="page"/g)||[]).length,page==='search/'?0:1);
   assert.equal((guideNav.match(/aria-current="page"/g)||[]).length,page==='search/'?0:1,'Only the active section is marked');
   assert.equal(html.includes('<header class="intro">'),page==='');
   assert(html.includes('mailto:contact@coloradostreetbridgeproject.com'));
   assert(html.includes('href="tel:988"'));
-  assert(html.includes('data-route="about">About</a>'),'Every footer must retain About');
+  const footer=html.match(/<footer\b[\s\S]*?<\/footer>/)[0];
+  for(const [label,destination] of [['About','#about'],['Sources','sources/']]){
+   const href=[...footer.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].find(([,_,text])=>text===label)?.[1];
+   assert(href&&new URL(href,url).href===base+destination,page+': direct footer link to '+label);
+  }
   assert(!html.includes('data-route="changes">Changes</a>'),'The Changes link must not appear in the footer');
   const app=load(url,html),route=JSON.parse(app.run('JSON.stringify(readRoute())'));
   const prefix=page?'../'.repeat(page.split('/').filter(Boolean).length):'./';
@@ -51,7 +58,7 @@ for(const base of ['https://coloradostreetbridgeproject.com/','https://example.o
    const file=resolved.pathname.slice(new URL(base).pathname.length);
    const target=path.join(root,file.endsWith('/')?file+'index.html':file);
    assert(fs.existsSync(target),page+': broken '+attr+' '+value);
-   assert(!file.startsWith('paper/'),page+': links must go directly to the new section, without a redirect');
+   assert(!file.startsWith('paper/')&&!file.startsWith('about/'),page+': links must go directly to the new section, without a redirect');
    checkedLinks++;
   }
   const persistent=app.links.filter(link=>link.attributes['data-view']||link.attributes.id==='nav-sources');
@@ -88,7 +95,7 @@ const skipCases=[
  ['meetings-and-documents/#meetings?year=2024&order=newest','meetings-and-documents/index.html'],
  ['search/#search?q=netting','search/index.html'],
  ['timeline/#timeline/2020-02-03','timeline/index.html'],
- ['about/','about/index.html'],
+ ['#about','index.html'],
  ['sources/#csb-source-30','sources/index.html']
 ];
 for(const base of ['https://coloradostreetbridgeproject.com/','https://example.org/ColoradoStreetBridge/']){
@@ -106,6 +113,20 @@ for(const base of ['https://coloradostreetbridgeproject.com/','https://example.o
   assert(app.nodes.content.focused&&app.nodes.content.scrolled,'Skip must focus and reveal the reading area');
   assert.equal(app.run('menuOpen'),false,'Skip must close an open phone menu');
  }
+ // The first unified guide put the closing paragraphs on Overview. Existing
+ // bookmarks, including source links, should open their new subject page.
+ const moved=load(base,overview);
+ const redirects=JSON.parse(moved.run('JSON.stringify(GuideData.moved)'));
+ for(const id of ['what-the-fence-means','passage-139','passage-140','passage-142','passage-143','passage-145','passage-146','passage-147','ref-where-that-leaves-pasadena-citation-2026-next-milestone'])assert(redirects[id],id);
+ for(const [anchor,link] of Object.entries(redirects)){
+  let destination;
+  moved.context.location.hash='#'+anchor;
+  moved.context.location.replace=value=>{destination=new URL(value,base).href;};
+  moved.events.hashchange();
+  assert.equal(destination,base+link,'Forward old Overview bookmark '+anchor);
+  const [path,id]=link.split('#');
+  assert(path&&id&&read(path+'index.html').includes('id="'+id+'"'),'Destination must exist for '+anchor);
+ }
  const process=load(base+'timeline/#timeline/who-decides',read('timeline/index.html'));
  const disclosure={tagName:'DETAILS',open:false,parentElement:null};
  process.nodes['who-decides'].tagName='DETAILS';
@@ -119,7 +140,7 @@ for(const base of ['https://coloradostreetbridgeproject.com/','https://example.o
  const source=load(base+'sources/#csb-source-30',read('sources/index.html'));
  assert.equal(source.run('readRoute().view'),'sources');
  assert(source.nodes['csb-source-30'].focused&&source.nodes['csb-source-30'].scrolled,'A direct source link reveals its record');
- for(const [path,view] of [['about/','about'],['evidence-and-limits/','evidence']]){
+ for(const [path,view] of [['','overview'],['evidence-and-limits/','evidence']]){
   const native=load(base+path+'#sources',read(path+'index.html'));
   assert.equal(native.run('readRoute().view'),view,'Existing #sources links must stay on '+path);
   assert(native.nodes.sources.focused&&native.nodes.sources.scrolled,path+': reveal the original #sources anchor');
@@ -134,14 +155,14 @@ for(const base of ['https://coloradostreetbridgeproject.com/','https://example.o
  historical.run('render()');
  assert.equal(historical.run('readRoute().anchor'),'bridge-history-heading','History destination survives route reload');
  assert(read('timeline/index.html').includes('id="bridge-history-heading" class="scroll-focus" tabindex="-1"'),'The same target is available without JavaScript');
- for(const [route,page,id] of [['alternatives/gallery','alternatives-studied','design-gallery-title'],['about/corrections','about','corrections']]){
+ for(const [route,page,id] of [['alternatives/gallery','alternatives-studied/','design-gallery-title'],['about','','about'],['about/corrections','','corrections']]){
   const destination=load(base+'search/',read('search/index.html'));
   destination.run('navigate('+JSON.stringify(route)+')');
-  assert.equal(destination.context.location.href,base+page+'/#'+id);
+  assert.equal(destination.context.location.href,base+page+'#'+id);
   assert(destination.nodes[id].focused&&destination.nodes[id].scrolled,route+': search focuses the destination heading');
-  const direct=load(base+page+'/#'+id,read(page+'/index.html'));
+  const direct=load(base+page+'#'+id,read(page+'index.html'));
   assert(direct.nodes[id].focused&&direct.nodes[id].scrolled,route+': direct link survives reload');
-  assert(read(page+'/index.html').includes('id="'+id+'" class="scroll-focus" tabindex="-1"'),route+': static heading remains available without scripts');
+  assert(read(page+'index.html').match(new RegExp('id="'+id+'" class="(?:[^"]+ )?scroll-focus" tabindex="-1"')),route+': static heading remains available without scripts');
  }
 }
 assert(read('preserved-records/tables.html').includes('href="../meetings-and-documents/#source-folder"'));
@@ -153,7 +174,16 @@ for(const [id,destination] of [['survey-2021','evidence-and-limits/#surveys'],['
 assert(read('preserved-records/tables.css').includes('.guide-context a{display:inline-flex;align-items:center;min-height:44px;max-width:100%;overflow-wrap:anywhere}'));
 assert(read('index.template.html').includes('class="skip" href="#content"'),'Native skip fallback must remain available');
 console.log('Skip-link route/filter preservation and decision-process destination checks passed');
-const about=read('about/index.html');
+assert(!/Christopher Clark’s perspective|The fence everyone can see|Where I think that leaves Pasadena|What does December 2027 mean/i.test(overview));
+assert(!overview.includes('class="author-view"'));
+assert(overview.indexOf('id="about"')>overview.indexOf('<header class="intro">'));
+const about=overview.slice(overview.indexOf('id="about"'),overview.indexOf('</main>'));
+assert(about.includes('About this guide'));
+assert(about.includes('id="corrections"')&&about.includes('id="in-memory"'));
+assert(!read('sitemap.xml').includes('/about/'));
+const oldAbout=read('about/index.html');
+assert(oldAbout.includes('noindex')&&!oldAbout.includes('I’m Christopher Clark'));
+assert(oldAbout.includes('href="../#about"'),'Without scripts the old About page links to the new section');
 assert(!about.includes('Updating the website does not mean every claim has been checked again.'));
 assert(!about.includes('Please identify the passage and include a supporting source when available.'));
 assert(about.includes('If I’ve missed a decision, misquoted someone, or overlooked a record, please contact me at'));
@@ -171,7 +201,7 @@ for(const page of pages)assert(!/psn-2018-barriers|psn-2018-fence|psn-2020/i.tes
 assert(read('timeline/index.html').includes('committee received and filed'));
 assert(read('evidence-and-limits/index.html').includes('$2,874,000'));
 const indexable=[...pages.filter(page=>page!=='search/'),'preserved-records/','preserved-records/tables.html'];
-assert.equal(indexable.length,15);
+assert.equal(indexable.length,14);
 assert.deepEqual([...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]).sort(),indexable.map(name=>'https://coloradostreetbridgeproject.com/'+name).sort());
 assert(read('sitemap.xml').includes('/preserved-records/tables.html'));
 assert(read('robots.txt').includes('Sitemap: https://coloradostreetbridgeproject.com/sitemap.xml'));
@@ -207,12 +237,13 @@ assert(read('meetings-and-documents/index.html').includes('Consideration of barr
 assert(!read('meetings-and-documents/index.html').includes('Recommendation of a barrier design option'));
 assert(read('timeline/index.html').includes('printed p. 203 · PDF p. 207'));
 assert(read('timeline/index.html').includes('CRPT-119hrpt686.pdf#page=207'));
-assert(read('about/index.html').includes('I’m Christopher Clark, a longtime Pasadena resident and registered nurse with experience in urgent care, emergency care, and trauma care for children and adults. This site is independent of the City of Pasadena and the organizations involved in the project.'));
+assert(about.includes('I’m Christopher Clark, a longtime Pasadena resident and registered nurse with experience in urgent care, emergency care, and trauma care for children and adults. This site is independent of the City of Pasadena and the organizations involved in the project.'));
 for(const file of ['preserved-records/index.html','preserved-records/tables.html']){
   const html=read(file),nav=html.match(/<nav aria-label="Guide sections"[\s\S]*?<\/nav>/)[0];
   assert(nav.includes('href="../sources/">Sources'));
   assert(!nav.includes('href="../search/"'));
-  assert(nav.includes('href="../about/">About this guide'));
+  assert(!nav.includes('About'));
+  assert(html.includes('href="../#about"'));
   assert(html.includes('<p class="guide-search"><a href="../search/">Search this site</a></p>'));
   const links=(markup,base)=>[...markup.matchAll(/<a[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)].map(([,href,label])=>[new URL(href,base).pathname,label.replace(/<svg[\s\S]*?<\/svg>/g,'').replace(/<[^>]*>/g,'')]);
   const mainNav=read('index.html').match(/<nav class="view-nav" aria-label="Guide sections">[\s\S]*?<\/nav>/)[0];
@@ -323,7 +354,7 @@ assert.equal((who.match(/class="earlier-work"/g)||[]).length,60,'Keep the select
 assert(who.includes('Earlier landscaping findings did not evaluate this exact layered configuration.'),'Retain the scope of the earlier netting review');
 assert(who.includes('Hampton had proposed continuous staffing, and Gordo had suggested a host or guide model.'),'Use staffing background for Kennedy’s staffing entry');
 assert(about.includes('id="sources"'),'Preserve the previously shared About anchor');
-assert(about.includes('Questions or corrections</h2>'));
+assert(about.includes('Questions or corrections</h3>'));
 
 assert(!about.includes('Sources and checks</h2>'));
 assert(who.includes('Jump to a date'));
@@ -412,6 +443,12 @@ for(const page of pages){
   assert(html.includes('988 Suicide &amp; Crisis Lifeline'));
 }
 const keyboard=load('https://coloradostreetbridgeproject.com/',overview);
+for(const [from,key,to,id] of [['news','ArrowRight','sources','nav-sources'],['sources','ArrowRight','overview','tab-overview'],['overview','End','sources','nav-sources']]){
+ const selected=keyboard.nodes[id];selected.focused=false;selected.scrolled=false;
+ keyboard.events['.view-nav keydown']({key,preventDefault:noop,target:{closest:()=>({dataset:{view:from}})}});
+ assert.equal(keyboard.run('readRoute().view'),to);
+ assert(selected.focused&&selected.scrolled&&selected.attributes['aria-current']==='page',key+' from '+from+' reveals '+to);
+}
 keyboard.nodes.content.focused=false;
 let refocusedNavigation=false;
 keyboard.events.click({button:0,preventDefault:noop,target:{closest:selector=>selector==='[data-view]'?{dataset:{view:'news'},focus(){refocusedNavigation=true;}}:null}});

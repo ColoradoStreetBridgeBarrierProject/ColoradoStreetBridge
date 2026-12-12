@@ -143,7 +143,7 @@
       },
       {
         "ids": ["passage-138"],
-        "text": "In April 2018, the Council agreed that people on the bridge needed protection. Agreeing on what to build has been harder. I think that helps explain why the decision is still open more than eight years later."
+        "text": "The Council agreed on the need for a barrier in April 2018. More than eight years later, the City still had to choose a design."
       }
     ]
   },
@@ -154,38 +154,41 @@
     "entries": [
       {
         "ids": ["passage-141"],
-        "text": "In 1996, Auckland, New Zealand, removed barriers that had stood on Grafton Bridge for decades. Concerns included their appearance, the effect on the historic bridge and access for rescue crews. Researchers recorded three deaths by suicide at the bridge in 1992–1995 and 15 in 1997–2000. Auckland installed new curved-glass barriers in 2003. A follow-up study found no deaths by suicide at the bridge in 2003–2006. Researchers called the removal and replacement a natural experiment. To me, it’s a warning. Low counts may mean a barrier is working. They don’t show that a bridge has become permanently “decoupled” from the risk of suicide."
+        "text": "In 1996, Auckland, New Zealand, removed barriers that had stood on Grafton Bridge for decades. Concerns included their appearance, the effect on the historic bridge and access for rescue crews. Researchers recorded three deaths by suicide at the bridge in 1992–1995 and 15 in 1997–2000. Auckland installed new curved-glass barriers in 2003. A follow-up study found no deaths by suicide at the bridge in 2003–2006. Researchers called the removal and replacement a natural experiment. Low counts may mean a barrier is working. They don’t show that the risk would stay low if the barrier came down."
       }
     ]
   },
   {
-    "anchor": "what-the-fence-means",
-    "slot": "conclusion",
-    "title": "Where I think that leaves Pasadena",
+    "anchor": "interpreting-local-counts",
+    "slot": "local-counts",
+    "title": "What would happen if Pasadena removed the fence?",
     "entries": [
       {
-        "ids": ["passage-139", "passage-143"],
-        "text": "Pasadena put up the chain-link fence in an emergency. It remains in place while the City looks for a permanent design that protects people and preserves the bridge’s historic character."
-      },
-      {
-        "ids": ["passage-145"],
-        "text": "The City still needs money for construction. In 2025, it moved $176,000 out of the design account. Staff said enough remained to finish design. In April 2026, Public Works warned that another transfer would leave Pasadena without the matching funds for a grant application that had made the shortlist. In their report for the first quarter of fiscal year 2027, staff said they needed the Public Safety Committee to tell them which design to pursue next."
-      },
-      {
         "ids": ["passage-140"],
-        "text": "Fewer people died at the bridge in the first few years after crews put up the fence. Those counts tell us what happened with the fence in place. They can’t tell us what would happen without it. In November 2023, Police Lieutenant Brad May told the committee about deaths at the bridge in 2022 and 2023. The risk hadn’t disappeared."
-      },
-      {
-        "ids": ["passage-142"],
-        "text": "A city shouldn’t need another rise in deaths to remember why access was restricted in the first place."
-      },
-      {
-        "ids": ["passage-146"],
-        "text": "If Pasadena decides to keep the existing fence, it should explain why and how it’ll maintain effective protection. If people remain unhappy with how the fence looks, pressure to remove or weaken it could grow."
+        "text": "The lower counts in 2019 and 2020 came during the first two full years with the fence in place along the entire bridge. The deaths reported in 2022 and 2023 show that some risk remained."
       },
       {
         "ids": ["passage-147"],
-        "text": "Its effect on the bridge is visible every day. The deaths it may prevent are not."
+        "text": "Anyone crossing the bridge can see how the fence changes the view. The records can’t tell us how many deaths the fence may have prevented or what would happen if the City removed it."
+      },
+      {
+        "ids": ["passage-142"],
+        "text": "Pasadena can assess how to keep people safe without waiting for deaths to rise again."
+      }
+    ]
+  },
+  {
+    "anchor": "keeping-the-temporary-fence",
+    "slot": "designs",
+    "title": "What if Pasadena keeps the temporary fence?",
+    "entries": [
+      {
+        "ids": ["passage-139", "passage-143"],
+        "text": "In September 2018, Pasadena extended the chain-link fence along the entire bridge as an emergency measure. It stayed in place while the City considered how a permanent barrier could protect people and preserve the bridge’s historic character."
+      },
+      {
+        "ids": ["passage-146"],
+        "text": "Concerns about the fence’s appearance could lead to pressure to remove it or weaken it. If Pasadena keeps the fence, the City should explain that choice and how it would maintain the fence to protect people."
       }
     ]
   },
